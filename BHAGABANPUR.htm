@@ -67,7 +67,15 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .sync-btn:disabled { opacity: 0.8; cursor: wait; }
+    .sync-btn.is-syncing .sync-icon {
+      animation: wcdSpin 0.85s linear infinite;
+    }
+
     .main-shell {
       max-width: 680px;
       margin: 0 auto;
@@ -158,27 +166,155 @@
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+    /* ---- ANIMATED SYNC PROGRESS CARD ---- */
     .sync-progress-wrap {
-      margin-bottom: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      font-size: 12px;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      border: 1px solid #93c5fd;
+      box-shadow: 0 10px 24px -18px rgba(29, 78, 216, 0.45);
+      font-size: 12.5px;
       color: #1e3a8a;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .sync-progress-wrap.is-done {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #86efac;
+      color: #166534;
+    }
+    .sync-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .sync-progress-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sync-spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2.5px solid #bfdbfe;
+      border-top-color: var(--blue-700);
+      flex-shrink: 0;
+      animation: wcdSpin 0.8s linear infinite;
+    }
+    .sync-progress-wrap.is-done .sync-spinner {
+      border-color: #22c55e;
+      background: #16a34a;
+      animation: none;
+      position: relative;
+    }
+    .sync-progress-wrap.is-done .sync-spinner::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .sync-pct-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+    .sync-progress-wrap.is-done .sync-pct-badge {
+      background: #dcfce7;
+      color: #15803d;
     }
     .sync-progress-track {
-      height: 6px;
+      position: relative;
+      height: 9px;
       border-radius: 999px;
       background: #dbeafe;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .sync-progress-fill {
+      position: relative;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--blue-700), var(--sky-500));
-      transition: width 0.25s ease;
+      border-radius: 999px;
+      background-color: var(--blue-600);
+      background-image:
+        linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.28) 25%,
+          transparent 25%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.28) 50%,
+          rgba(255, 255, 255, 0.28) 75%,
+          transparent 75%,
+          transparent
+        ),
+        linear-gradient(90deg, var(--blue-700), var(--sky-500));
+      background-size: 20px 20px, 100% 100%;
+      animation: wcdStripes 0.9s linear infinite;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sync-progress-track.indeterminate .sync-progress-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 38% !important;
+      animation: wcdIndeterminate 1.25s ease-in-out infinite, wcdStripes 0.9s linear infinite;
+    }
+    .sync-progress-wrap.is-done .sync-progress-fill {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      animation: none;
+    }
+    .sync-progress-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @keyframes wcdSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes wcdStripes {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 20px 0, 0 0; }
+    }
+    @keyframes wcdIndeterminate {
+      0% { left: -40%; }
+      100% { left: 105%; }
+    }
+
+    /* ---- SKELETON LOADER FOR INITIAL EMPTY LOAD ---- */
+    .skel-card {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .skel-line {
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #eff6ff 25%, #dbeafe 50%, #eff6ff 75%);
+      background-size: 200% 100%;
+      animation: wcdSkeleton 1.3s ease-in-out infinite;
+    }
+    @keyframes wcdSkeleton {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .list-scroll {
@@ -406,7 +542,15 @@
         <h1 style="font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">WCD Life Certificate</h1>
         <div id="operatorLine" style="font-size:11.5px;opacity:0.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
       </div>
-      <button id="btnSync" class="sync-btn" type="button">Sync Sheet</button>
+      <button id="btnSync" class="sync-btn" type="button">
+        <svg class="sync-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path d="M16 16h5v5" />
+        </svg>
+        <span id="btnSyncLabel">Sync Sheet</span>
+      </button>
     </div>
   </header>
 
@@ -435,12 +579,19 @@
       </div>
 
       <div id="syncProgressBox" class="sync-progress-wrap hidden">
-        <div style="display:flex;justify-content:space-between;font-weight:700;">
-          <span id="syncProgressText">Syncing full sheet...</span>
-          <span id="syncProgressPct" class="mono">0%</span>
+        <div class="sync-progress-top">
+          <div class="sync-progress-title">
+            <span class="sync-spinner" aria-hidden="true"></span>
+            <span id="syncProgressText">Connecting to Google Sheet...</span>
+          </div>
+          <span id="syncProgressPct" class="mono sync-pct-badge">...</span>
         </div>
-        <div class="sync-progress-track">
+        <div id="syncProgressTrack" class="sync-progress-track indeterminate">
           <div id="syncProgressFill" class="sync-progress-fill"></div>
+        </div>
+        <div class="sync-progress-sub mono">
+          <span id="syncProgressBatch">Preparing batch 1...</span>
+          <span id="syncProgressRows"></span>
         </div>
       </div>
 
@@ -564,7 +715,6 @@
                   <video id="kycVideo" autoplay playsinline muted class="mirror"></video>
                   <canvas id="kycCanvas" class="mirror"></canvas>
 
-                  <!-- FACE & EARS OUTLINE FRAME OVERLAY -->
                   <svg id="faceOutlineSvg" class="face-outline-svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                     <defs>
                       <mask id="faceCutoutMask">
@@ -691,6 +841,7 @@
     let currentFiltered = [];
     let renderLimit = RENDER_STEP;
     let searchTimer = null;
+    let syncHideTimer = null;
     let isSyncing = false;
     let selectedRow = null;
     let formPhotoBase64 = '';
@@ -709,7 +860,7 @@
     let lastVideoTime = -1;
     let lastDetectMs = 0;
 
-    // ---- INDEXEDDB LARGE-DATA CACHE (Supports 50,000+ rows cleanly) ----
+    // ---- INDEXEDDB LARGE-DATA CACHE ----
     function openCacheDb() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
@@ -742,7 +893,6 @@
       const syncedAt = formatTS();
       $('lastSyncMeta').textContent = 'Synced: ' + syncedAt;
       try {
-        // Strip transient _search helper before storing, or store compactly
         const db = await openCacheDb();
         await new Promise((resolve) => {
           const tx = db.transaction(DB_STORE, 'readwrite');
@@ -972,33 +1122,92 @@
       return await res.json();
     }
 
-    function setSyncProgress(loaded, total) {
-      const box = $('syncProgressBox');
-      box.classList.remove('hidden');
-      const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
-      $('syncProgressText').textContent = total > 0
-        ? ('Syncing ' + loaded.toLocaleString() + ' / ' + total.toLocaleString() + ' records...')
-        : ('Syncing ' + loaded.toLocaleString() + ' records...');
-      $('syncProgressPct').textContent = pct + '%';
-      $('syncProgressFill').style.width = pct + '%';
+    function renderSkeletonList() {
+      const list = $('beneficiaryList');
+      list.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const sk = document.createElement('div');
+        sk.className = 'skel-card';
+        sk.innerHTML =
+          '<div class="skel-line" style="width:62%;margin-bottom:8px;"></div>' +
+          '<div class="skel-line" style="width:84%;height:10px;margin-bottom:6px;"></div>' +
+          '<div class="skel-line" style="width:40%;height:10px;"></div>';
+        list.appendChild(sk);
+      }
     }
 
-    // ---- CHUNKED FULL-DATA SYNC ----
+    function setSyncProgress({ state = 'loading', loaded = 0, total = 0, batch = 1 }) {
+      clearTimeout(syncHideTimer);
+      const box = $('syncProgressBox');
+      const track = $('syncProgressTrack');
+      const fill = $('syncProgressFill');
+
+      if (state === 'hidden') {
+        box.classList.add('hidden');
+        box.classList.remove('is-done');
+        return;
+      }
+
+      box.classList.remove('hidden');
+
+      if (state === 'done') {
+        box.classList.add('is-done');
+        track.classList.remove('indeterminate');
+        fill.style.width = '100%';
+        $('syncProgressText').textContent = 'Synced ' + loaded.toLocaleString() + ' records!';
+        $('syncProgressPct').textContent = '100%';
+        $('syncProgressBatch').textContent = 'Saved offline cache';
+        $('syncProgressRows').textContent = 'Ready';
+        syncHideTimer = setTimeout(() => {
+          box.classList.add('hidden');
+          box.classList.remove('is-done');
+        }, 1000);
+        return;
+      }
+
+      box.classList.remove('is-done');
+      if (total <= 0) {
+        track.classList.add('indeterminate');
+        fill.style.width = '38%';
+        $('syncProgressText').textContent = 'Connecting to Panchayat Data...Wait';
+        $('syncProgressPct').textContent = '...';
+        $('syncProgressBatch').textContent = 'Fetching batch 1...';
+        $('syncProgressRows').textContent = '';
+      } else {
+        track.classList.remove('indeterminate');
+        const pct = Math.min(100, Math.round((loaded / total) * 100));
+        fill.style.width = pct + '%';
+        $('syncProgressText').textContent = 'Syncing full sheet...';
+        $('syncProgressPct').textContent = pct + '%';
+        $('syncProgressBatch').textContent = 'Batch ' + batch + ' loaded';
+        $('syncProgressRows').textContent = loaded.toLocaleString() + ' / ' + total.toLocaleString();
+      }
+    }
+
+    // ---- CHUNKED FULL-DATA SYNC WITH ANIMATION ----
     async function syncFromSheet(forceRefresh = false) {
       if (isSyncing) return;
       isSyncing = true;
-      $('btnSync').textContent = 'Syncing...';
+      $('btnSync').classList.add('is-syncing');
+      $('btnSyncLabel').textContent = 'Syncing...';
       $('btnSync').disabled = true;
-      setSyncProgress(0, 0);
+      setSyncProgress({ state: 'loading', loaded: 0, total: 0, batch: 1 });
 
+      if (allRecords.length === 0) {
+        renderSkeletonList();
+      }
+
+      let syncSucceeded = false;
       try {
         const freshRecords = [];
         let offset = 0;
         let hasMore = true;
         let totalRows = 0;
+        let batchNum = 0;
         const hadExisting = allRecords.length > 0;
 
         while (hasMore) {
+          batchNum++;
           const res = await apiPost({
             action: 'getBeneficiaries',
             offset: offset,
@@ -1025,9 +1234,13 @@
 
           hasMore = Boolean(res.hasMore);
           offset = Number(res.nextOffset || (offset + SYNC_CHUNK_SIZE));
-          setSyncProgress(Math.min(offset, totalRows || freshRecords.length), totalRows);
+          setSyncProgress({
+            state: 'loading',
+            loaded: Math.min(offset, totalRows || freshRecords.length),
+            total: totalRows,
+            batch: batchNum
+          });
 
-          // Show first batch immediately on initial empty load so user doesn't wait
           if (!hadExisting && freshRecords.length > 0 && allRecords.length === 0) {
             allRecords = freshRecords.slice();
             populateGpFilter();
@@ -1041,13 +1254,18 @@
         populateGpFilter();
         updateStats();
         renderList(true);
+        syncSucceeded = true;
+        setSyncProgress({ state: 'done', loaded: allRecords.length, total: allRecords.length, batch: batchNum });
         showAlert('Synced ' + allRecords.length.toLocaleString() + ' records successfully.', false);
       } catch (err) {
         showAlert(err.message || 'Network error syncing Data sheet.', true);
       } finally {
         isSyncing = false;
-        $('syncProgressBox').classList.add('hidden');
-        $('btnSync').textContent = 'Sync Sheet';
+        if (!syncSucceeded) {
+          setSyncProgress({ state: 'hidden' });
+        }
+        $('btnSync').classList.remove('is-syncing');
+        $('btnSyncLabel').textContent = 'Sync Sheet';
         $('btnSync').disabled = false;
       }
     }
@@ -1187,7 +1405,6 @@
       appendRenderedSlice(0, initialEnd);
     }
 
-    // Infinite scroll inside list container
     $('beneficiaryList').addEventListener('scroll', () => {
       const el = $('beneficiaryList');
       if (el.scrollTop + el.clientHeight >= el.scrollHeight - 160) {
