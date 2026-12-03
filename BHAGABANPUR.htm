@@ -166,6 +166,81 @@
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+    /* ---- CONFIRMATION MODALS ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: modalFadeIn 0.18s ease-out;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.45);
+      padding: 20px 18px 18px;
+      animation: modalPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .modal-icon.ask {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: var(--blue-700);
+    }
+    .modal-icon.success {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #15803d;
+    }
+    .modal-summary {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 0 16px;
+      font-size: 12.5px;
+      display: grid;
+      gap: 6px;
+    }
+    .modal-sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-sum-k { color: var(--muted); font-weight: 600; }
+    .modal-sum-v { color: var(--text); font-weight: 700; text-align: right; word-break: break-word; }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     /* ---- ANIMATED SYNC PROGRESS CARD ---- */
     .sync-progress-wrap {
       margin-bottom: 12px;
@@ -322,15 +397,16 @@
       overflow-y: auto;
       padding-right: 4px;
       scrollbar-width: thin;
-      scrollbar-color: #93c5fd #eff6ff;
+      scrollbar-color: #c084fc #faf5ff;
     }
     .list-scroll::-webkit-scrollbar { width: 7px; }
-    .list-scroll::-webkit-scrollbar-track { background: #eff6ff; border-radius: 8px; }
-    .list-scroll::-webkit-scrollbar-thumb { background: #60a5fa; border-radius: 8px; }
+    .list-scroll::-webkit-scrollbar-track { background: #faf5ff; border-radius: 8px; }
+    .list-scroll::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 8px; }
 
+    /* ---- PURPLE + WHITE GRADIENT BENEFICIARY ROW & AADHAAR / EPIC CHIPS ---- */
     .ben-card {
-      background: #ffffff;
-      border: 1px solid #dbeafe;
+      background: linear-gradient(135deg, #f3e8ff 0%, #faf5ff 52%, #ffffff 100%);
+      border: 1px solid #d8b4fe;
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 10px;
@@ -338,15 +414,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 8px 20px -16px rgba(107, 33, 168, 0.35);
+    }
+    .ben-doc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .ben-doc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid #c084fc;
+      background: linear-gradient(135deg, #e9d5ff 0%, #f5f3ff 55%, #ffffff 100%);
+      color: #581c87;
+      font-size: 11px;
+      font-weight: 700;
     }
     .edit-pencil-btn {
       width: 44px;
       height: 44px;
       flex-shrink: 0;
       border-radius: 12px;
-      border: 1px solid #bfdbfe;
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      color: var(--blue-700);
+      border: 1px solid #d8b4fe;
+      background: linear-gradient(135deg, #f3e8ff 0%, #ffffff 100%);
+      color: #7e22ce;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -597,7 +692,7 @@
 
       <div class="card" style="padding:12px;">
         <div style="display:grid;gap:8px;">
-          <input id="searchInput" class="input" type="search" placeholder="Search Name, ID, Mobile, Aadhaar, Village, GP..." />
+          <input id="searchInput" class="input" type="search" placeholder="Search Name, ID, Mobile, Aadhaar, EPIC, Village, GP..." />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <select id="gpFilter" class="select">
               <option value="ALL">All GPs / Wards</option>
@@ -817,6 +912,46 @@
     </section>
   </main>
 
+  <!-- PRE-SAVE CONFIRMATION MODAL -->
+  <div id="confirmSaveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon ask">?</div>
+      <h3 id="confirmModalTitle" style="font-size:17px;font-weight:800;text-align:center;">Confirm Save Verification?</h3>
+      <p style="font-size:12.5px;color:#475569;text-align:center;margin-top:4px;">
+        Please review the details below before saving to the Google Sheet.
+      </p>
+      <div class="modal-summary">
+        <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary</span><span id="cfmName" class="modal-sum-v"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary ID</span><span id="cfmId" class="modal-sum-v mono"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Remarks Status</span><span id="cfmRemarks" class="modal-sum-v" style="color:var(--blue-700);"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Operator</span><span id="cfmOperator" class="modal-sum-v"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Date</span><span id="cfmDate" class="modal-sum-v mono"></span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnConfirmCancel" class="btn btn-outline" type="button">Cancel</button>
+        <button id="btnConfirmProceed" class="btn btn-emerald" type="button">Yes, Save Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST-SAVE SUCCESS CONFIRMATION MODAL -->
+  <div id="savedDoneModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon success">✓</div>
+      <h3 id="savedModalTitle" style="font-size:17px;font-weight:800;text-align:center;color:#15803d;">Verification Saved!</h3>
+      <p style="font-size:12.5px;color:#475569;text-align:center;margin-top:4px;">
+        The beneficiary record has been updated in the Google Sheet.
+      </p>
+      <div class="modal-summary" style="background:#f0fdf4;border-color:#bbf7d0;">
+        <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary</span><span id="svdName" class="modal-sum-v"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary ID</span><span id="svdId" class="modal-sum-v mono"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Saved Status</span><span id="svdRemarks" class="modal-sum-v" style="color:#15803d;"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Saved At</span><span id="svdTime" class="modal-sum-v mono"></span></div>
+      </div>
+      <button id="btnSavedOk" class="btn btn-emerald" type="button" style="width:100%;">OK, Back to List</button>
+    </div>
+  </div>
+
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
@@ -844,6 +979,7 @@
     let syncHideTimer = null;
     let isSyncing = false;
     let selectedRow = null;
+    let pendingSavePayload = null;
     let formPhotoBase64 = '';
     let kycPhotoBase64 = '';
     let kycSummaryStr = '';
@@ -946,6 +1082,7 @@
         r.applicantName + ' ' +
         r.applicantMobileNo + ' ' +
         r.aadhaarNo + ' ' +
+        r.epicNo + ' ' +
         r.villageTownCity + ' ' +
         r.gpWard
       ).toLowerCase();
@@ -1169,7 +1306,7 @@
       if (total <= 0) {
         track.classList.add('indeterminate');
         fill.style.width = '38%';
-        $('syncProgressText').textContent = 'Connecting to Panchayat Data...Wait';
+        $('syncProgressText').textContent = 'Connecting to Google Sheet...';
         $('syncProgressPct').textContent = '...';
         $('syncProgressBatch').textContent = 'Fetching batch 1...';
         $('syncProgressRows').textContent = '';
@@ -1326,7 +1463,11 @@
       info.innerHTML =
         '<div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(r.applicantName) + '</div>' +
         '<div class="mono" style="font-size:11.5px;color:#475569;margin-top:2px;">ID: ' + escapeHtml(r.beneficiaryId) + ' · ' + escapeHtml(r.villageTownCity || '—') + ' (' + escapeHtml(r.gpWard || '—') + ')</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:' + statusColor + ';margin-top:3px;">' + escapeHtml(r.remarks || 'Pending Verification') + (r.date ? ' · ' + escapeHtml(r.date) : '') + '</div>';
+        '<div class="ben-doc-row">' +
+          '<span class="ben-doc-chip mono">Aadhaar: ' + escapeHtml(r.aadhaarNo || '—') + '</span>' +
+          '<span class="ben-doc-chip mono">EPIC: ' + escapeHtml(r.epicNo || '—') + '</span>' +
+        '</div>' +
+        '<div style="font-size:11.5px;font-weight:700;color:' + statusColor + ';margin-top:5px;">' + escapeHtml(r.remarks || 'Pending Verification') + (r.date ? ' · ' + escapeHtml(r.date) : '') + '</div>';
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
@@ -2059,7 +2200,88 @@
 
     $('remarksSelect').onchange = updateSaveGate;
 
-    $('verifyForm').onsubmit = async (e) => {
+    // ---- PRE-SAVE CONFIRMATION & POST-SAVE CONFIRMATION ----
+    function openConfirmSaveModal(remarks, isAlive) {
+      pendingSavePayload = {
+        action: 'updateBeneficiary',
+        rowNumber: selectedRow.rowNumber,
+        beneficiaryId: selectedRow.beneficiaryId,
+        gpWard: selectedRow.gpWard,
+        remarks,
+        lifeCertificateBase64: isAlive ? formPhotoBase64 : '',
+        lifeCertificateText: isAlive ? selectedRow.lifeCertificateForm : '',
+        beneficiaryKycSummary: isAlive ? (kycSummaryStr || selectedRow.beneficiaryKycData) : '',
+        beneficiaryKycPhotoBase64: isAlive ? kycPhotoBase64 : '',
+        userName: OPERATOR.userName,
+        date: formatDDMMYYYY(),
+        timeStamp: formatTS(),
+      };
+
+      $('cfmName').textContent = selectedRow.applicantName || '—';
+      $('cfmId').textContent = selectedRow.beneficiaryId || '—';
+      $('cfmRemarks').textContent = remarks;
+      $('cfmOperator').textContent = OPERATOR.userName;
+      $('cfmDate').textContent = pendingSavePayload.date;
+      $('confirmSaveModal').classList.remove('hidden');
+    }
+
+    function closeConfirmSaveModal() {
+      $('confirmSaveModal').classList.add('hidden');
+    }
+
+    function openSavedDoneModal(name, id, remarks, savedTime) {
+      $('svdName').textContent = name || '—';
+      $('svdId').textContent = id || '—';
+      $('svdRemarks').textContent = remarks || '—';
+      $('svdTime').textContent = savedTime || formatTS();
+      $('savedDoneModal').classList.remove('hidden');
+    }
+
+    $('btnConfirmCancel').onclick = () => {
+      pendingSavePayload = null;
+      closeConfirmSaveModal();
+    };
+
+    $('btnConfirmProceed').onclick = async () => {
+      if (!selectedRow || !pendingSavePayload) return;
+      const payload = pendingSavePayload;
+      pendingSavePayload = null;
+      closeConfirmSaveModal();
+
+      $('btnSaveRecord').disabled = true;
+      $('btnSaveRecord').textContent = 'Saving...';
+      try {
+        const res = await apiPost(payload);
+        if (!res.ok) {
+          showAlert(res.error || 'Failed to save record.', true);
+          return;
+        }
+        Object.assign(selectedRow, res.updated);
+        indexRowSearch(selectedRow);
+        await writeLocalCache(allRecords);
+        updateStats();
+        renderList(false);
+        $('editView').classList.add('hidden');
+        $('listView').classList.remove('hidden');
+        showAlert('Saved ' + selectedRow.applicantName + ' (' + payload.remarks + ').', false);
+        openSavedDoneModal(
+          selectedRow.applicantName,
+          selectedRow.beneficiaryId,
+          payload.remarks,
+          payload.timeStamp
+        );
+      } catch (err) {
+        showAlert(err.message || 'Save failed.', true);
+      } finally {
+        updateSaveGate();
+      }
+    };
+
+    $('btnSavedOk').onclick = () => {
+      $('savedDoneModal').classList.add('hidden');
+    };
+
+    $('verifyForm').onsubmit = (e) => {
       e.preventDefault();
       if (!selectedRow) return;
       const remarks = $('remarksSelect').value;
@@ -2079,39 +2301,7 @@
         return;
       }
 
-      $('btnSaveRecord').disabled = true;
-      $('btnSaveRecord').textContent = 'Saving...';
-      try {
-        const res = await apiPost({
-          action: 'updateBeneficiary',
-          rowNumber: selectedRow.rowNumber,
-          beneficiaryId: selectedRow.beneficiaryId,
-          gpWard: selectedRow.gpWard,
-          remarks,
-          lifeCertificateBase64: isAlive ? formPhotoBase64 : '',
-          lifeCertificateText: isAlive ? selectedRow.lifeCertificateForm : '',
-          beneficiaryKycSummary: isAlive ? (kycSummaryStr || selectedRow.beneficiaryKycData) : '',
-          beneficiaryKycPhotoBase64: isAlive ? kycPhotoBase64 : '',
-          userName: OPERATOR.userName,
-          date: formatDDMMYYYY(),
-          timeStamp: formatTS(),
-        });
-        if (!res.ok) {
-          showAlert(res.error || 'Failed to save record.', true);
-          return;
-        }
-        Object.assign(selectedRow, res.updated);
-        await writeLocalCache(allRecords);
-        updateStats();
-        renderList(false);
-        $('editView').classList.add('hidden');
-        $('listView').classList.remove('hidden');
-        showAlert('Saved ' + selectedRow.applicantName + ' (' + remarks + ').', false);
-      } catch (err) {
-        showAlert(err.message || 'Save failed.', true);
-      } finally {
-        updateSaveGate();
-      }
+      openConfirmSaveModal(remarks, isAlive);
     };
 
     $('searchInput').oninput = () => {
