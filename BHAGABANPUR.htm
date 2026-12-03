@@ -41,23 +41,29 @@
     .app-header {
       background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--sky-500) 100%);
       color: #fff;
-      padding: 12px 14px;
+      padding: 10px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
       box-shadow: 0 10px 26px -12px rgba(15, 58, 138, 0.5);
     }
     .header-inner {
-      max-width: 680px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .sync-btn {
       min-height: 40px;
-      padding: 0 14px;
+      padding: 0 12px;
       border-radius: 11px;
       border: 1px solid rgba(255,255,255,0.3);
       background: rgba(255,255,255,0.16);
@@ -71,13 +77,18 @@
       align-items: center;
       gap: 6px;
     }
+    .sync-btn.is-active-tab {
+      background: #ffffff;
+      color: var(--blue-900);
+      border-color: #ffffff;
+    }
     .sync-btn:disabled { opacity: 0.8; cursor: wait; }
     .sync-btn.is-syncing .sync-icon {
       animation: wcdSpin 0.85s linear infinite;
     }
 
     .main-shell {
-      max-width: 680px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 14px 12px 24px;
     }
@@ -159,12 +170,105 @@
       color: #fff;
       box-shadow: 0 10px 22px -10px rgba(22, 163, 74, 0.65);
     }
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
     .btn-outline {
       background: #fff;
       color: var(--blue-900);
       border: 1px solid #bfdbfe;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ---- LIVE CLOUD QUEUE BANNER & CARDS ---- */
+    .cloud-strip {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #93c5fd;
+      background: #ffffff;
+      box-shadow: 0 10px 24px -18px rgba(29, 78, 216, 0.38);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .cloud-strip.state-synced {
+      border-color: #86efac;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+    }
+    .cloud-strip.state-offline {
+      border-color: #fca5a5;
+      background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    }
+    .cloud-strip.state-warn {
+      border-color: #fcd34d;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .cloud-strip-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cloud-track {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+    .cloud-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cloud-fill.is-stripes {
+      background-color: var(--blue-600);
+      background-image:
+        linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.28) 25%,
+          transparent 25%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.28) 50%,
+          rgba(255, 255, 255, 0.28) 75%,
+          transparent 75%,
+          transparent
+        ),
+        linear-gradient(90deg, var(--blue-700), var(--sky-500));
+      background-size: 20px 20px, 100% 100%;
+      animation: wcdStripes 0.9s linear infinite;
+    }
+    .cloud-fill.is-emerald { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .cloud-fill.is-amber { background: #f59e0b; }
+    .cloud-fill.is-red { background: #dc2626; }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .queue-grid, .ben-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-card.is-uploading { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+    .q-card.is-synced { border-color: #bbf7d0; }
+    .q-card.is-failed { border-color: #fca5a5; }
+    .q-card.is-queued { border-color: #fde68a; }
 
     /* ---- CONFIRMATION MODALS ---- */
     .modal-backdrop {
@@ -272,12 +376,13 @@
       min-width: 0;
     }
     .sync-spinner {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 999px;
       border: 2.5px solid #bfdbfe;
       border-top-color: var(--blue-700);
       flex-shrink: 0;
+      display: inline-block;
       animation: wcdSpin 0.8s linear infinite;
     }
     .sync-progress-wrap.is-done .sync-spinner {
@@ -300,15 +405,7 @@
     .sync-pct-badge {
       font-size: 11.5px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #dbeafe;
-      color: #1d4ed8;
       white-space: nowrap;
-    }
-    .sync-progress-wrap.is-done .sync-pct-badge {
-      background: #dcfce7;
-      color: #15803d;
     }
     .sync-progress-track {
       position: relative;
@@ -397,51 +494,59 @@
       overflow-y: auto;
       padding-right: 4px;
       scrollbar-width: thin;
-      scrollbar-color: #c084fc #faf5ff;
+      scrollbar-color: #93c5fd #eff6ff;
     }
     .list-scroll::-webkit-scrollbar { width: 7px; }
-    .list-scroll::-webkit-scrollbar-track { background: #faf5ff; border-radius: 8px; }
-    .list-scroll::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 8px; }
+    .list-scroll::-webkit-scrollbar-track { background: #eff6ff; border-radius: 8px; }
+    .list-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 8px; }
 
-    /* ---- PURPLE + WHITE GRADIENT BENEFICIARY ROW & AADHAAR / EPIC CHIPS ---- */
+    /* ---- CLEAN BENEFICIARY CARD + INLINE REAL-TIME CLOUD SYNC STATUS ---- */
     .ben-card {
-      background: linear-gradient(135deg, #f3e8ff 0%, #faf5ff 52%, #ffffff 100%);
-      border: 1px solid #d8b4fe;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 10px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 8px 20px -16px rgba(15, 58, 138, 0.25);
+    }
+    @media (min-width: 768px) {
+      .ben-card { margin-bottom: 0; }
+    }
+    .ben-card.sync-uploading { border-color: #60a5fa; background: #f8fbff; }
+    .ben-card.sync-queued { border-color: #fcd34d; background: #fffdf5; }
+    .ben-card.sync-synced { border-color: #bbf7d0; }
+    .ben-card.sync-failed { border-color: #fca5a5; background: #fffafa; }
+
+    .ben-card-main {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 8px 20px -16px rgba(107, 33, 168, 0.35);
     }
-    .ben-doc-row {
+    .ben-meta-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 4px 10px;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: #334155;
     }
-    .ben-doc-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      border: 1px solid #c084fc;
-      background: linear-gradient(135deg, #e9d5ff 0%, #f5f3ff 55%, #ffffff 100%);
-      color: #581c87;
-      font-size: 11px;
-      font-weight: 700;
+    .ben-cloud-bar {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 7px;
+      font-size: 11.5px;
     }
     .edit-pencil-btn {
       width: 44px;
       height: 44px;
       flex-shrink: 0;
       border-radius: 12px;
-      border: 1px solid #d8b4fe;
-      background: linear-gradient(135deg, #f3e8ff 0%, #ffffff 100%);
-      color: #7e22ce;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--blue-900);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -456,6 +561,11 @@
       font-size: 12.5px;
       padding-top: 12px;
       border-top: 1px solid #e2e8f0;
+    }
+    @media (min-width: 640px) {
+      .detail-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
     .kv-k { font-size: 11px; color: var(--muted); }
     .kv-v { font-weight: 600; color: var(--text); word-break: break-word; }
@@ -624,7 +734,7 @@
       width: 48px; height: 58px; object-fit: cover; border-radius: 6px;
       border: 1px solid #86efac; background: #0f172a;
     }
-    .alert { padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; }
+    .alert { padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; font-weight: 600; }
     .alert-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
     .alert-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
     .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 12px; padding: 10px 12px; border-radius: 10px; }
@@ -637,15 +747,21 @@
         <h1 style="font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">WCD Life Certificate</h1>
         <div id="operatorLine" style="font-size:11.5px;opacity:0.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
       </div>
-      <button id="btnSync" class="sync-btn" type="button">
-        <svg class="sync-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-          <path d="M3 3v5h5" />
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-          <path d="M16 16h5v5" />
-        </svg>
-        <span id="btnSyncLabel">Sync Sheet</span>
-      </button>
+      <div class="header-actions">
+        <button id="btnToggleQueueView" class="sync-btn" type="button">
+          <span>Queue</span>
+          <span id="hdrQueueCount" class="mono">(0)</span>
+        </button>
+        <button id="btnSync" class="sync-btn" type="button">
+          <svg class="sync-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          <span id="btnSyncLabel">Sync Sheet</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -673,6 +789,7 @@
         <div class="stat-tile"><div class="stat-k">Other</div><div id="statOther" class="stat-v" style="color:var(--muted);">0</div></div>
       </div>
 
+      <!-- SHEET DOWNLOAD PROGRESS -->
       <div id="syncProgressBox" class="sync-progress-wrap hidden">
         <div class="sync-progress-top">
           <div class="sync-progress-title">
@@ -690,6 +807,22 @@
         </div>
       </div>
 
+      <!-- REAL-TIME SEQUENTIAL CLOUD UPLOAD STRIP -->
+      <div id="cloudStripBox" class="cloud-strip hidden">
+        <div class="cloud-strip-top">
+          <div style="min-width:0;flex:1;">
+            <div id="cloudStripTitle" style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;"></div>
+            <div id="cloudStripSub" class="mono" style="font-size:11px;color:#475569;margin-top:2px;"></div>
+          </div>
+          <button id="btnOpenQueueFromStrip" type="button" class="btn btn-outline" style="min-height:38px;font-size:12px;padding:0 12px;">
+            View Upload Queue
+          </button>
+        </div>
+        <div class="cloud-track">
+          <div id="cloudStripFill" class="cloud-fill is-stripes" style="width:0%;"></div>
+        </div>
+      </div>
+
       <div class="card" style="padding:12px;">
         <div style="display:grid;gap:8px;">
           <input id="searchInput" class="input" type="search" placeholder="Search Name, ID, Mobile, Aadhaar, EPIC, Village, GP..." />
@@ -699,12 +832,15 @@
             </select>
             <select id="statusFilter" class="select">
               <option value="ALL">All Statuses</option>
-              <option value="PENDING">Pending Only</option>
+              <option value="PENDING">Pending Verification</option>
               <option value="Alive">Alive</option>
               <option value="Death">Death</option>
               <option value="Shifted">Shifted</option>
               <option value="Absent">Absent</option>
               <option value="Not Traced">Not Traced</option>
+              <option value="CLOUD_PENDING">Pending Cloud Upload</option>
+              <option value="CLOUD_SYNCED">Safely Uploaded to Cloud</option>
+              <option value="CLOUD_FAILED">Failed Cloud Upload</option>
             </select>
           </div>
           <div id="syncMetaLine" style="font-size:11px;color:#475569;display:flex;justify-content:space-between;gap:8px;">
@@ -719,11 +855,57 @@
       </div>
     </section>
 
+    <!-- DEDICATED REAL-TIME CLOUD UPLOAD QUEUE VIEW -->
+    <section id="queueView" class="hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+        <button id="btnQueueBackToList" class="btn btn-outline" type="button" style="min-height:44px;">
+          ← Back to Beneficiaries
+        </button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnRetryAllFailed" class="btn btn-danger hidden" type="button" style="min-height:44px;font-size:12px;">
+            Retry All Failed
+          </button>
+          <button id="btnPauseResumeQueue" class="btn btn-outline hidden" type="button" style="min-height:44px;font-size:12px;">
+            Pause Upload
+          </button>
+          <button id="btnClearSyncedQueue" class="btn btn-outline hidden" type="button" style="min-height:44px;font-size:12px;">
+            Clear Uploaded
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <h2 style="font-size:16px;font-weight:800;">Sequential Cloud Upload Queue</h2>
+            <p style="font-size:12px;color:#475569;margin-top:3px;">
+              Records save immediately to local storage and upload one by one to Google Sheet without blocking your work.
+            </p>
+          </div>
+          <div class="mono" style="text-align:right;">
+            <div id="qOverallCounter" style="font-size:16px;font-weight:800;color:#0f3a8a;">0 / 0 Uploaded</div>
+            <div id="qOverallPct" style="font-size:11px;color:#64748b;">100% Complete</div>
+          </div>
+        </div>
+        <div class="cloud-track" style="height:9px;margin-top:12px;">
+          <div id="qOverallFill" class="cloud-fill is-emerald" style="width:100%;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:#475569;">
+          <span id="qWorkerStatus" style="font-weight:700;">Idle</span>
+          <span id="qBreakdown" class="mono">Uploading: 0 · Queued: 0 · Failed: 0 · Synced: 0</span>
+        </div>
+      </div>
+
+      <div id="queueItemsContainer" class="queue-grid"></div>
+    </section>
+
     <!-- EDIT / VERIFICATION VIEW -->
     <section id="editView" class="hidden">
       <button id="btnBackToList" class="btn btn-outline" type="button" style="width:100%;margin-bottom:12px;justify-content:flex-start;">
         ← Back to Beneficiary List
       </button>
+
+      <div id="editCloudBanner" class="hidden" style="margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;"></div>
 
       <div id="detCard" class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
@@ -906,7 +1088,7 @@
         <div id="saveGateNote" class="alert-warn hidden"></div>
 
         <button id="btnSaveRecord" class="btn btn-grad" type="submit" style="width:100%;min-height:50px;font-size:14px;">
-          Save Verification to Sheet
+          Save Verification Instantly
         </button>
       </form>
     </section>
@@ -916,9 +1098,9 @@
   <div id="confirmSaveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-card">
       <div class="modal-icon ask">?</div>
-      <h3 id="confirmModalTitle" style="font-size:17px;font-weight:800;text-align:center;">Confirm Save Verification?</h3>
+      <h3 id="confirmModalTitle" style="font-size:17px;font-weight:800;text-align:center;">Confirm Instant Save?</h3>
       <p style="font-size:12.5px;color:#475569;text-align:center;margin-top:4px;">
-        Please review the details below before saving to the Google Sheet.
+        This saves immediately to local storage and queues for gradual one-by-one upload to the Google Sheet.
       </p>
       <div class="modal-summary">
         <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary</span><span id="cfmName" class="modal-sum-v"></span></div>
@@ -929,26 +1111,26 @@
       </div>
       <div class="modal-actions">
         <button id="btnConfirmCancel" class="btn btn-outline" type="button">Cancel</button>
-        <button id="btnConfirmProceed" class="btn btn-emerald" type="button">Yes, Save Now</button>
+        <button id="btnConfirmProceed" class="btn btn-emerald" type="button">Save &amp; Queue</button>
       </div>
     </div>
   </div>
 
-  <!-- POST-SAVE SUCCESS CONFIRMATION MODAL -->
+  <!-- POST-SAVE INSTANT LOCAL CONFIRMATION MODAL -->
   <div id="savedDoneModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
     <div class="modal-card">
       <div class="modal-icon success">✓</div>
-      <h3 id="savedModalTitle" style="font-size:17px;font-weight:800;text-align:center;color:#15803d;">Verification Saved!</h3>
+      <h3 id="savedModalTitle" style="font-size:17px;font-weight:800;text-align:center;color:#15803d;">Saved Locally — Syncing to Cloud</h3>
       <p style="font-size:12.5px;color:#475569;text-align:center;margin-top:4px;">
-        The beneficiary record has been updated in the Google Sheet.
+        The record is safely saved on your device and queued for sequential upload to Google Sheet.
       </p>
       <div class="modal-summary" style="background:#f0fdf4;border-color:#bbf7d0;">
         <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary</span><span id="svdName" class="modal-sum-v"></span></div>
         <div class="modal-sum-row"><span class="modal-sum-k">Beneficiary ID</span><span id="svdId" class="modal-sum-v mono"></span></div>
         <div class="modal-sum-row"><span class="modal-sum-k">Saved Status</span><span id="svdRemarks" class="modal-sum-v" style="color:#15803d;"></span></div>
-        <div class="modal-sum-row"><span class="modal-sum-k">Saved At</span><span id="svdTime" class="modal-sum-v mono"></span></div>
+        <div class="modal-sum-row"><span class="modal-sum-k">Saved Locally At</span><span id="svdTime" class="modal-sum-v mono"></span></div>
       </div>
-      <button id="btnSavedOk" class="btn btn-emerald" type="button" style="width:100%;">OK, Back to List</button>
+      <button id="btnSavedOk" class="btn btn-emerald" type="button" style="width:100%;">OK, Next Beneficiary</button>
     </div>
   </div>
 
@@ -967,8 +1149,12 @@
 
     const $ = (id) => document.getElementById(id);
     const DB_NAME = 'WCD_Verification_DB';
+    const DB_VERSION = 2;
     const DB_STORE = 'kv';
+    const QUEUE_STORE = 'uploadQueue';
     const CACHE_KEY = 'wcd_full_data_v1';
+    const LS_QUEUE_META_KEY = 'wcd_upload_queue_meta_v1';
+    const LS_PATCHES_KEY = 'wcd_beneficiary_patches_v1';
     const SYNC_CHUNK_SIZE = 2000;
     const RENDER_STEP = 100;
 
@@ -985,6 +1171,14 @@
     let kycSummaryStr = '';
     let kycAllPassed = false;
 
+    // Cloud Queue State
+    let uploadQueue = [];
+    let queueByBeneficiary = new Map();
+    let isProcessingQueue = false;
+    let isQueuePaused = false;
+    let isOnline = navigator.onLine;
+    let activeView = 'list'; // 'list' | 'edit' | 'queue'
+
     let formStream = null;
     let formFacing = 'environment';
     let formDeviceId = '';
@@ -996,14 +1190,18 @@
     let lastVideoTime = -1;
     let lastDetectMs = 0;
 
-    // ---- INDEXEDDB LARGE-DATA CACHE ----
+    // ---- DUAL-LAYER LOCAL PERSISTENCE (INDEXEDDB + LOCALSTORAGE MIRROR) ----
     function openCacheDb() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
-        const req = indexedDB.open(DB_NAME, 1);
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains(DB_STORE)) {
-            req.result.createObjectStore(DB_STORE);
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+          if (!db.objectStoreNames.contains(QUEUE_STORE)) {
+            db.createObjectStore(QUEUE_STORE, { keyPath: 'id' });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -1037,6 +1235,136 @@
           tx.onerror = () => resolve();
         });
       } catch {}
+    }
+
+    function saveLocalPatchSync(beneficiaryId, patch) {
+      try {
+        const map = JSON.parse(localStorage.getItem(LS_PATCHES_KEY) || '{}');
+        map[beneficiaryId] = patch;
+        localStorage.setItem(LS_PATCHES_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function removeLocalPatchSync(beneficiaryId) {
+      try {
+        const map = JSON.parse(localStorage.getItem(LS_PATCHES_KEY) || '{}');
+        delete map[beneficiaryId];
+        localStorage.setItem(LS_PATCHES_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function readLocalPatchesSync() {
+      try {
+        return JSON.parse(localStorage.getItem(LS_PATCHES_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function mirrorQueueToLocalStorage(items) {
+      try {
+        const lightweight = items.map(it => ({
+          ...it,
+          payload: {
+            ...it.payload,
+            lifeCertificateBase64: it.payload.lifeCertificateBase64 ? '[IDB]' : '',
+            beneficiaryKycPhotoBase64: it.payload.beneficiaryKycPhotoBase64 ? '[IDB]' : ''
+          }
+        }));
+        localStorage.setItem(LS_QUEUE_META_KEY, JSON.stringify(lightweight));
+      } catch {}
+    }
+
+    async function readUploadQueueFromDb() {
+      try {
+        const db = await openCacheDb();
+        const items = await new Promise((resolve) => {
+          const tx = db.transaction(QUEUE_STORE, 'readonly');
+          const req = tx.objectStore(QUEUE_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+        const normalized = items
+          .map(it => it.status === 'uploading'
+            ? { ...it, status: 'queued', progressPct: 12, stageText: 'Queued after reload — ready to sync' }
+            : it)
+          .sort((a, b) => a.id.localeCompare(b.id));
+        mirrorQueueToLocalStorage(normalized);
+        return normalized;
+      } catch {
+        try {
+          return JSON.parse(localStorage.getItem(LS_QUEUE_META_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      }
+    }
+
+    async function persistUploadQueue(items) {
+      mirrorQueueToLocalStorage(items);
+      try {
+        const db = await openCacheDb();
+        await new Promise((resolve) => {
+          const tx = db.transaction(QUEUE_STORE, 'readwrite');
+          const store = tx.objectStore(QUEUE_STORE);
+          store.clear();
+          for (const it of items) {
+            store.put(it);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {
+        try {
+          localStorage.setItem(LS_QUEUE_META_KEY, JSON.stringify(items));
+        } catch {}
+      }
+    }
+
+    function rebuildQueueIndex() {
+      queueByBeneficiary = new Map();
+      for (let i = 0; i < uploadQueue.length; i++) {
+        queueByBeneficiary.set(uploadQueue[i].beneficiaryId, uploadQueue[i]);
+      }
+    }
+
+    function applyLocalPatchesToRows(rows) {
+      const patches = readLocalPatchesSync();
+      const pendingMap = new Map();
+      for (const item of uploadQueue) {
+        if (item.status === 'queued' || item.status === 'uploading' || item.status === 'failed') {
+          pendingMap.set(item.beneficiaryId, item);
+        }
+      }
+      if (pendingMap.size === 0 && Object.keys(patches).length === 0) return rows;
+
+      return rows.map(row => {
+        const pending = pendingMap.get(row.beneficiaryId);
+        const patch = patches[row.beneficiaryId];
+        if (pending) {
+          return indexRowSearch({
+            ...row,
+            remarks: pending.payload.remarks,
+            userName: pending.payload.userName,
+            date: pending.payload.date,
+            timeStamp: pending.payload.timeStamp,
+            beneficiaryKycData: pending.payload.beneficiaryKycSummary || row.beneficiaryKycData,
+            lifeCertificateForm: pending.payload.lifeCertificateText || (pending.hasLifeCertPhoto ? 'Local photo queued for upload' : row.lifeCertificateForm)
+          });
+        }
+        if (patch && (!row.remarks || row.timeStamp !== patch.timeStamp)) {
+          return indexRowSearch({
+            ...row,
+            remarks: patch.remarks || row.remarks,
+            userName: patch.userName || row.userName,
+            date: patch.date || row.date,
+            timeStamp: patch.timeStamp || row.timeStamp,
+            beneficiaryKycData: patch.beneficiaryKycData || row.beneficiaryKycData,
+            lifeCertificateForm: patch.lifeCertificateForm || row.lifeCertificateForm
+          });
+        }
+        return row;
+      });
     }
 
     function unpackCompactRow(arr) {
@@ -1078,59 +1406,15 @@
 
     function indexRowSearch(r) {
       r._search = (
-        r.beneficiaryId + ' ' +
-        r.applicantName + ' ' +
-        r.applicantMobileNo + ' ' +
-        r.aadhaarNo + ' ' +
-        r.epicNo + ' ' +
-        r.villageTownCity + ' ' +
-        r.gpWard
+        (r.beneficiaryId || '') + ' ' +
+        (r.applicantName || '') + ' ' +
+        (r.applicantMobileNo || '') + ' ' +
+        (r.aadhaarNo || '') + ' ' +
+        (r.epicNo || '') + ' ' +
+        (r.villageTownCity || '') + ' ' +
+        (r.gpWard || '')
       ).toLowerCase();
       return r;
-    }
-
-    function setFocusedFaceRdMode(active) {
-      const box = $('kycCamBox');
-      box.classList.toggle('rd-fullscreen', active);
-      $('appHeader').classList.toggle('hidden', active);
-      if (active) {
-        $('listView').classList.add('hidden');
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
-    }
-
-    function updateSaveGate() {
-      if (!selectedRow) return;
-      const remarks = $('remarksSelect').value;
-      const isAlive = remarks === 'Alive';
-
-      $('aliveOnlySection').classList.toggle('hidden', !isAlive);
-      if (!isAlive) {
-        stopFormCam();
-        stopKycCam();
-        $('saveGateNote').classList.add('hidden');
-        $('btnSaveRecord').disabled = false;
-        $('btnSaveRecord').textContent = 'Save Verification to Sheet';
-        return;
-      }
-
-      const existingAlive = String(selectedRow.beneficiaryKycData || '').includes('ALIVE_VERIFIED');
-      const faceRdPassed = kycSummaryStr ? kycAllPassed : existingAlive;
-      const lifeCertReady = Boolean(formPhotoBase64 || selectedRow.lifeCertificateForm);
-      const blocked = !faceRdPassed || !lifeCertReady;
-      $('btnSaveRecord').disabled = blocked;
-      if (blocked) {
-        $('saveGateNote').classList.remove('hidden');
-        $('saveGateNote').textContent = !faceRdPassed
-          ? 'Complete all 8 Face RD & Ear checks (Face, Head, Left Eye, Right Eye, Lips, Blink, Lips Move, Ear Capture) to enable Save.'
-          : 'Capture or upload the Life Certificate Form photo to enable Save.';
-        $('btnSaveRecord').textContent = 'Complete Face RD & Form to Save';
-      } else {
-        $('saveGateNote').classList.add('hidden');
-        $('btnSaveRecord').textContent = 'Save Verification to Sheet';
-      }
     }
 
     function formatDDMMYYYY(d = new Date()) {
@@ -1143,7 +1427,10 @@
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    $('operatorLine').textContent = OPERATOR.userName + ' · Full Data';
+    function updateHeaderLine() {
+      $('operatorLine').textContent = OPERATOR.userName + ' · ' + (isOnline ? 'Online' : 'Offline Mode');
+    }
+    updateHeaderLine();
     $('fieldUserName').value = OPERATOR.userName;
     $('fieldDate').value = formatDDMMYYYY();
 
@@ -1152,13 +1439,431 @@
       el.textContent = msg;
       el.className = 'alert ' + (isErr ? 'alert-err' : 'alert-ok');
       el.classList.remove('hidden');
-      if (!isErr) setTimeout(() => el.classList.add('hidden'), 4500);
+      if (!isErr) setTimeout(() => el.classList.add('hidden'), 4200);
     }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      $('listView').classList.toggle('hidden', viewName !== 'list');
+      $('queueView').classList.toggle('hidden', viewName !== 'queue');
+      $('editView').classList.toggle('hidden', viewName !== 'edit');
+      $('btnToggleQueueView').classList.toggle('is-active-tab', viewName === 'queue');
+      if (viewName === 'queue') {
+        renderQueueView();
+      } else if (viewName === 'list') {
+        renderList(false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---- REAL-TIME CLOUD SYNC UI RENDERING ----
+    function updateCloudSyncUi() {
+      rebuildQueueIndex();
+      const total = uploadQueue.length;
+      const synced = uploadQueue.filter(q => q.status === 'synced').length;
+      const uploading = uploadQueue.find(q => q.status === 'uploading');
+      const queued = uploadQueue.filter(q => q.status === 'queued').length;
+      const failed = uploadQueue.filter(q => q.status === 'failed').length;
+      const pending = queued + (uploading ? 1 : 0);
+      const badgeCount = (pending + failed) > 0 ? (pending + failed) : total;
+
+      $('hdrQueueCount').textContent = '(' + badgeCount + ')';
+
+      const strip = $('cloudStripBox');
+      if (total === 0) {
+        strip.classList.add('hidden');
+      } else {
+        strip.classList.remove('hidden');
+        const pct = Math.round((synced / total) * 100);
+        const fill = $('cloudStripFill');
+        fill.style.width = pct + '%';
+
+        strip.classList.remove('state-synced', 'state-offline', 'state-warn');
+        fill.className = 'cloud-fill';
+
+        if (!isOnline && pending > 0) {
+          strip.classList.add('state-offline');
+          fill.classList.add('is-red');
+          $('cloudStripTitle').innerHTML = '<span style="color:#dc2626;">Offline · ' + pending + ' saved locally waiting to upload</span>';
+        } else if (isQueuePaused && pending > 0) {
+          strip.classList.add('state-warn');
+          fill.classList.add('is-amber');
+          $('cloudStripTitle').innerHTML = '<span style="color:#b45309;">Upload paused · ' + pending + ' waiting</span>';
+        } else if (uploading) {
+          fill.classList.add('is-stripes');
+          $('cloudStripTitle').innerHTML = '<span class="sync-spinner"></span><span>Uploading: ' + escapeHtml(uploading.applicantName) + ' (' + escapeHtml(uploading.beneficiaryId) + ')</span>';
+        } else if (failed > 0) {
+          strip.classList.add('state-warn');
+          fill.classList.add('is-amber');
+          $('cloudStripTitle').innerHTML = '<span style="color:#b45309;">' + failed + ' upload failed · ' + synced + ' safely in cloud</span>';
+        } else {
+          strip.classList.add('state-synced');
+          fill.classList.add('is-emerald');
+          $('cloudStripTitle').innerHTML = '<span style="color:#15803d;">✓ All ' + synced + ' local records safely uploaded to cloud</span>';
+        }
+
+        $('cloudStripSub').textContent = 'Cloud progress: ' + synced + ' / ' + total + ' synced (' + pct + '%)' + (queued > 0 ? ' · ' + queued + ' queued next' : '');
+      }
+
+      if (activeView === 'queue') {
+        renderQueueView();
+      } else if (activeView === 'edit' && selectedRow) {
+        renderEditCloudBanner(selectedRow.beneficiaryId);
+      }
+      updateVisibleBeneficiaryCardsSyncState();
+    }
+
+    function buildInlineCloudHtml(qItem, queuePos) {
+      if (!qItem) return '';
+      if (qItem.status === 'uploading') {
+        const pct = Math.max(30, qItem.progressPct || 40);
+        return (
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:#1d4ed8;">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;"><span class="sync-spinner" style="width:12px;height:12px;border-width:2px;"></span><span>Uploading to Cloud Sheet...</span></span>' +
+            '<span class="mono">' + pct + '%</span>' +
+          '</div>' +
+          '<div class="cloud-track" style="height:5px;margin-top:6px;"><div class="cloud-fill is-stripes" style="width:' + pct + '%;"></div></div>'
+        );
+      }
+      if (qItem.status === 'queued') {
+        return (
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:#b45309;">' +
+            '<span>Saved locally · Queued for cloud (#' + queuePos + ')</span>' +
+            '<span class="mono" style="font-size:10.5px;color:#64748b;">' + escapeHtml(qItem.queuedAt) + '</span>' +
+          '</div>'
+        );
+      }
+      if (qItem.status === 'synced') {
+        return (
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:#15803d;">' +
+            '<span>✓ Safely uploaded to cloud</span>' +
+            '<span class="mono" style="font-size:10.5px;">' + escapeHtml(qItem.syncedAt || qItem.queuedAt) + '</span>' +
+          '</div>'
+        );
+      }
+      if (qItem.status === 'failed') {
+        return (
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<span style="font-weight:600;color:#dc2626;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Upload failed: ' + escapeHtml(qItem.error || 'Network error') + '</span>' +
+            '<button type="button" data-retry-id="' + escapeHtml(qItem.id) + '" class="btn btn-danger" style="min-height:32px;padding:0 10px;font-size:11px;border-radius:8px;">Retry</button>' +
+          '</div>'
+        );
+      }
+      return '';
+    }
+
+    function getQueuePositions() {
+      const posMap = new Map();
+      let p = 1;
+      for (const item of uploadQueue) {
+        if (item.status === 'queued') posMap.set(item.id, p++);
+      }
+      return posMap;
+    }
+
+    function updateVisibleBeneficiaryCardsSyncState() {
+      const cards = document.querySelectorAll('.ben-card[data-ben-id]');
+      if (!cards.length) return;
+      const posMap = getQueuePositions();
+
+      cards.forEach(card => {
+        const benId = card.getAttribute('data-ben-id');
+        const qItem = queueByBeneficiary.get(benId);
+        card.classList.remove('sync-uploading', 'sync-queued', 'sync-synced', 'sync-failed');
+        const bar = card.querySelector('.ben-cloud-bar');
+        if (!bar) return;
+
+        if (!qItem) {
+          bar.classList.add('hidden');
+          bar.innerHTML = '';
+          return;
+        }
+        card.classList.add('sync-' + qItem.status);
+        bar.classList.remove('hidden');
+        bar.innerHTML = buildInlineCloudHtml(qItem, posMap.get(qItem.id) || 0);
+        const retryBtn = bar.querySelector('[data-retry-id]');
+        if (retryBtn) {
+          retryBtn.onclick = () => retryQueueItem(retryBtn.getAttribute('data-retry-id'));
+        }
+      });
+    }
+
+    function renderEditCloudBanner(benId) {
+      const banner = $('editCloudBanner');
+      const qItem = queueByBeneficiary.get(benId);
+      if (!qItem) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      if (qItem.status === 'synced') {
+        banner.style.cssText = 'margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;';
+      } else if (qItem.status === 'uploading') {
+        banner.style.cssText = 'margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;';
+      } else if (qItem.status === 'failed') {
+        banner.style.cssText = 'margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;';
+      } else {
+        banner.style.cssText = 'margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;';
+      }
+      banner.innerHTML = '<span>' + escapeHtml(qItem.stageText) + '</span><span class="mono">' + escapeHtml(qItem.syncedAt || qItem.queuedAt) + '</span>';
+    }
+
+    function renderQueueView() {
+      const total = uploadQueue.length;
+      const synced = uploadQueue.filter(q => q.status === 'synced').length;
+      const uploading = uploadQueue.find(q => q.status === 'uploading');
+      const queued = uploadQueue.filter(q => q.status === 'queued').length;
+      const failed = uploadQueue.filter(q => q.status === 'failed').length;
+      const pending = queued + (uploading ? 1 : 0);
+      const pct = total > 0 ? Math.round((synced / total) * 100) : 100;
+
+      $('qOverallCounter').textContent = synced + ' / ' + total + ' Uploaded';
+      $('qOverallPct').textContent = pct + '% Complete';
+      const overallFill = $('qOverallFill');
+      overallFill.style.width = pct + '%';
+      overallFill.className = 'cloud-fill ' + (uploading ? 'is-stripes' : (failed > 0 && pending === 0) ? 'is-amber' : 'is-emerald');
+
+      $('qBreakdown').textContent = 'Uploading: ' + (uploading ? 1 : 0) + ' · Queued: ' + queued + ' · Failed: ' + failed + ' · Synced: ' + synced;
+
+      if (!isOnline) {
+        $('qWorkerStatus').textContent = 'Offline — Waiting for internet connection';
+        $('qWorkerStatus').style.color = '#dc2626';
+      } else if (isQueuePaused && pending > 0) {
+        $('qWorkerStatus').textContent = 'Queue paused · ' + pending + ' waiting';
+        $('qWorkerStatus').style.color = '#b45309';
+      } else if (uploading) {
+        $('qWorkerStatus').textContent = 'Currently syncing: ' + uploading.applicantName + ' (' + uploading.beneficiaryId + ')';
+        $('qWorkerStatus').style.color = '#1d4ed8';
+      } else if (total > 0 && queued === 0 && failed === 0) {
+        $('qWorkerStatus').textContent = '✓ All local entries are safely uploaded to the cloud';
+        $('qWorkerStatus').style.color = '#15803d';
+      } else {
+        $('qWorkerStatus').textContent = 'Ready for instant local saves';
+        $('qWorkerStatus').style.color = '#475569';
+      }
+
+      $('btnRetryAllFailed').classList.toggle('hidden', failed === 0);
+      $('btnRetryAllFailed').textContent = 'Retry All Failed (' + failed + ')';
+      $('btnPauseResumeQueue').classList.toggle('hidden', pending === 0);
+      $('btnPauseResumeQueue').textContent = isQueuePaused ? 'Resume Upload' : 'Pause Upload';
+      $('btnClearSyncedQueue').classList.toggle('hidden', synced === 0);
+      $('btnClearSyncedQueue').textContent = 'Clear Uploaded (' + synced + ')';
+
+      const container = $('queueItemsContainer');
+      container.innerHTML = '';
+
+      if (total === 0) {
+        container.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;padding:28px 16px;color:#64748b;font-size:13px;"><strong>No local verification uploads yet</strong><div style="margin-top:4px;font-size:12px;">Verify any beneficiary record. It saves instantly to local storage and syncs here one by one.</div></div>';
+        return;
+      }
+
+      const posMap = getQueuePositions();
+      const sorted = [...uploadQueue].sort((a, b) => {
+        const rank = (s) => s === 'uploading' ? 0 : s === 'failed' ? 1 : s === 'queued' ? 2 : 3;
+        const diff = rank(a.status) - rank(b.status);
+        return diff !== 0 ? diff : b.id.localeCompare(a.id);
+      });
+
+      const frag = document.createDocumentFragment();
+      for (const item of sorted) {
+        const card = document.createElement('div');
+        card.className = 'q-card is-' + item.status;
+
+        const statusBadge = item.status === 'uploading'
+          ? '<span style="color:#1d4ed8;font-weight:800;display:inline-flex;align-items:center;gap:5px;"><span class="sync-spinner" style="width:12px;height:12px;border-width:2px;"></span>Uploading</span>'
+          : item.status === 'queued'
+            ? '<span style="color:#b45309;font-weight:800;">Queued #' + (posMap.get(item.id) || 1) + '</span>'
+            : item.status === 'synced'
+              ? '<span style="color:#15803d;font-weight:800;">✓ Cloud Safe</span>'
+              : '<span style="color:#dc2626;font-weight:800;">Failed</span>';
+
+        const fillClass = item.status === 'uploading' ? 'is-stripes' : item.status === 'synced' ? 'is-emerald' : item.status === 'failed' ? 'is-red' : 'is-amber';
+        const fillWidth = item.status === 'synced' ? 100 : item.status === 'uploading' ? Math.max(30, item.progressPct || 40) : item.status === 'failed' ? 100 : 12;
+
+        const photoTags = [
+          'Remarks: ' + escapeHtml(item.remarks),
+          item.hasLifeCertPhoto ? 'Life Cert Photo' : '',
+          item.hasKycPhoto ? 'Face RD KYC' : ''
+        ].filter(Boolean).join(' · ');
+
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.applicantName) + '</div>' +
+              '<div class="mono" style="font-size:11px;color:#475569;margin-top:2px;">ID: ' + escapeHtml(item.beneficiaryId) + ' · ' + escapeHtml(item.villageTownCity || '—') + ' (' + escapeHtml(item.gpWard || '—') + ')</div>' +
+              '<div style="font-size:11.5px;color:#334155;margin-top:4px;font-weight:600;">' + photoTags + '</div>' +
+            '</div>' +
+            '<div style="font-size:12px;white-space:nowrap;">' + statusBadge + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="cloud-track" style="height:6px;margin-top:2px;"><div class="cloud-fill ' + fillClass + '" style="width:' + fillWidth + '%;"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;">' +
+              '<span style="font-weight:600;color:' + (item.status === 'failed' ? '#dc2626' : item.status === 'synced' ? '#15803d' : item.status === 'uploading' ? '#1d4ed8' : '#475569') + ';">' + escapeHtml(item.stageText) + '</span>' +
+              '<span class="mono" style="color:#64748b;">' + (item.status === 'synced' && item.syncedAt ? 'Uploaded: ' + escapeHtml(item.syncedAt) : 'Saved locally: ' + escapeHtml(item.queuedAt)) + '</span>' +
+            '</div>' +
+          '</div>';
+
+        if (item.status === 'failed') {
+          const errRow = document.createElement('div');
+          errRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #fee2e2;padding-top:8px;';
+          errRow.innerHTML = '<span style="font-size:11px;color:#b91c1c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(item.error || 'Network error') + ' (Attempt ' + item.attempts + ')</span>';
+          const btnWrap = document.createElement('div');
+          btnWrap.style.cssText = 'display:flex;gap:6px;flex-shrink:0;';
+
+          const rBtn = document.createElement('button');
+          rBtn.type = 'button';
+          rBtn.className = 'btn btn-danger';
+          rBtn.style.cssText = 'min-height:36px;padding:0 12px;font-size:11.5px;border-radius:9px;';
+          rBtn.textContent = 'Retry';
+          rBtn.onclick = () => retryQueueItem(item.id);
+
+          const dBtn = document.createElement('button');
+          dBtn.type = 'button';
+          dBtn.className = 'btn btn-outline';
+          dBtn.style.cssText = 'min-height:36px;padding:0 10px;font-size:11.5px;border-radius:9px;';
+          dBtn.textContent = 'Dismiss';
+          dBtn.onclick = () => removeQueueItem(item.id);
+
+          btnWrap.appendChild(rBtn);
+          btnWrap.appendChild(dBtn);
+          errRow.appendChild(btnWrap);
+          card.appendChild(errRow);
+        }
+
+        frag.appendChild(card);
+      }
+      container.appendChild(frag);
+    }
+
+    // ---- SEQUENTIAL ONE-BY-ONE BACKGROUND CLOUD SYNC WORKER ----
+    async function processUploadQueue() {
+      if (isProcessingQueue || !isOnline || isQueuePaused) return;
+      const nextItem = uploadQueue.find(it => it.status === 'queued');
+      if (!nextItem) return;
+
+      isProcessingQueue = true;
+      try {
+        await new Promise(r => setTimeout(r, 180));
+        if (!isOnline || isQueuePaused) return;
+
+        nextItem.status = 'uploading';
+        nextItem.startedAt = formatTS();
+        nextItem.progressPct = 38;
+        nextItem.stageText = 'Connecting to Google Sheet...';
+        nextItem.error = undefined;
+        await persistUploadQueue(uploadQueue);
+        updateCloudSyncUi();
+
+        await new Promise(r => setTimeout(r, 150));
+        if (nextItem.status === 'uploading') {
+          nextItem.progressPct = 72;
+          nextItem.stageText = (nextItem.hasLifeCertPhoto || nextItem.hasKycPhoto)
+            ? 'Uploading photos & verification to Sheet...'
+            : 'Writing verification entry to Sheet...';
+          await persistUploadQueue(uploadQueue);
+          updateCloudSyncUi();
+        }
+
+        const res = await apiPost(nextItem.payload);
+        if (!res.ok) {
+          throw new Error(res.error || 'Sheet rejected update');
+        }
+
+        nextItem.status = 'synced';
+        nextItem.progressPct = 100;
+        nextItem.syncedAt = formatTS();
+        nextItem.stageText = 'Safely uploaded to cloud';
+        nextItem.error = undefined;
+
+        removeLocalPatchSync(nextItem.beneficiaryId);
+
+        if (res.updated) {
+          const target = allRecords.find(r => r.beneficiaryId === nextItem.beneficiaryId);
+          if (target) {
+            Object.assign(target, res.updated);
+            indexRowSearch(target);
+            await writeLocalCache(allRecords);
+            updateStats();
+          }
+        }
+      } catch (err) {
+        nextItem.status = 'failed';
+        nextItem.progressPct = 100;
+        nextItem.attempts = (nextItem.attempts || 0) + 1;
+        nextItem.error = err.message || 'Network error during upload';
+        nextItem.stageText = 'Upload failed — tap Retry';
+      } finally {
+        await persistUploadQueue(uploadQueue);
+        updateCloudSyncUi();
+        await new Promise(r => setTimeout(r, 450));
+        isProcessingQueue = false;
+        if (isOnline && !isQueuePaused && uploadQueue.some(it => it.status === 'queued')) {
+          processUploadQueue();
+        }
+      }
+    }
+
+    async function retryQueueItem(id) {
+      const it = uploadQueue.find(q => q.id === id);
+      if (!it) return;
+      it.status = 'queued';
+      it.progressPct = 12;
+      it.stageText = 'Re-queued — waiting to upload';
+      it.error = undefined;
+      isQueuePaused = false;
+      await persistUploadQueue(uploadQueue);
+      updateCloudSyncUi();
+      processUploadQueue();
+    }
+
+    async function removeQueueItem(id) {
+      uploadQueue = uploadQueue.filter(q => q.id !== id);
+      await persistUploadQueue(uploadQueue);
+      updateCloudSyncUi();
+    }
+
+    $('btnRetryAllFailed').onclick = async () => {
+      uploadQueue.forEach(it => {
+        if (it.status === 'failed') {
+          it.status = 'queued';
+          it.progressPct = 12;
+          it.stageText = 'Re-queued — waiting to upload';
+          it.error = undefined;
+        }
+      });
+      isQueuePaused = false;
+      await persistUploadQueue(uploadQueue);
+      updateCloudSyncUi();
+      processUploadQueue();
+    };
+
+    $('btnPauseResumeQueue').onclick = () => {
+      isQueuePaused = !isQueuePaused;
+      updateCloudSyncUi();
+      if (!isQueuePaused) processUploadQueue();
+    };
+
+    $('btnClearSyncedQueue').onclick = async () => {
+      uploadQueue = uploadQueue.filter(it => it.status !== 'synced');
+      await persistUploadQueue(uploadQueue);
+      updateCloudSyncUi();
+    };
+
+    window.addEventListener('online', () => {
+      isOnline = true;
+      updateHeaderLine();
+      updateCloudSyncUi();
+      processUploadQueue();
+    });
+    window.addEventListener('offline', () => {
+      isOnline = false;
+      updateHeaderLine();
+      updateCloudSyncUi();
+    });
 
     // ---- ROBUST FRONT & BACK CAMERA OPENER ----
     async function openCameraStream(preferredFacing, idealWidth = 960, avoidDeviceId = '') {
       await new Promise(r => setTimeout(r, 140));
-
       const attempts = [];
       attempts.push({ video: { facingMode: { exact: preferredFacing }, width: { ideal: idealWidth } }, audio: false });
 
@@ -1200,11 +1905,7 @@
           } else if (/back|rear|environment|world/i.test(label)) {
             actualFacing = 'environment';
           }
-          return {
-            stream,
-            facing: actualFacing,
-            deviceId: settings.deviceId || ''
-          };
+          return { stream, facing: actualFacing, deviceId: settings.deviceId || '' };
         } catch (err) {
           lastErr = err;
         }
@@ -1286,7 +1987,6 @@
       }
 
       box.classList.remove('hidden');
-
       if (state === 'done') {
         box.classList.add('is-done');
         track.classList.remove('indeterminate');
@@ -1321,7 +2021,7 @@
       }
     }
 
-    // ---- CHUNKED FULL-DATA SYNC WITH ANIMATION ----
+    // ---- CHUNKED FULL-DATA SYNC WITH LOCAL PATCH PROTECTION ----
     async function syncFromSheet(forceRefresh = false) {
       if (isSyncing) return;
       isSyncing = true;
@@ -1379,14 +2079,14 @@
           });
 
           if (!hadExisting && freshRecords.length > 0 && allRecords.length === 0) {
-            allRecords = freshRecords.slice();
+            allRecords = applyLocalPatchesToRows(freshRecords.slice());
             populateGpFilter();
             updateStats();
             renderList(true);
           }
         }
 
-        allRecords = freshRecords;
+        allRecords = applyLocalPatchesToRows(freshRecords);
         await writeLocalCache(allRecords);
         populateGpFilter();
         updateStats();
@@ -1408,15 +2108,22 @@
     }
 
     async function initData() {
+      uploadQueue = await readUploadQueueFromDb();
+      updateCloudSyncUi();
+
       const cached = await readLocalCache();
       if (cached && Array.isArray(cached.rows) && cached.rows.length > 0) {
-        allRecords = cached.rows.map(indexRowSearch);
+        allRecords = applyLocalPatchesToRows(cached.rows.map(indexRowSearch));
         $('lastSyncMeta').textContent = 'Cached: ' + (cached.syncedAt || '');
         populateGpFilter();
         updateStats();
         renderList(true);
       } else {
         syncFromSheet(false);
+      }
+
+      if (uploadQueue.some(q => q.status === 'queued')) {
+        processUploadQueue();
       }
     }
 
@@ -1452,10 +2159,16 @@
       $('statOther').textContent = other.toLocaleString();
     }
 
-    function createBeneficiaryCard(r) {
+    function createBeneficiaryCard(r, posMap) {
       const card = document.createElement('div');
-      card.className = 'ben-card';
+      const qItem = queueByBeneficiary.get(r.beneficiaryId);
+      card.className = 'ben-card' + (qItem ? ' sync-' + qItem.status : '');
+      card.setAttribute('data-ben-id', r.beneficiaryId);
+
       const statusColor = r.remarks === 'Alive' ? '#16a34a' : r.remarks === 'Death' ? '#dc2626' : r.remarks ? '#d97706' : '#64748b';
+
+      const mainRow = document.createElement('div');
+      mainRow.className = 'ben-card-main';
 
       const info = document.createElement('div');
       info.style.minWidth = '0';
@@ -1463,9 +2176,10 @@
       info.innerHTML =
         '<div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(r.applicantName) + '</div>' +
         '<div class="mono" style="font-size:11.5px;color:#475569;margin-top:2px;">ID: ' + escapeHtml(r.beneficiaryId) + ' · ' + escapeHtml(r.villageTownCity || '—') + ' (' + escapeHtml(r.gpWard || '—') + ')</div>' +
-        '<div class="ben-doc-row">' +
-          '<span class="ben-doc-chip mono">Aadhaar: ' + escapeHtml(r.aadhaarNo || '—') + '</span>' +
-          '<span class="ben-doc-chip mono">EPIC: ' + escapeHtml(r.epicNo || '—') + '</span>' +
+        '<div class="ben-meta-line mono">' +
+          '<span>Aadhaar: ' + escapeHtml(r.aadhaarNo || '—') + '</span>' +
+          '<span>·</span>' +
+          '<span>EPIC: ' + escapeHtml(r.epicNo || '—') + '</span>' +
         '</div>' +
         '<div style="font-size:11.5px;font-weight:700;color:' + statusColor + ';margin-top:5px;">' + escapeHtml(r.remarks || 'Pending Verification') + (r.date ? ' · ' + escapeHtml(r.date) : '') + '</div>';
 
@@ -1476,8 +2190,20 @@
       editBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
       editBtn.onclick = () => openEditView(r);
 
-      card.appendChild(info);
-      card.appendChild(editBtn);
+      mainRow.appendChild(info);
+      mainRow.appendChild(editBtn);
+      card.appendChild(mainRow);
+
+      const cloudBar = document.createElement('div');
+      cloudBar.className = 'ben-cloud-bar' + (qItem ? '' : ' hidden');
+      if (qItem) {
+        cloudBar.innerHTML = buildInlineCloudHtml(qItem, posMap.get(qItem.id) || 0);
+        const retryBtn = cloudBar.querySelector('[data-retry-id]');
+        if (retryBtn) {
+          retryBtn.onclick = () => retryQueueItem(retryBtn.getAttribute('data-retry-id'));
+        }
+      }
+      card.appendChild(cloudBar);
       return card;
     }
 
@@ -1486,11 +2212,19 @@
       const existingMore = $('btnLoadMoreWrap');
       if (existingMore) existingMore.remove();
 
+      let grid = list.querySelector('.ben-grid');
+      if (!grid) {
+        grid = document.createElement('div');
+        grid.className = 'ben-grid';
+        list.appendChild(grid);
+      }
+
+      const posMap = getQueuePositions();
       const frag = document.createDocumentFragment();
       for (let i = startIdx; i < endIdx; i++) {
-        frag.appendChild(createBeneficiaryCard(currentFiltered[i]));
+        frag.appendChild(createBeneficiaryCard(currentFiltered[i], posMap));
       }
-      list.appendChild(frag);
+      grid.appendChild(frag);
 
       if (endIdx < currentFiltered.length) {
         const moreWrap = document.createElement('div');
@@ -1525,7 +2259,15 @@
         const r = allRecords[i];
         if (gp !== 'ALL' && r.gpWard !== gp) continue;
         if (st === 'PENDING' && r.remarks) continue;
-        if (st !== 'ALL' && st !== 'PENDING' && r.remarks !== st) continue;
+        if (['Alive', 'Death', 'Shifted', 'Absent', 'Not Traced'].includes(st) && r.remarks !== st) continue;
+
+        if (st === 'CLOUD_PENDING' || st === 'CLOUD_SYNCED' || st === 'CLOUD_FAILED') {
+          const qi = queueByBeneficiary.get(r.beneficiaryId);
+          if (st === 'CLOUD_PENDING' && (!qi || (qi.status !== 'queued' && qi.status !== 'uploading'))) continue;
+          if (st === 'CLOUD_SYNCED' && (!qi || qi.status !== 'synced')) continue;
+          if (st === 'CLOUD_FAILED' && (!qi || qi.status !== 'failed')) continue;
+        }
+
         if (q && !r._search.includes(q)) continue;
         filtered.push(r);
       }
@@ -1553,6 +2295,50 @@
       }
     });
 
+    function setFocusedFaceRdMode(active) {
+      const box = $('kycCamBox');
+      box.classList.toggle('rd-fullscreen', active);
+      $('appHeader').classList.toggle('hidden', active);
+      if (active) {
+        $('listView').classList.add('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function updateSaveGate() {
+      if (!selectedRow) return;
+      const remarks = $('remarksSelect').value;
+      const isAlive = remarks === 'Alive';
+
+      $('aliveOnlySection').classList.toggle('hidden', !isAlive);
+      if (!isAlive) {
+        stopFormCam();
+        stopKycCam();
+        $('saveGateNote').classList.add('hidden');
+        $('btnSaveRecord').disabled = false;
+        $('btnSaveRecord').textContent = 'Save Verification Instantly';
+        return;
+      }
+
+      const existingAlive = String(selectedRow.beneficiaryKycData || '').includes('ALIVE_VERIFIED');
+      const faceRdPassed = kycSummaryStr ? kycAllPassed : existingAlive;
+      const lifeCertReady = Boolean(formPhotoBase64 || selectedRow.lifeCertificateForm);
+      const blocked = !faceRdPassed || !lifeCertReady;
+      $('btnSaveRecord').disabled = blocked;
+      if (blocked) {
+        $('saveGateNote').classList.remove('hidden');
+        $('saveGateNote').textContent = !faceRdPassed
+          ? 'Complete all 8 Face RD & Ear checks (Face, Head, Left Eye, Right Eye, Lips, Blink, Lips Move, Ear Capture) to enable Save.'
+          : 'Capture or upload the Life Certificate Form photo to enable Save.';
+        $('btnSaveRecord').textContent = 'Complete Face RD & Form to Save';
+      } else {
+        $('saveGateNote').classList.add('hidden');
+        $('btnSaveRecord').textContent = 'Save Verification Instantly';
+      }
+    }
+
     function openEditView(r) {
       selectedRow = r;
       formPhotoBase64 = '';
@@ -1565,9 +2351,8 @@
       stopFormCam();
       stopKycCam();
 
-      $('listView').classList.add('hidden');
-      $('editView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      switchView('edit');
+      renderEditCloudBanner(r.beneficiaryId);
 
       $('detName').textContent = r.applicantName;
       $('detSub').textContent = 'ID: ' + r.beneficiaryId + ' · Mobile: ' + r.applicantMobileNo;
@@ -1605,7 +2390,11 @@
 
       if (r.lifeCertificateForm) {
         $('existingFormLink').classList.remove('hidden');
-        $('existingFormLink').innerHTML = 'Saved Form: <a href="' + escapeHtml(r.lifeCertificateForm) + '" target="_blank" rel="noopener">View Saved File</a>';
+        if (String(r.lifeCertificateForm).startsWith('http')) {
+          $('existingFormLink').innerHTML = 'Saved Form: <a href="' + escapeHtml(r.lifeCertificateForm) + '" target="_blank" rel="noopener">View Saved File</a>';
+        } else {
+          $('existingFormLink').textContent = 'Saved Form: ' + r.lifeCertificateForm;
+        }
       } else {
         $('existingFormLink').classList.add('hidden');
       }
@@ -1622,9 +2411,15 @@
     $('btnBackToList').onclick = () => {
       stopFormCam();
       stopKycCam();
-      $('editView').classList.add('hidden');
-      $('listView').classList.remove('hidden');
+      switchView('list');
     };
+    $('btnToggleQueueView').onclick = () => {
+      stopFormCam();
+      stopKycCam();
+      switchView(activeView === 'queue' ? 'list' : 'queue');
+    };
+    $('btnOpenQueueFromStrip').onclick = () => switchView('queue');
+    $('btnQueueBackToList').onclick = () => switchView('list');
 
     // ---- LIFE CERTIFICATE CAMERA & UPLOAD ----
     function stopFormCam() {
@@ -1727,7 +2522,7 @@
       if (earR) earR.setAttribute('stroke', color);
     }
 
-    function updateRdChecklist(yawDeg, marVal) {
+    function updateRdChecklist(yawDeg) {
       const blinkOk = track.blinks >= 2;
       const earsCount = (track.ear1Ok ? 1 : 0) + (track.ear2Ok ? 1 : 0);
       const earsOk = earsCount === 2;
@@ -1803,7 +2598,7 @@
       setOutlineColor(false);
       $('frameGuideBadge').className = 'frame-guide-pill';
       $('frameGuideBadge').textContent = 'No face detected — Place face in frame';
-      updateRdChecklist(0, 0);
+      updateRdChecklist(0);
     }
 
     function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
@@ -2121,7 +2916,7 @@
             }
           }
 
-          const allOk = updateRdChecklist(yaw, mar);
+          const allOk = updateRdChecklist(yaw);
           drawSubtleLandmarks(ctx, canvas.width, canvas.height, lm);
 
           if (!inFrame) {
@@ -2174,7 +2969,7 @@
           $('frameGuideBadge').className = 'frame-guide-pill';
           $('frameGuideBadge').textContent = 'No face detected — Place face in frame';
           $('kycInstruction').textContent = 'No face detected — place beneficiary inside outline';
-          updateRdChecklist(0, 0);
+          updateRdChecklist(0);
         }
       }
       if (kycStream) {
@@ -2200,7 +2995,7 @@
 
     $('remarksSelect').onchange = updateSaveGate;
 
-    // ---- PRE-SAVE CONFIRMATION & POST-SAVE CONFIRMATION ----
+    // ---- PRE-SAVE & INSTANT LOCAL SAVE CONFIRMATION ----
     function openConfirmSaveModal(remarks, isAlive) {
       pendingSavePayload = {
         action: 'updateBeneficiary',
@@ -2245,40 +3040,83 @@
     $('btnConfirmProceed').onclick = async () => {
       if (!selectedRow || !pendingSavePayload) return;
       const payload = pendingSavePayload;
+      const targetRow = selectedRow;
       pendingSavePayload = null;
       closeConfirmSaveModal();
 
-      $('btnSaveRecord').disabled = true;
-      $('btnSaveRecord').textContent = 'Saving...';
-      try {
-        const res = await apiPost(payload);
-        if (!res.ok) {
-          showAlert(res.error || 'Failed to save record.', true);
-          return;
-        }
-        Object.assign(selectedRow, res.updated);
-        indexRowSearch(selectedRow);
-        await writeLocalCache(allRecords);
-        updateStats();
-        renderList(false);
-        $('editView').classList.add('hidden');
-        $('listView').classList.remove('hidden');
-        showAlert('Saved ' + selectedRow.applicantName + ' (' + payload.remarks + ').', false);
-        openSavedDoneModal(
-          selectedRow.applicantName,
-          selectedRow.beneficiaryId,
-          payload.remarks,
-          payload.timeStamp
-        );
-      } catch (err) {
-        showAlert(err.message || 'Save failed.', true);
-      } finally {
-        updateSaveGate();
+      const hasLifeCertPhoto = Boolean(payload.lifeCertificateBase64);
+      const hasKycPhoto = Boolean(payload.beneficiaryKycPhotoBase64);
+
+      // 1. Instantly update local record & localStorage patch
+      targetRow.remarks = payload.remarks;
+      targetRow.userName = payload.userName;
+      targetRow.date = payload.date;
+      targetRow.timeStamp = payload.timeStamp;
+      if (payload.beneficiaryKycSummary) {
+        targetRow.beneficiaryKycData = payload.beneficiaryKycSummary;
       }
+      if (hasLifeCertPhoto && !targetRow.lifeCertificateForm) {
+        targetRow.lifeCertificateForm = 'Local photo queued for upload';
+      }
+      indexRowSearch(targetRow);
+
+      saveLocalPatchSync(targetRow.beneficiaryId, {
+        remarks: targetRow.remarks,
+        userName: targetRow.userName,
+        date: targetRow.date,
+        timeStamp: targetRow.timeStamp,
+        beneficiaryKycData: targetRow.beneficiaryKycData,
+        lifeCertificateForm: targetRow.lifeCertificateForm,
+      });
+
+      // 2. Enqueue for gradual one-by-one Google Sheet upload
+      const newQueueItem = {
+        id: Date.now() + '_' + targetRow.beneficiaryId,
+        beneficiaryId: targetRow.beneficiaryId,
+        rowNumber: targetRow.rowNumber,
+        applicantName: targetRow.applicantName,
+        gpWard: targetRow.gpWard,
+        villageTownCity: targetRow.villageTownCity || '',
+        remarks: payload.remarks,
+        payload,
+        status: 'queued',
+        stageText: 'Saved locally — waiting to upload',
+        progressPct: 12,
+        queuedAt: formatTS(),
+        attempts: 0,
+        hasLifeCertPhoto,
+        hasKycPhoto,
+      };
+
+      uploadQueue = uploadQueue.filter(
+        it => !(it.beneficiaryId === targetRow.beneficiaryId && (it.status === 'queued' || it.status === 'failed'))
+      );
+      uploadQueue.push(newQueueItem);
+
+      await Promise.all([
+        writeLocalCache(allRecords),
+        persistUploadQueue(uploadQueue)
+      ]);
+
+      updateStats();
+      updateCloudSyncUi();
+      renderList(false);
+
+      showAlert('Saved ' + targetRow.applicantName + ' locally — syncing to Google Sheet in background.', false);
+      openSavedDoneModal(
+        targetRow.applicantName,
+        targetRow.beneficiaryId,
+        payload.remarks,
+        payload.timeStamp
+      );
+
+      // Start sequential background worker without blocking UI
+      processUploadQueue();
     };
 
     $('btnSavedOk').onclick = () => {
       $('savedDoneModal').classList.add('hidden');
+      switchView('list');
     };
 
     $('verifyForm').onsubmit = (e) => {
