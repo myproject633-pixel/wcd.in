@@ -295,14 +295,23 @@
     .step-chip.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.85); }
     .thumb-scanner-oval {
       position: relative; width: 206px; height: 270px; border-radius: 105px;
-      border: 4px dashed #fbbf24; background: rgba(2, 6, 23, 0.14);
+      border: 4px dashed #fbbf24; background: rgba(2, 6, 23, 0.08);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
-      cursor: pointer; transition: all 0.15s ease;
-      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.56);
+      transition: all 0.15s ease; cursor: pointer;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.62);
+    }
+    .thumb-scanner-oval.touched {
+      border-style: solid; border-color: #22d3ee;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), 0 0 0 9999px rgba(2, 6, 23, 0.62);
+    }
+    .thumb-scanner-oval.finger {
+      border-style: solid; border-color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 0 0 9999px rgba(2, 6, 23, 0.62);
     }
     .thumb-scanner-oval.placed {
-      border-style: solid; border-color: #34d399; background: rgba(16, 185, 129, 0.16);
-      box-shadow: 0 0 32px rgba(34, 197, 94, 0.45), 0 0 0 9999px rgba(2, 6, 23, 0.56);
+      border-style: solid; border-color: #34d399;
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.45), 0 0 0 9999px rgba(2, 6, 23, 0.62);
     }
     .hud-pill {
       position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
@@ -517,8 +526,8 @@
 
           <!-- FULL-SCREEN THUMB IMPRESSION CAPTURE -->
           <div class="section-div">
-            <div style="font-size:13.5px; font-weight:700;">Thumb Impression Capture (Biometric Ridge Scanner)</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Turns green when thumb is placed, fills 0% to 100% data received, and minimizes automatically at 100%.</div>
+            <div style="font-size:13.5px; font-weight:700;">Thumb Impression Capture (3-Step Screen Touch, Finger &amp; Ridge Scanner)</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Step 1 requires touching &amp; holding the scanner oval on screen first; Step 2 verifies a human finger; Step 3 locks live ridge lines, captures the thumb image, and saves to Thumb Data.</div>
             <button type="button" id="openThumbBtn" class="btn btn-amber btn-full" style="min-height:46px;">Capture Thumb Impression</button>
             <div id="thumbPreviewBox" class="hidden" style="margin-top:10px; border:1px solid #a7f3d0; background:#ecfdf5; border-radius:12px; padding:10px; display:flex; align-items:center; gap:12px;">
               <img id="thumbPreviewImg" alt="Thumb Preview" style="width:72px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; background:#0f172a; cursor:pointer;" />
@@ -531,6 +540,7 @@
                 </div>
               </div>
             </div>
+            <div id="savedThumbSummary" class="mono hidden" style="margin-top:8px; font-size:11px; color:var(--muted); background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; word-break:break-word;"></div>
           </div>
         </div>
 
@@ -685,31 +695,46 @@
       <button type="button" id="sideLeftBtn" class="btn btn-sm" style="background:#10b981; color:#020617; min-height:38px;">Left Thumb</button>
       <button type="button" id="sideRightBtn" class="btn btn-sm" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; min-height:38px;">Right Thumb</button>
     </div>
-    <div class="fs-stage">
+    <div id="thumbStage" class="fs-stage">
       <video id="thumbVideo" class="fs-video" autoplay playsinline muted></video>
-      <div id="thumbOvalGuide" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px;">
-        <div id="thumbGuideLabel" style="margin-bottom:14px; background:rgba(2,6,23,0.88); border:1px solid rgba(251,191,36,0.75); color:#fde68a; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px;">Place Left Thumb inside scanner oval (0%)</div>
-        <div id="thumbScannerOval" class="thumb-scanner-oval" role="button" tabindex="0" aria-label="Thumb Scanner Zone">
-          <div id="thumbFillBg" style="pointer-events:none; position:absolute; left:0; right:0; bottom:0; height:0%; background:rgba(16,185,129,0.28); transition:height 0.1s linear;"></div>
-          <svg id="thumbFpBase" viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="rgba(252,211,77,0.48)" stroke-width="1.6" stroke-linecap="round" style="position:relative; z-index:1;">
-            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
-          </svg>
-          <div id="thumbFpGreenWrap" style="pointer-events:none; position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; clip-path:inset(100% 0 0 0); transition:clip-path 0.1s linear;">
-            <svg viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="#34d399" stroke-width="1.85" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(52,211,153,0.9));">
+      <div id="thumbOvalGuide" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+        <div id="thumbGuideLabel" style="margin-bottom:10px; background:rgba(2,6,23,0.88); border:1px solid rgba(251,191,36,0.75); color:#fde68a; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; text-align:center;">Step 1: Touch &amp; hold finger on scanner oval first</div>
+        <div id="thumbScannerOval" class="thumb-scanner-oval" role="button" tabindex="0" aria-label="Touch and hold finger on scanner oval">
+          <canvas id="thumbRidgeCanvas" style="pointer-events:none; position:absolute; inset:0; z-index:2; width:100%; height:100%;"></canvas>
+          <div id="thumbFillBg" style="pointer-events:none; position:absolute; left:0; right:0; bottom:0; z-index:1; height:0%; background:rgba(16,185,129,0.16); transition:height 0.1s linear;"></div>
+          <div id="thumbReticleWrap" style="pointer-events:none; position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:6px; opacity:0.8;">
+            <svg id="thumbFpReticle" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="rgba(252,211,77,0.75)" stroke-width="1.6" stroke-linecap="round">
               <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
             </svg>
+            <span id="thumbTouchBadge" style="border-radius:999px; background:rgba(2,6,23,0.78); color:#e2e8f0; font-size:10px; font-weight:700; padding:2px 10px;">TOUCH &amp; HOLD OVAL</span>
           </div>
-          <div id="thumbPctPill" class="mono" style="pointer-events:none; position:absolute; bottom:18px; z-index:3; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(2,6,23,0.88); color:#fde68a; font-size:14px; font-weight:800; padding:4px 12px;">0%</div>
+          <div id="thumbPctPill" class="mono" style="pointer-events:none; position:absolute; bottom:14px; z-index:4; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(2,6,23,0.88); color:#fde68a; font-size:14px; font-weight:800; padding:4px 12px;">0%</div>
         </div>
-        <div style="margin-top:16px; width:100%; max-width:280px; border-radius:14px; border:1px solid #334155; background:rgba(2,6,23,0.9); padding:10px 12px;">
-          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;">
-            <span id="thumbHudLabel" style="color:#cbd5e1;">Awaiting Thumb Placement</span>
-            <span id="thumbHudPct" class="mono" style="color:#fbbf24; font-weight:800;">0%</span>
+        <div style="margin-top:12px; width:100%; max-width:356px; display:grid; gap:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+            <div id="thumbStep0Card" style="border-radius:12px; border:1px solid rgba(245,158,11,0.7); background:rgba(2,6,23,0.9); color:#fde68a; padding:7px 8px;">
+              <div style="font-size:10px; font-weight:800;"><span id="thumbStep0Title">1. Touch</span></div>
+              <div id="thumbStep0Sub" style="font-size:9.5px; opacity:0.85; margin-top:2px;">Hold Oval</div>
+            </div>
+            <div id="thumbStep1Card" style="border-radius:12px; border:1px solid #334155; background:rgba(2,6,23,0.9); color:#94a3b8; padding:7px 8px;">
+              <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800;"><span id="thumbStep1Title">2. Finger</span><span id="thumbStep1Score" class="mono" style="font-size:9px;">Wait</span></div>
+              <div id="thumbStep1Sub" style="font-size:9.5px; opacity:0.85; margin-top:2px;">Need Touch</div>
+            </div>
+            <div id="thumbStep2Card" style="border-radius:12px; border:1px solid #334155; background:rgba(2,6,23,0.9); color:#94a3b8; padding:7px 8px;">
+              <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800;"><span id="thumbStep2Title">3. Lining</span><span id="thumbStep2Lines" class="mono" style="font-size:9px;">0 ln</span></div>
+              <div id="thumbStep2Sub" style="font-size:9.5px; opacity:0.85; margin-top:2px;">Need Finger</div>
+            </div>
           </div>
-          <div style="margin-top:7px; height:9px; border-radius:999px; background:#1e293b; overflow:hidden;">
-            <div id="thumbHudBar" style="height:100%; width:0%; border-radius:999px; background:#f59e0b; transition:width 0.1s linear;"></div>
+          <div style="border-radius:12px; border:1px solid #334155; background:rgba(2,6,23,0.9); padding:8px 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+              <span id="thumbHudLabel" style="color:#cbd5e1;">Touch &amp; Hold Mobile Screen First</span>
+              <span id="thumbHudPct" class="mono" style="color:#fbbf24; font-weight:800;">0%</span>
+            </div>
+            <div style="margin-top:6px; height:8px; border-radius:999px; background:#1e293b; overflow:hidden;">
+              <div id="thumbHudBar" style="height:100%; width:0%; border-radius:999px; background:#f59e0b; transition:width 0.1s linear;"></div>
+            </div>
+            <div id="thumbHudSub" class="mono" style="margin-top:4px; font-size:10px; color:#94a3b8;">Takes sharp image &amp; minimizes at 100%</div>
           </div>
-          <div id="thumbHudSub" class="mono" style="margin-top:5px; font-size:10px; color:#94a3b8;">Place thumb in oval or hold icon · Auto-minimizes at 100%</div>
         </div>
       </div>
       <div id="thumbReviewWrap" class="hidden" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
@@ -772,7 +797,7 @@
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 
-    const VERIFICATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG_V5Fah1aZkNoaW-pht4_ImYUqdNktfU-sNYmx0T6mUWx9uaVuf0qFcEkMLyFJcJ_/exec';
+    const VERIFICATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9lGb54nEoQcGPW8Q9D09wWTyFeW-rdCnSDVxwe-655G9IEfteyLcUT9DebA6EIEcp/exec';
     const DB_NAME = 'WCD_Verification_DB';
     const DB_VERSION = 2;
     const STORE_KV = 'kv';
@@ -839,7 +864,7 @@
         bankAccountNo: s(10), rationCardNo: s(11), epicNo: s(12), fatherName: s(13), motherName: s(14),
         spouseName: s(15), gpWard: s(16), villageTownCity: s(17), housePremiseNo: s(18), postOffice: s(19),
         pinCode: s(20), duareSarkarPhase: s(21), paymentStatus: s(22), type: s(23), remarks: s(24),
-        lifeCertificateForm: s(25), beneficiaryKycData: s(26), userName: s(27), date: s(28), timeStamp: s(29), _search: ''
+        lifeCertificateForm: s(25), beneficiaryKycData: s(26), thumbData: s(27), userName: s(28), date: s(29), timeStamp: s(30), _search: ''
       });
     }
 
@@ -951,7 +976,7 @@
       return rows.map((row) => {
         const q = pMap.get(row.beneficiaryId);
         const lp = patches[row.beneficiaryId];
-        if (q) return indexRowSearch({ ...row, remarks: q.payload.remarks, userName: q.payload.userName, date: q.payload.date, timeStamp: q.payload.timeStamp, beneficiaryKycData: q.payload.beneficiaryKycSummary || row.beneficiaryKycData, lifeCertificateForm: q.payload.lifeCertificateText || (q.hasLifeCertPhoto ? 'Local photo queued' : row.lifeCertificateForm) });
+        if (q) return indexRowSearch({ ...row, remarks: q.payload.remarks, userName: q.payload.userName, date: q.payload.date, timeStamp: q.payload.timeStamp, beneficiaryKycData: q.payload.beneficiaryKycSummary || row.beneficiaryKycData, thumbData: q.payload.thumbDataSummary || q.payload.thumbDataText || row.thumbData, lifeCertificateForm: q.payload.lifeCertificateText || (q.hasLifeCertPhoto ? 'Local photo queued' : row.lifeCertificateForm) });
         if (lp && (!row.remarks || row.timeStamp !== lp.timeStamp)) return indexRowSearch({ ...row, ...lp });
         return row;
       });
@@ -1243,48 +1268,150 @@
     }
 
     let thumbScanCvs = null;
-    function analyzeLiveThumbPlacement(video, prevGrid) {
+    function analyzeLiveThumbPlacement(video, prevGrid, opts = {}) {
       const empty = new Uint8Array(0);
       if (!video.videoWidth || !video.videoHeight || video.readyState < 2) {
-        return { placed: false, tooDark: false, clarity: 0, statusMessage: 'Place thumb inside scanner oval', lumaGrid: empty };
+        return { fingerDetected: false, ridgesDetected: false, placed: false, tooDark: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0, statusMessage: 'Step 1: Place human thumb inside scanner oval', lumaGrid: empty };
       }
-      const w = 72, h = 88;
+      const w = 168, h = 216;
       if (!thumbScanCvs) thumbScanCvs = document.createElement('canvas');
       if (thumbScanCvs.width !== w) { thumbScanCvs.width = w; thumbScanCvs.height = h; }
       const ctx = thumbScanCvs.getContext('2d', { willReadFrequently: true });
-      const sx = Math.round(video.videoWidth * 0.27), sy = Math.round(video.videoHeight * 0.23);
-      const sw = Math.max(16, Math.round(video.videoWidth * 0.46)), sh = Math.max(16, Math.round(video.videoHeight * 0.54));
+      const vw = video.videoWidth, vh = video.videoHeight;
+      let sw = Math.max(48, Math.round(vw * 0.42)), sh = Math.max(60, Math.round(vh * 0.54));
+      if (opts.stageW > 0 && opts.stageH > 0) {
+        const scale = Math.max(opts.stageW / vw, opts.stageH / vh);
+        sw = Math.max(48, Math.min(vw, 206 / scale));
+        sh = Math.max(60, Math.min(vh, 270 / scale));
+      }
+      const sx = Math.max(0, (vw - sw) / 2), sy = Math.max(0, (vh - sh) / 2);
+      ctx.save();
+      if (opts.facing === 'user') { ctx.translate(w, 0); ctx.scale(-1, 1); }
       ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
-      const d = ctx.getImageData(0, 0, w, h).data, tot = w * h, grid = new Uint8Array(tot);
-      let lSum = 0, inSum = 0, inCnt = 0, outSum = 0, outCnt = 0, skin = 0, warm = 0, darkInk = 0, motion = 0, minL = 255, maxL = 0, ovalCnt = 0;
-      const cx = w / 2, cy = h / 2, rx = w * 0.44, ry = h * 0.44;
+      ctx.restore();
+
+      const d = ctx.getImageData(0, 0, w, h).data, tot = w * h;
+      const grid = new Uint8Array(tot), skinMask = new Uint8Array(tot), inkMask = new Uint8Array(tot);
+      const cx = w / 2, cy = h / 2, rx = w * 0.45, ry = h * 0.45;
+      let lSum = 0, motion = 0, minL = 255, maxL = 0;
+      let cCnt = 0, cSkin = 0, cWarm = 0, cInk = 0, cLSum = 0, cLSq = 0, cSat = 0, crSum = 0, cbSum = 0, crSq = 0, cbSq = 0;
+      let oCnt = 0, oSkin = 0, oLSum = 0, oSat = 0;
+
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const i = y * w + x, p = i * 4, r = d[p], g = d[p + 1], b = d[p + 2], l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
-        grid[i] = l; lSum += l; if (l < minL) minL = l; if (l > maxL) maxL = l;
-        if (prevGrid && prevGrid.length === tot) motion += Math.abs(l - prevGrid[i]);
+        const i = y * w + x, p = i * 4, r = d[p], g = d[p + 1], b = d[p + 2];
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b, li = Math.round(luma);
+        grid[i] = li; lSum += luma; if (li < minL) minL = li; if (li > maxL) maxL = li;
+        if (prevGrid && prevGrid.length === tot) motion += Math.abs(li - prevGrid[i]);
+        const sat = Math.max(r, g, b) - Math.min(r, g, b);
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        const ambSkin = luma >= 40 && cr >= 133 && cr <= 178 && cb >= 76 && cb <= 129 && r > g && r > b && (r - b) >= 10;
+        const warmPad = luma >= 28 && cr >= 140 && cr <= 206 && cb >= 62 && cb <= 120 && r > g * 1.1 && r > b * 1.32;
+        const isSkin = ambSkin || warmPad;
+        if (isSkin) skinMask[i] = 1;
+        if (luma < 105 && sat < 45) inkMask[i] = 1;
         const nd = ((x - cx) * (x - cx)) / (rx * rx) + ((y - cy) * (y - cy)) / (ry * ry);
-        if (nd <= 1) {
-          ovalCnt++; inSum += l; inCnt++;
-          if (r > 48 && r >= g * 1.02 && r >= b * 1.06 && (Math.max(r, g, b) - Math.min(r, g, b)) >= 7) skin++;
-          if (r > 60 && r > g * 1.24 && r > b * 1.45) warm++;
-          if (l < 95) darkInk++;
-        } else { outSum += l; outCnt++; }
+        if (nd <= 0.52) {
+          cCnt++; cLSum += luma; cLSq += luma * luma; cSat += sat;
+          crSum += cr; cbSum += cb; crSq += cr * cr; cbSq += cb * cb;
+          if (isSkin) cSkin++; if (warmPad) cWarm++; if (inkMask[i]) cInk++;
+        } else if (nd > 0.78) {
+          oCnt++; oLSum += luma; oSat += sat; if (isSkin) oSkin++;
+        }
       }
-      let eSum = 0;
-      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-        const idx = y * w + x; eSum += Math.abs(grid[idx + 1] - grid[idx - 1]) + Math.abs(grid[idx + w] - grid[idx - w]);
+
+      const meanL = lSum / tot, spread = maxL - minL, mDelta = prevGrid && prevGrid.length === tot ? motion / tot : 0;
+      const tooDark = meanL < 20, tooBright = meanL > 246 && spread < 16, tooFast = mDelta > 26;
+
+      const cSkinR = cSkin / Math.max(1, cCnt), cWarmR = cWarm / Math.max(1, cCnt), oSkinR = oSkin / Math.max(1, oCnt);
+      const cMeanL = cLSum / Math.max(1, cCnt), oMeanL = oLSum / Math.max(1, oCnt);
+      const cLStd = Math.sqrt(Math.max(0, cLSq / Math.max(1, cCnt) - cMeanL * cMeanL));
+      const cSatMean = cSat / Math.max(1, cCnt), oSatMean = oSat / Math.max(1, oCnt);
+      const crM = crSum / Math.max(1, cCnt), cbM = cbSum / Math.max(1, cCnt);
+      const chromaStd = Math.sqrt(Math.max(0, crSq / Math.max(1, cCnt) - crM * crM) + Math.max(0, cbSq / Math.max(1, cCnt) - cbM * cbM));
+
+      const hasPad = (cSkinR - oSkinR >= 0.05) || (Math.abs(cMeanL - oMeanL) >= 5.5) || (cLStd >= 3.8 && cSatMean >= 14);
+      const isLiveSkin = (cSkinR >= 0.56 || cWarmR >= 0.54) && chromaStd <= 24 && hasPad;
+      const cInkR = cInk / Math.max(1, cCnt);
+      const isInked = oMeanL >= 140 && oSatMean <= 32 && cSatMean <= 36 && cInkR >= 0.16 && (oMeanL - cMeanL) >= 22;
+
+      const fingerDetected = !tooDark && !tooBright && !tooFast && (isLiveSkin || isInked);
+      const fingerScore = Math.min(100, Math.round(isInked ? Math.min(100, cInkR * 220 + (oMeanL - cMeanL)) : cSkinR * 85 + (chromaStd <= 18 ? 15 : 0)));
+
+      // Step 2: 7x7 local bandpass ridge filter + 14x14 orientation tensor + perpendicular oscillation scanline
+      const stride = w + 1, integ = new Int32Array((w + 1) * (h + 1));
+      for (let y = 0; y < h; y++) {
+        let rs = 0; const ro = y * w, io = (y + 1) * stride, po = y * stride;
+        for (let x = 0; x < w; x++) { rs += grid[ro + x]; integ[io + x + 1] = integ[po + x + 1] + rs; }
       }
-      const meanL = lSum / tot, inL = inSum / Math.max(1, inCnt), outL = outSum / Math.max(1, outCnt), eAvg = eSum / Math.max(1, (w - 2) * (h - 2));
-      const spread = maxL - minL, mDelta = prevGrid && prevGrid.length === tot ? motion / tot : 0;
-      const tooDark = meanL < 20, tooBright = meanL > 246 && spread < 16, tooFast = mDelta > 30;
-      const placed = !tooDark && !tooBright && !tooFast && (
-        (skin / Math.max(1, ovalCnt) >= 0.34 && eAvg >= 2.6 && spread >= 16) ||
-        (warm / Math.max(1, ovalCnt) >= 0.42 && meanL >= 22 && eAvg >= 1.8) ||
-        (spread >= 48 && eAvg >= 8.5 && darkInk / Math.max(1, ovalCnt) >= 0.14 && (outL - inL) >= 14)
-      );
-      const clarity = Math.max(35, Math.min(99, Math.round(42 + eAvg * 2.4 + Math.min(20, spread * 0.18))));
-      const statusMessage = tooDark ? 'Too dark — turn on Flash or add light' : tooBright ? 'Too bright — reduce glare' : tooFast ? 'Hold thumb steady inside oval' : placed ? 'Thumb placed — receiving biometric data...' : 'Place thumb inside scanner oval';
-      return { placed, tooDark, clarity, statusMessage, lumaGrid: grid };
+      const rBand = new Float32Array(tot), rad = 3;
+      for (let y = 0; y < h; y++) {
+        const y0 = Math.max(0, y - rad), y1 = Math.min(h - 1, y + rad), r0 = y0 * stride, r1 = (y1 + 1) * stride;
+        for (let x = 0; x < w; x++) {
+          const x0 = Math.max(0, x - rad), x1 = Math.min(w - 1, x + rad), area = (x1 - x0 + 1) * (y1 - y0 + 1);
+          rBand[y * w + x] = grid[y * w + x] - (integ[r1 + x1 + 1] - integ[r0 + x1 + 1] - integ[r1 + x0] + integ[r0 + x0]) / area;
+        }
+      }
+
+      const bSz = 14, bw = Math.floor(w / bSz), bh = Math.floor(h / bSz), blkOk = new Uint8Array(bw * bh);
+      let confBlks = 0, cohSum = 0, cohCnt = 0, totOsc = 0, bGradSum = 0;
+      for (let by = 1; by < bh - 1; by++) for (let bx = 1; bx < bw - 1; bx++) {
+        const bCx = bx * bSz + bSz / 2, bCy = by * bSz + bSz / 2;
+        if (((bCx - cx) * (bCx - cx)) / (rx * rx * 0.78) + ((bCy - cy) * (bCy - cy)) / (ry * ry * 0.78) > 1) continue;
+        let jxx = 0, jyy = 0, jxy = 0, vPix = 0, tPix = 0;
+        const yS = by * bSz, xS = bx * bSz;
+        for (let py = yS; py < yS + bSz; py++) for (let px = xS; px < xS + bSz; px++) {
+          const idx = py * w + px; tPix++;
+          if (skinMask[idx] || (isInked && inkMask[idx])) vPix++;
+          const gx = (grid[idx + 1] - grid[idx - 1]) * 0.5, gy = (grid[idx + w] - grid[idx - w]) * 0.5;
+          jxx += gx * gx; jyy += gy * gy; jxy += gx * gy;
+        }
+        if (!isInked && vPix / tPix < 0.52) continue;
+        const den = jxx + jyy; if (den < 1) continue;
+        const coh = Math.hypot(jxx - jyy, 2 * jxy) / den, avgG = Math.sqrt(den / tPix);
+        const phi = 0.5 * Math.atan2(2 * jxy, jxx - jyy), nx = Math.cos(phi), ny = Math.sin(phi);
+        let osc = 0, lSign = 0, pVal = 0;
+        for (let t = -6; t <= 6; t += 0.65) {
+          const sxp = Math.round(bCx + t * nx), syp = Math.round(bCy + t * ny);
+          if (sxp < 1 || sxp >= w - 1 || syp < 1 || syp >= h - 1) continue;
+          const v = rBand[syp * w + sxp];
+          if (v > 0.85) { if (lSign === -1 && v - pVal >= 1.6) osc++; if (lSign !== 1) { lSign = 1; pVal = v; } else if (v > pVal) pVal = v; }
+          else if (v < -0.85) { if (lSign === 1 && pVal - v >= 1.6) osc++; if (lSign !== -1) { lSign = -1; pVal = v; } else if (v < pVal) pVal = v; }
+        }
+        cohSum += coh; cohCnt++;
+        if (coh >= 0.4 && avgG >= (isInked ? 3.5 : 2.1) && avgG <= (isInked ? 72 : 52) && osc >= 2) {
+          blkOk[by * bw + bx] = 1; confBlks++; totOsc += osc; bGradSum += avgG;
+        }
+      }
+
+      const coherenceScore = cohCnt > 0 ? Math.round((cohSum / cohCnt) * 100) : 0;
+      const ridgeLineCount = confBlks > 0 ? Math.max(confBlks, Math.round(totOsc * 0.62)) : 0;
+      const ridgesDetected = fingerDetected && confBlks >= 4 && ridgeLineCount >= 7 && coherenceScore >= 42;
+      const placed = fingerDetected && ridgesDetected;
+      const avgCG = confBlks > 0 ? bGradSum / confBlks : 0;
+      const clarity = placed ? Math.max(48, Math.min(99, Math.round(42 + Math.min(28, confBlks * 1.4) + Math.min(18, avgCG * 1.2) + Math.min(12, Math.max(0, coherenceScore - 40) * 0.35)))) : Math.max(15, Math.min(47, Math.round(coherenceScore * 0.45)));
+
+      if (opts.overlayCanvas) {
+        const ov = opts.overlayCanvas;
+        if (ov.width !== w || ov.height !== h) { ov.width = w; ov.height = h; }
+        const octx = ov.getContext('2d');
+        octx.clearRect(0, 0, w, h);
+        if (fingerDetected && confBlks > 0) {
+          const out = octx.createImageData(w, h), od = out.data;
+          for (let by = 1; by < bh - 1; by++) for (let bx = 1; bx < bw - 1; bx++) {
+            if (!blkOk[by * bw + bx]) continue;
+            const yS = by * bSz, xS = bx * bSz;
+            for (let py = yS; py < yS + bSz; py++) for (let px = xS; px < xS + bSz; px++) {
+              const idx = py * w + px, v = rBand[idx];
+              if (v < -0.95) { const p = idx * 4; od[p] = 52; od[p + 1] = 211; od[p + 2] = 153; od[p + 3] = Math.min(245, Math.round(Math.abs(v) * 42)); }
+            }
+          }
+          octx.putImageData(out, 0, 0);
+        }
+      }
+
+      const statusMessage = tooDark ? 'Too dark — turn on Flash or move to light' : tooBright ? 'Too bright — reduce glare on thumb' : tooFast ? 'Hold thumb steady inside oval' : !fingerDetected ? 'Step 1: No finger detected (objects ignored)' : !ridgesDetected ? 'Step 2: Focus thumb 6–10 cm away to detect finger lining' : `Finger & ${ridgeLineCount} Ridge Lines Locked — Scanning...`;
+      return { fingerDetected, ridgesDetected, placed, tooDark, clarity, ridgeLineCount, coherenceScore, fingerScore, statusMessage, lumaGrid: grid };
     }
 
     /* ---- RENDERING ---- */
@@ -1475,8 +1602,10 @@
       if (state.thumbResult) {
         $('thumbPreviewImg').src = state.thumbResult.thumbEnhancedBase64;
         $('thumbPreviewTitle').textContent = `${state.thumbResult.thumbSide} Captured`;
-        $('thumbPreviewMeta').textContent = `Ridge Clarity: ${state.thumbResult.clarityScore}% · ${state.thumbResult.capturedAt}`;
+        $('thumbPreviewMeta').textContent = `${state.thumbResult.ridgeLineCount ? state.thumbResult.ridgeLineCount + ' Lines · ' : ''}Clarity: ${state.thumbResult.clarityScore}% · ${state.thumbResult.capturedAt}`;
       }
+      $('savedThumbSummary').classList.toggle('hidden', !r.thumbData);
+      if (r.thumbData) $('savedThumbSummary').textContent = 'Saved Thumb Data: ' + r.thumbData;
       updateAliveBlocking();
     }
 
@@ -1606,13 +1735,20 @@
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
     }
 
-    /* ---- BIOMETRIC THUMB IMPRESSION FULL-SCREEN SCANNER CONTROLLER ---- */
+    /* ---- REAL 3-STEP SCREEN-TOUCH, FINGER & RIDGE-LINE SCANNER CONTROLLER ---- */
     let thumbStream = null, thumbFacing = 'environment', thumbDevId = '', thumbSide = 'Left Thumb', thumbRaw = '', thumbEnh = '', thumbClarity = 0, thumbShowEnh = true;
-    let thumbScanTimer = null, thumbPrevLuma = null, thumbScanPct = 0, thumbBestRaw = '', thumbBestClarity = 0, thumbCompleting = false, thumbTouchHold = false;
+    let thumbScanTimer = null, thumbPrevLuma = null, thumbScanPct = 0, thumbBestRaw = '', thumbBestClarity = 0, thumbBestLines = 0, thumbBestCoh = 0, thumbCompleting = false, thumbScreenTouched = false;
 
     function captureCenterOvalThumb(vid, facing) {
       if (!vid.videoWidth) return '';
-      const cw = Math.round(vid.videoWidth * 0.56), ch = Math.round(vid.videoHeight * 0.62), sx = Math.round((vid.videoWidth - cw) / 2), sy = Math.round((vid.videoHeight - ch) / 2);
+      const vw = vid.videoWidth, vh = vid.videoHeight, stg = $('thumbStage');
+      let cw = Math.round(vw * 0.44), ch = Math.round(vh * 0.56);
+      if (stg && stg.clientWidth > 0 && stg.clientHeight > 0) {
+        const sc = Math.max(stg.clientWidth / vw, stg.clientHeight / vh);
+        cw = Math.max(48, Math.min(vw, Math.round(206 / sc)));
+        ch = Math.max(60, Math.min(vh, Math.round(270 / sc)));
+      }
+      const sx = Math.max(0, Math.round((vw - cw) / 2)), sy = Math.max(0, Math.round((vh - ch) / 2));
       const c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * (ch / cw));
       const ctx = c.getContext('2d');
       if (facing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
@@ -1620,54 +1756,87 @@
       return c.toDataURL('image/jpeg', 0.9);
     }
 
-    function updateThumbScannerVisual(placed, pct, msg, clarity = 0) {
+    function updateThumbScannerVisual(touched, cv, pct, msg) {
       const oval = $('thumbScannerOval'), lbl = $('thumbGuideLabel'), pctPill = $('thumbPctPill');
-      oval.classList.toggle('placed', placed);
+      const s2 = touched && cv.fingerDetected;
+      const s3 = s2 && cv.ridgesDetected;
+      oval.classList.toggle('placed', s3);
+      oval.classList.toggle('finger', s2 && !s3);
+      oval.classList.toggle('touched', touched && !s2 && !s3);
       $('thumbFillBg').style.height = `${pct}%`;
-      $('thumbFpGreenWrap').style.clipPath = `inset(${Math.max(0, 100 - pct)}% 0 0 0)`;
-      $('thumbFpBase').setAttribute('stroke', placed ? 'rgba(52,211,153,0.4)' : 'rgba(252,211,77,0.48)');
+      $('thumbReticleWrap').style.display = s3 ? 'none' : 'flex';
+      $('thumbFpReticle').setAttribute('stroke', s2 ? 'rgba(125,211,252,0.75)' : touched ? 'rgba(34,211,238,0.85)' : 'rgba(252,211,77,0.75)');
+      $('thumbTouchBadge').textContent = touched ? 'TOUCH HELD' : 'TOUCH & HOLD OVAL';
       pctPill.textContent = `${pct}%`;
-      pctPill.style.color = placed ? '#6ee7b7' : '#fde68a';
+      pctPill.style.color = s3 ? '#6ee7b7' : s2 ? '#7dd3fc' : touched ? '#67e8f9' : '#fde68a';
       lbl.textContent = msg;
-      lbl.style.borderColor = placed ? '#34d399' : 'rgba(251,191,36,0.75)';
-      lbl.style.color = placed ? '#a7f3d0' : '#fde68a';
-      lbl.style.background = placed ? 'rgba(2,44,34,0.9)' : 'rgba(2,6,23,0.88)';
-      $('thumbHudLabel').textContent = placed ? 'Biometric Data Received' : 'Awaiting Thumb Placement';
-      $('thumbHudLabel').style.color = placed ? '#6ee7b7' : '#cbd5e1';
+      lbl.style.borderColor = s3 ? '#34d399' : s2 ? '#38bdf8' : touched ? '#22d3ee' : 'rgba(251,191,36,0.75)';
+      lbl.style.color = s3 ? '#a7f3d0' : s2 ? '#bae6fd' : touched ? '#a5f3fc' : '#fde68a';
+      lbl.style.background = s3 ? 'rgba(2,44,34,0.9)' : s2 ? 'rgba(12,74,110,0.9)' : touched ? 'rgba(8,51,68,0.9)' : 'rgba(2,6,23,0.88)';
+
+      const c0 = $('thumbStep0Card'), c1 = $('thumbStep1Card'), c2 = $('thumbStep2Card');
+      c0.style.borderColor = touched ? '#10b981' : 'rgba(245,158,11,0.7)';
+      c0.style.background = touched ? 'rgba(6,78,59,0.85)' : 'rgba(2,6,23,0.9)';
+      c0.style.color = touched ? '#a7f3d0' : '#fde68a';
+      $('thumbStep0Title').textContent = touched ? '✓ 1. Touch' : '1. Touch';
+      $('thumbStep0Sub').textContent = touched ? 'Screen Held' : 'Hold Oval';
+
+      c1.style.borderColor = s2 ? '#10b981' : touched ? '#38bdf8' : '#334155';
+      c1.style.background = s2 ? 'rgba(6,78,59,0.85)' : touched ? 'rgba(12,74,110,0.85)' : 'rgba(2,6,23,0.9)';
+      c1.style.color = s2 ? '#a7f3d0' : touched ? '#bae6fd' : '#94a3b8';
+      $('thumbStep1Title').textContent = s2 ? '✓ 2. Finger' : '2. Finger';
+      $('thumbStep1Score').textContent = s2 ? `${cv.fingerScore}%` : 'Wait';
+      $('thumbStep1Sub').textContent = s2 ? 'Pad Locked' : touched ? 'No Objects' : 'Need Touch';
+
+      c2.style.borderColor = s3 ? '#10b981' : s2 ? '#38bdf8' : '#334155';
+      c2.style.background = s3 ? 'rgba(6,78,59,0.85)' : s2 ? 'rgba(12,74,110,0.85)' : 'rgba(2,6,23,0.9)';
+      c2.style.color = s3 ? '#a7f3d0' : s2 ? '#bae6fd' : '#94a3b8';
+      $('thumbStep2Title').textContent = s3 ? '✓ 3. Lining' : '3. Lining';
+      $('thumbStep2Lines').textContent = `${touched ? cv.ridgeLineCount : 0} ln`;
+      $('thumbStep2Sub').textContent = s3 ? `Coh ${cv.coherenceScore}%` : s2 ? 'Focus Lines' : 'Need Finger';
+
+      $('thumbHudLabel').textContent = s3 ? 'Finger Lining Data Received' : !touched ? 'Touch & Hold Mobile Screen First' : 'Awaiting Real Finger + Ridge Lines';
+      $('thumbHudLabel').style.color = s3 ? '#6ee7b7' : '#cbd5e1';
       $('thumbHudPct').textContent = `${pct}%`;
-      $('thumbHudPct').style.color = placed ? '#34d399' : '#fbbf24';
+      $('thumbHudPct').style.color = s3 ? '#34d399' : '#fbbf24';
       $('thumbHudBar').style.width = `${pct}%`;
-      $('thumbHudBar').style.background = placed ? 'linear-gradient(90deg, #10b981, #4ade80)' : '#f59e0b';
-      $('thumbHudSub').textContent = `${placed ? 'Auto-minimizes at 100%' : 'Place thumb in oval or hold icon'}${clarity ? ' · Clarity ' + clarity + '%' : ''}`;
-      $('thumbSnapBtn').style.background = placed ? '#10b981' : '#f59e0b';
+      $('thumbHudBar').style.background = s3 ? 'linear-gradient(90deg, #10b981, #4ade80)' : '#f59e0b';
+      $('thumbHudSub').textContent = `Takes sharp image & minimizes at 100%${touched && cv.clarity > 0 ? ' · Clarity ' + cv.clarity + '%' : ''}`;
+      $('thumbSnapBtn').style.background = s3 ? '#10b981' : '#f59e0b';
     }
 
     function stopThumbCam() {
+      thumbScreenTouched = false;
       if (thumbScanTimer) { clearInterval(thumbScanTimer); thumbScanTimer = null; }
       if (thumbStream) { thumbStream.getTracks().forEach((t) => t.stop()); thumbStream = null; }
       $('thumbVideo').srcObject = null; $('thumbFlashBtn').classList.add('hidden');
-      thumbTouchHold = false;
     }
 
     function startLiveThumbScanner() {
       if (thumbScanTimer) clearInterval(thumbScanTimer);
-      thumbPrevLuma = null; thumbScanPct = 0; thumbBestRaw = ''; thumbBestClarity = 0; thumbCompleting = false;
-      updateThumbScannerVisual(false, 0, `Place ${thumbSide} inside scanner oval (0%)`, 0);
+      thumbPrevLuma = null; thumbScanPct = 0; thumbBestRaw = ''; thumbBestClarity = 0; thumbBestLines = 0; thumbBestCoh = 0; thumbCompleting = false; thumbScreenTouched = false;
+      updateThumbScannerVisual(false, { fingerDetected: false, ridgesDetected: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0 }, 0, `Step 1: Touch & hold ${thumbSide} on scanner oval first`);
       thumbScanTimer = setInterval(async () => {
         if (thumbCompleting) return;
-        const vid = $('thumbVideo');
+        const vid = $('thumbVideo'), stg = $('thumbStage'), touched = thumbScreenTouched;
         if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
-        const cv = analyzeLiveThumbPlacement(vid, thumbPrevLuma);
+        const cv = analyzeLiveThumbPlacement(vid, thumbPrevLuma, { stageW: stg?.clientWidth || 0, stageH: stg?.clientHeight || 0, facing: thumbFacing, overlayCanvas: touched ? $('thumbRidgeCanvas') : null });
         thumbPrevLuma = cv.lumaGrid;
-        const active = cv.placed || (thumbTouchHold && !cv.tooDark);
-        if (active) {
-          thumbScanPct = Math.min(100, thumbScanPct + (cv.clarity >= 72 ? 6.5 : 5));
+        if (!touched) {
+          const ov = $('thumbRidgeCanvas');
+          if (ov) ov.getContext('2d')?.clearRect(0, 0, ov.width, ov.height);
+          if (thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 3);
+          updateThumbScannerVisual(false, { fingerDetected: false, ridgesDetected: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0 }, Math.round(thumbScanPct), `Step 1: Touch & hold ${thumbSide} on scanner oval first`);
+          return;
+        }
+        if (cv.fingerDetected && cv.ridgesDetected) {
+          thumbScanPct = Math.min(100, thumbScanPct + (cv.ridgeLineCount >= 14 ? 7.5 : 5.5));
           const pct = Math.round(thumbScanPct);
-          if (!thumbBestRaw || cv.clarity >= thumbBestClarity) {
+          if (!thumbBestRaw || (cv.clarity + cv.ridgeLineCount * 1.5) >= (thumbBestClarity + thumbBestLines * 1.5)) {
             const snap = captureCenterOvalThumb(vid, thumbFacing);
-            if (snap) { thumbBestRaw = snap; thumbBestClarity = cv.clarity; }
+            if (snap) { thumbBestRaw = snap; thumbBestClarity = cv.clarity; thumbBestLines = cv.ridgeLineCount; thumbBestCoh = cv.coherenceScore; }
           }
-          updateThumbScannerVisual(true, pct, pct >= 100 ? '100% Data Received — Saving...' : `Thumb Placed · Receiving Data (${pct}%)`, cv.clarity);
+          updateThumbScannerVisual(true, cv, pct, pct >= 100 ? `100% Finger Lining (${thumbBestLines} lines) — Taking Image...` : `${cv.ridgeLineCount} Ridge Lines Detected · Receiving (${pct}%)`);
           if (pct >= 100) {
             thumbCompleting = true;
             clearInterval(thumbScanTimer); thumbScanTimer = null;
@@ -1675,17 +1844,18 @@
             if (raw) {
               const res = await enhanceThumbprintImage(raw);
               setTimeout(() => {
-                state.thumbResult = { thumbSide, thumbRawBase64: raw, thumbEnhancedBase64: res.enhancedDataUrl || raw, clarityScore: res.clarityScore, capturedAt: formatTS() };
+                state.thumbResult = { thumbSide, thumbRawBase64: raw, thumbEnhancedBase64: res.enhancedDataUrl || raw, clarityScore: res.clarityScore, ridgeLineCount: thumbBestLines || cv.ridgeLineCount, ridgeCoherence: thumbBestCoh || cv.coherenceScore, capturedAt: formatTS() };
                 closeThumbModal();
                 renderEditView();
               }, 420);
             }
           }
         } else {
-          const pct = Math.round(thumbScanPct);
-          updateThumbScannerVisual(false, pct, pct > 0 ? `${cv.statusMessage} (${pct}% saved)` : cv.statusMessage, cv.clarity);
+          if (!cv.fingerDetected && thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 2.5);
+          const msg = !cv.fingerDetected ? 'Step 2: Place real human finger in view (objects ignored)' : cv.statusMessage.replace('Step 1:', 'Step 2:').replace('Step 2:', 'Step 3:');
+          updateThumbScannerVisual(true, cv, Math.round(thumbScanPct), msg);
         }
-      }, 90);
+      }, 105);
     }
 
     async function startThumbCam(target) {
@@ -2054,16 +2224,30 @@
     };
     $('formGalleryInput').onchange = $('formNativeCamInput').onchange = onFormFile;
 
-    // Thumb modal events (plus interactive press-hold on scanner oval)
+    // Thumb modal events (Step 1: mobile screen touch first -> Step 2: real finger -> Step 3: live ridge lines)
+    $('thumbScannerOval').addEventListener('contextmenu', (e) => e.preventDefault());
+    $('thumbScannerOval').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      try { $('thumbScannerOval').setPointerCapture?.(e.pointerId); } catch {}
+      thumbScreenTouched = true;
+    });
+    $('thumbScannerOval').addEventListener('pointerup', (e) => {
+      try { if ($('thumbScannerOval').hasPointerCapture?.(e.pointerId)) $('thumbScannerOval').releasePointerCapture(e.pointerId); } catch {}
+      thumbScreenTouched = false;
+    });
+    $('thumbScannerOval').addEventListener('pointercancel', () => { thumbScreenTouched = false; });
+
     $('thumbCloseBtn').onclick = closeThumbModal;
     $('thumbFsBtn').onclick = () => toggleFs($('thumbCaptureModal'));
     $('thumbFlipBtn').onclick = () => startThumbCam(thumbFacing === 'environment' ? 'user' : 'environment');
     $('thumbFlashBtn').onclick = async () => { try { const vt = thumbStream?.getVideoTracks()[0]; const cur = $('thumbFlashBtn').textContent === 'Flash On'; await vt?.applyConstraints({ advanced: [{ torch: !cur }] }); $('thumbFlashBtn').textContent = !cur ? 'Flash On' : 'Flash'; } catch {} };
     $('sideLeftBtn').onclick = () => { thumbSide = 'Left Thumb'; updateThumbSideUi(); };
     $('sideRightBtn').onclick = () => { thumbSide = 'Right Thumb'; updateThumbSideUi(); };
-    $('thumbScannerOval').onpointerdown = () => { thumbTouchHold = true; };
-    $('thumbScannerOval').onpointerup = $('thumbScannerOval').onpointerleave = $('thumbScannerOval').onpointercancel = () => { thumbTouchHold = false; };
     $('thumbSnapBtn').onclick = () => {
+      if (!thumbScreenTouched) {
+        $('thumbGuideLabel').textContent = 'Step 1: Touch & hold finger inside scanner oval on screen first';
+        return;
+      }
       const vid = $('thumbVideo'); if (!vid.videoWidth) return;
       const raw = captureCenterOvalThumb(vid, thumbFacing);
       stopThumbCam(); processThumbRaw(raw);
@@ -2090,15 +2274,16 @@
       const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId), remarks = $('remarksSelect').value;
       if (!ben || !remarks) return;
       const isAlive = remarks === 'Alive';
-      const baseSummary = isAlive ? (state.kycResult?.kycSummaryStr || ben.beneficiaryKycData) : '';
-      const thumbNote = isAlive && state.thumbResult ? `Thumb: ${state.thumbResult.thumbSide} (Clarity ${state.thumbResult.clarityScore}%)` : '';
+      const thumbNote = isAlive && state.thumbResult ? `${state.thumbResult.thumbSide} (${state.thumbResult.ridgeLineCount ? state.thumbResult.ridgeLineCount + ' Lines, ' : ''}Clarity ${state.thumbResult.clarityScore}% | ${state.thumbResult.capturedAt})` : '';
       state.pendingPayload = {
         action: 'updateBeneficiary', rowNumber: ben.rowNumber, beneficiaryId: ben.beneficiaryId, gpWard: ben.gpWard, remarks,
         lifeCertificateBase64: isAlive ? state.formPhotoBase64 : '', lifeCertificateText: isAlive ? ben.lifeCertificateForm : '',
-        beneficiaryKycSummary: baseSummary && thumbNote ? `${baseSummary} | ${thumbNote}` : (baseSummary || thumbNote),
+        beneficiaryKycSummary: isAlive ? (state.kycResult?.kycSummaryStr || ben.beneficiaryKycData) : '',
         beneficiaryKycPhotoBase64: isAlive ? (state.kycResult?.kycPhotoBase64 || '') : '',
         thumbImpressionBase64: isAlive && state.thumbResult ? state.thumbResult.thumbEnhancedBase64 : '',
         thumbImpressionSide: isAlive && state.thumbResult ? state.thumbResult.thumbSide : '',
+        thumbDataSummary: isAlive ? thumbNote : '',
+        thumbDataText: isAlive ? (thumbNote || ben.thumbData || '') : '',
         userName: OPERATOR.userName, date: formatDDMMYYYY(), timeStamp: formatTS()
       };
       $('confirmSummary').innerHTML = `<div class="ms-row"><span>Beneficiary</span><b>${esc(ben.applicantName)}</b></div><div class="ms-row"><span>ID</span><b class="mono">${esc(ben.beneficiaryId)}</b></div><div class="ms-row"><span>Remarks</span><b style="color:var(--blue-700);">${esc(remarks)}</b></div>${state.pendingPayload.thumbImpressionSide ? `<div class="ms-row"><span>Thumb Impression</span><b style="color:#15803d;">${esc(state.pendingPayload.thumbImpressionSide)}</b></div>` : ''}<div class="ms-row"><span>Date</span><b class="mono">${esc(state.pendingPayload.date)}</b></div>`;
@@ -2113,8 +2298,9 @@
         writeKV(FACE_PHOTOS_KEY, state.facePhotosMap);
       }
       const lifeText = p.lifeCertificateText || (p.lifeCertificateBase64 ? 'Local photo queued for upload' : '');
-      savePatch(p.beneficiaryId, { remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary, lifeCertificateForm: lifeText });
-      state.allRecords = state.allRecords.map((r) => r.beneficiaryId === p.beneficiaryId ? indexRowSearch({ ...r, remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary || r.beneficiaryKycData, lifeCertificateForm: lifeText || r.lifeCertificateForm }) : r);
+      const thumbText = p.thumbDataText || (p.thumbImpressionBase64 ? `${p.thumbImpressionSide || 'Thumb'} queued for upload` : '');
+      savePatch(p.beneficiaryId, { remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary, thumbData: thumbText, lifeCertificateForm: lifeText });
+      state.allRecords = state.allRecords.map((r) => r.beneficiaryId === p.beneficiaryId ? indexRowSearch({ ...r, remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary || r.beneficiaryKycData, thumbData: thumbText || r.thumbData, lifeCertificateForm: lifeText || r.lifeCertificateForm }) : r);
       writeKV(CACHE_KEY, { rows: state.allRecords, syncedAt: formatTS() });
       const qItem = { id: `${Date.now()}_${p.beneficiaryId}`, beneficiaryId: p.beneficiaryId, rowNumber: p.rowNumber, applicantName: ben?.applicantName || p.beneficiaryId, gpWard: p.gpWard, villageTownCity: ben?.villageTownCity || '', remarks: p.remarks, payload: p, status: 'queued', stageText: 'Saved locally — waiting to upload', progressPct: 12, queuedAt: formatTS(), attempts: 0, hasLifeCertPhoto: Boolean(p.lifeCertificateBase64), hasKycPhoto: Boolean(p.beneficiaryKycPhotoBase64), hasThumbPhoto: Boolean(p.thumbImpressionBase64) };
       state.uploadQueue = [...state.uploadQueue.filter((it) => !(it.beneficiaryId === p.beneficiaryId && ['queued', 'failed'].includes(it.status))), qItem];
