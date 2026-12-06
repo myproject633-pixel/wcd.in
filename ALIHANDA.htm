@@ -237,6 +237,22 @@
     .crop-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .crop-item { text-align: center; font-size: 10px; font-weight: 700; color: #065f46; }
     .crop-item img { display: block; height: 44px; min-width: 40px; max-width: 82px; border-radius: 6px; border: 1px solid #6ee7b7; background: #0f172a; object-fit: cover; }
+    .stepper-box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 10px; }
+    .stepper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .step-tab {
+      min-height: 38px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      color: #64748b; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0 6px;
+      display: flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit;
+    }
+    .step-tab.active { border-color: #2563eb; background: #2563eb; color: #fff; }
+    .step-tab.done { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .step-card { border: 2px solid #bfdbfe; background: rgba(239, 246, 255, 0.45); border-radius: 14px; padding: 12px; }
+    .step-card.amber { border-color: #fcd34d; background: rgba(255, 251, 235, 0.55); }
+    .step-card.done-all { border-color: #34d399; background: #ecfdf5; }
+    .summary-3grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    @media (min-width: 640px) { .summary-3grid { grid-template-columns: repeat(3, 1fr); } }
+    .summary-tile { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 8px; }
+    .summary-tile img { width: 44px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #a7f3d0; flex-shrink: 0; }
 
     /* ---- MODALS ---- */
     .modal-backdrop {
@@ -478,11 +494,27 @@
           </select>
         </div>
 
-        <div id="aliveSection" class="section-div hidden">
-          <!-- LIFE CERTIFICATE FORM -->
-          <div>
-            <div style="font-size:13.5px; font-weight:700;">Life Certificate Form</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Opens in Full Screen for clear camera capture or photo upload</div>
+        <div id="aliveSection" class="section-div hidden" style="display:grid; gap:12px;">
+          <!-- CLEAN 3-STEP PROGRESS STEPPER -->
+          <div class="stepper-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; color:#1e293b;">
+              <span>Alive Biometric Captures (One-by-One)</span>
+              <span id="captureCountPill" class="mono" style="background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:6px; font-size:11px;">0 / 3 Done</span>
+            </div>
+            <div class="stepper-grid">
+              <button type="button" id="stepTab1" class="step-tab active">1. Form</button>
+              <button type="button" id="stepTab2" class="step-tab">2. Face RD</button>
+              <button type="button" id="stepTab3" class="step-tab">3. Thumb</button>
+            </div>
+          </div>
+
+          <!-- STEP 1: LIFE CERTIFICATE FORM -->
+          <div id="stepCard1" class="step-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:13.5px; font-weight:800;">Step 1 of 3 · Life Certificate Form</div>
+              <span id="stepBadge1" class="hidden" style="background:#d1fae5; color:#065f46; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">Captured</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Capture a clear photo of the Life Certificate Form or upload from gallery.</div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <button type="button" id="openFormCamBtn" class="btn btn-primary btn-sm" style="min-height:46px;">Capture Camera</button>
               <button type="button" id="openFormUpBtn" class="btn btn-outline btn-sm" style="min-height:46px;">Upload Photo</button>
@@ -490,22 +522,26 @@
             <div id="formPreviewBox" class="hidden" style="margin-top:10px; border:1px solid #a7f3d0; background:#ecfdf5; border-radius:12px; padding:10px; display:flex; align-items:center; gap:12px;">
               <img id="formPreviewImg" alt="Form Preview" style="width:72px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; cursor:pointer;" />
               <div style="flex:1; font-size:12px;">
-                <strong style="color:#065f46;">Photo Ready</strong>
+                <strong style="color:#065f46;">Form Photo Ready</strong>
                 <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
-                  <button type="button" id="formFullPreviewBtn" class="btn btn-outline btn-sm">Full Screen Preview</button>
+                  <button type="button" id="formFullPreviewBtn" class="btn btn-outline btn-sm">Preview</button>
                   <button type="button" id="clearFormBtn" class="btn btn-outline btn-sm">Remove</button>
+                  <button type="button" id="nextFromStep1Btn" class="btn btn-green btn-sm">Next Step &#8594;</button>
                 </div>
               </div>
             </div>
-            <div id="savedFormLink" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+            <div id="savedFormLink" style="font-size:12px; color:var(--muted); margin-top:8px;"></div>
           </div>
 
-          <!-- 8-CHECK FACE BIOMETRICS -->
-          <div class="section-div">
-            <div style="font-size:13.5px; font-weight:700;">Beneficiary Facial Biometrics (8-Check Liveness &amp; Identity Match)</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Verifies live Eye Blink (2x), Head Movement &amp; Lips Movement while capturing Face Shape, Eyeball Color, Nose Geometry &amp; Ears.</div>
+          <!-- STEP 2: 8-CHECK FACE BIOMETRICS -->
+          <div id="stepCard2" class="step-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:13.5px; font-weight:800;">Step 2 of 3 · Facial Biometrics (Face RD)</div>
+              <span id="stepBadge2" class="hidden" style="background:#d1fae5; color:#065f46; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">Verified</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Checks live Eye Blink (2x), Head Movement &amp; Lips Movement plus Face Shape, Eyeball Color, Nose &amp; Ears.</div>
 
-            <div id="prevBioCard" class="hidden" style="margin-bottom:10px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:12px; padding:10px; font-size:11.5px;"></div>
+            <div id="prevBioCard" class="hidden" style="margin-bottom:10px; border:1px solid #bfdbfe; background:#fff; border-radius:12px; padding:10px; font-size:11.5px;"></div>
 
             <button type="button" id="startFaceRdBtn" class="btn btn-primary btn-full" style="min-height:48px;">Start Face RD Biometric Capture</button>
 
@@ -514,33 +550,49 @@
               <div style="display:flex; gap:12px; align-items:flex-start;">
                 <img id="kycPortraitImg" alt="KYC Portrait" style="width:76px; height:92px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; flex-shrink:0;" />
                 <div style="flex:1; min-width:0;">
-                  <div style="font-size:12px; font-weight:800; color:#064e3b;">8-Check Live Biometric Template Captured</div>
+                  <div style="font-size:12px; font-weight:800; color:#064e3b;">8-Check Biometrics Captured</div>
                   <div id="bioMetricsGrid" class="bio-grid"></div>
-                  <div id="bioCropsRow" class="crop-row"></div>
-                  <button type="button" id="clearKycBtn" class="btn btn-outline btn-sm" style="margin-top:8px;">Clear &amp; Recapture Biometrics</button>
+                  <div id="bioCropsRow" class="crop-row hidden"></div>
+                  <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                    <button type="button" id="clearKycBtn" class="btn btn-outline btn-sm">Clear</button>
+                    <button type="button" id="nextFromStep2Btn" class="btn btn-green btn-sm">Next Step &#8594;</button>
+                  </div>
                 </div>
               </div>
             </div>
-            <div id="savedKycSummary" class="mono hidden" style="margin-top:8px; font-size:11px; color:var(--muted); background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; word-break:break-word;"></div>
+            <div id="savedKycSummary" class="hidden" style="margin-top:8px; font-size:11.5px; color:#065f46; background:#fff; border:1px solid #a7f3d0; border-radius:8px; padding:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;"></div>
           </div>
 
-          <!-- FULL-SCREEN THUMB IMPRESSION CAPTURE -->
-          <div class="section-div">
-            <div style="font-size:13.5px; font-weight:700;">Thumb Impression Capture (3-Step Screen Touch, Finger &amp; Ridge Scanner)</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Step 1 requires touching &amp; holding the scanner oval on screen first; Step 2 verifies a human finger; Step 3 locks live ridge lines, captures the thumb image, and saves to Thumb Data.</div>
-            <button type="button" id="openThumbBtn" class="btn btn-amber btn-full" style="min-height:46px;">Capture Thumb Impression</button>
+          <!-- STEP 3: FULL-SCREEN THUMB IMPRESSION CAPTURE -->
+          <div id="stepCard3" class="step-card amber hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:13.5px; font-weight:800;">Step 3 of 3 · Thumb Impression Scanner</div>
+              <span id="stepBadge3" class="hidden" style="background:#d1fae5; color:#065f46; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">Captured</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Touch &amp; hold oval, show real thumb to detect finger lining (0–100%), and scanner minimizes automatically.</div>
+            <button type="button" id="openThumbBtn" class="btn btn-amber btn-full" style="min-height:48px;">Open Thumb Impression Scanner</button>
             <div id="thumbPreviewBox" class="hidden" style="margin-top:10px; border:1px solid #a7f3d0; background:#ecfdf5; border-radius:12px; padding:10px; display:flex; align-items:center; gap:12px;">
               <img id="thumbPreviewImg" alt="Thumb Preview" style="width:72px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; background:#0f172a; cursor:pointer;" />
               <div style="flex:1; font-size:12px;">
                 <div id="thumbPreviewTitle" style="font-weight:800; color:#064e3b;"></div>
                 <div id="thumbPreviewMeta" class="mono" style="font-size:11px; font-weight:600; color:#065f46; margin-top:2px;"></div>
                 <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
-                  <button type="button" id="thumbFullBtn" class="btn btn-outline btn-sm">Full Screen / Rotate</button>
+                  <button type="button" id="thumbFullBtn" class="btn btn-outline btn-sm">Preview</button>
                   <button type="button" id="clearThumbBtn" class="btn btn-outline btn-sm">Remove</button>
+                  <button type="button" id="doneFromStep3Btn" class="btn btn-green btn-sm">Done &#8594;</button>
                 </div>
               </div>
             </div>
-            <div id="savedThumbSummary" class="mono hidden" style="margin-top:8px; font-size:11px; color:var(--muted); background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; word-break:break-word;"></div>
+            <div id="savedThumbSummary" class="hidden" style="margin-top:8px; font-size:11.5px; color:#065f46; background:#fff; border:1px solid #a7f3d0; border-radius:8px; padding:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;"></div>
+          </div>
+
+          <!-- ALL 3 CAPTURES DONE SUMMARY -->
+          <div id="allThreeDoneBox" class="step-card done-all hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:14px; font-weight:800; color:#064e3b;">&#10003; All 3 Captures Complete</div>
+              <span class="mono" style="background:#a7f3d0; color:#064e3b; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;">3 / 3 Verified</span>
+            </div>
+            <div id="allThreeSummaryGrid" class="summary-3grid"></div>
           </div>
         </div>
 
@@ -555,8 +607,8 @@
           </div>
         </div>
 
-        <div id="saveBlockHint" class="hidden" style="margin-top:12px; border:1px solid #fcd34d; background:#fffbeb; color:#78350f; border-radius:12px; padding:10px; font-size:12px; font-weight:600;"></div>
-        <button type="submit" id="saveSubmitBtn" class="btn btn-primary btn-full" style="margin-top:14px; min-height:50px;">Save Verification Instantly</button>
+        <div id="saveBlockHint" class="hidden" style="margin-top:12px; border:1px solid #bfdbfe; background:#eff6ff; color:#1e3a8a; border-radius:12px; padding:11px; font-size:12px; font-weight:700; text-align:center;"></div>
+        <button type="submit" id="saveSubmitBtn" class="btn btn-green btn-full hidden" style="margin-top:14px; min-height:52px; font-weight:800;">&#10003; Submit Verification</button>
       </form>
     </section>
   </main>
@@ -797,7 +849,7 @@
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 
-    const VERIFICATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9lGb54nEoQcGPW8Q9D09wWTyFeW-rdCnSDVxwe-655G9IEfteyLcUT9DebA6EIEcp/exec';
+    const VERIFICATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG_V5Fah1aZkNoaW-pht4_ImYUqdNktfU-sNYmx0T6mUWx9uaVuf0qFcEkMLyFJcJ_/exec';
     const DB_NAME = 'WCD_Verification_DB';
     const DB_VERSION = 2;
     const STORE_KV = 'kv';
@@ -835,6 +887,7 @@
       formPhotoBase64: '',
       kycResult: null,
       thumbResult: null,
+      activeStep: 1,
       pendingPayload: null,
     };
 
@@ -1020,17 +1073,21 @@
       throw lastErr || new Error('Unable to access camera');
     }
 
+    let jpegSnapCvs = null;
     function compressToJpeg(src, maxW = 1400, mirrorX = false) {
       const sw = src instanceof HTMLVideoElement ? src.videoWidth : src.naturalWidth;
       const sh = src instanceof HTMLVideoElement ? src.videoHeight : src.naturalHeight;
       if (!sw || !sh) return '';
       const scale = sw > maxW ? maxW / sw : 1;
-      const c = document.createElement('canvas');
-      c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
-      const ctx = c.getContext('2d');
-      if (mirrorX) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
-      ctx.drawImage(src, 0, 0, c.width, c.height);
-      return c.toDataURL('image/jpeg', 0.84);
+      if (!jpegSnapCvs) jpegSnapCvs = document.createElement('canvas');
+      const w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+      if (jpegSnapCvs.width !== w || jpegSnapCvs.height !== h) { jpegSnapCvs.width = w; jpegSnapCvs.height = h; }
+      const ctx = jpegSnapCvs.getContext('2d');
+      ctx.save();
+      if (mirrorX) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(src, 0, 0, w, h);
+      ctx.restore();
+      return jpegSnapCvs.toDataURL('image/jpeg', 0.84);
     }
 
     function rotateDataUrl90(dataUrl) {
@@ -1074,9 +1131,11 @@
       });
     }
 
+    let qualScanCvs = null, irisScanCvs = null;
     function evaluateFaceFrameQuality(video, lm) {
       if (!video.videoWidth || !video.videoHeight) return { ok: true, issue: '' };
-      const c = document.createElement('canvas'); c.width = 160; c.height = 120;
+      if (!qualScanCvs) { qualScanCvs = document.createElement('canvas'); qualScanCvs.width = 160; qualScanCvs.height = 120; }
+      const c = qualScanCvs;
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(video, 0, 0, c.width, c.height);
       const x0 = Math.max(0, Math.floor(lm[234].x * c.width)), x1 = Math.min(c.width - 1, Math.ceil(lm[454].x * c.width));
@@ -1125,9 +1184,10 @@
 
     function sampleIrisColor(video, lm) {
       if (!video.videoWidth) return { label: 'Dark Brown', hex: '#3b261d', hue: 20, lum: 0.18 };
-      const c = document.createElement('canvas');
-      const w = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * (w / video.videoWidth));
-      c.width = w; c.height = h;
+      if (!irisScanCvs) irisScanCvs = document.createElement('canvas');
+      const c = irisScanCvs;
+      const w = Math.min(480, video.videoWidth), h = Math.max(1, Math.round(video.videoHeight * (w / video.videoWidth)));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(video, 0, 0, w, h);
       const irises = lm.length >= 478 ? [{ c: lm[468], e: lm[469] }, { c: lm[473], e: lm[474] }] : [];
@@ -1238,31 +1298,42 @@
     }
 
     function enhanceThumbprintImage(rawDataUrl) {
+      if (!rawDataUrl) return Promise.resolve({ enhancedDataUrl: '', clarityScore: 70 });
       return new Promise((resolve) => {
+        let settled = false;
+        const finish = (enhancedDataUrl, clarityScore) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve({ enhancedDataUrl, clarityScore });
+        };
+        const timer = setTimeout(() => finish(rawDataUrl, 72), 2800);
         const img = new Image();
         img.onload = () => {
-          const w = Math.min(720, img.naturalWidth || 720), h = Math.round((img.naturalHeight || 960) * (w / Math.max(1, img.naturalWidth || 720)));
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          const ctx = c.getContext('2d', { willReadFrequently: true });
-          ctx.drawImage(img, 0, 0, w, h);
-          const id = ctx.getImageData(0, 0, w, h), d = id.data, n = w * h, g = new Uint8Array(n), st = new Uint8Array(n);
-          let minG = 255, maxG = 0, edgeSum = 0;
-          for (let i = 0; i < n; i++) {
-            const p = i * 4, lum = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]);
-            g[i] = lum; if (lum < minG) minG = lum; if (lum > maxG) maxG = lum;
-          }
-          const range = Math.max(24, maxG - minG);
-          for (let i = 0; i < n; i++) st[i] = Math.round(Math.max(0, Math.min(1, (((g[i] - minG) / range) - 0.5) * 1.45 + 0.5)) * 255);
-          for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-            const idx = y * w + x, blur = (st[idx - 1] + st[idx + 1] + st[idx - w] + st[idx + w]) / 4;
-            const sharp = Math.max(0, Math.min(255, Math.round(st[idx] + (st[idx] - blur) * 1.6)));
-            edgeSum += Math.abs(st[idx] - blur);
-            const p = idx * 4; d[p] = d[p + 1] = d[p + 2] = sharp; d[p + 3] = 255;
-          }
-          ctx.putImageData(id, 0, 0);
-          resolve({ enhancedDataUrl: c.toDataURL('image/jpeg', 0.88), clarityScore: Math.max(35, Math.min(99, Math.round(40 + (edgeSum / n) * 4.5))) });
+          try {
+            const w = Math.min(640, img.naturalWidth || 640), h = Math.max(1, Math.round((img.naturalHeight || 840) * (w / Math.max(1, img.naturalWidth || 640))));
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, w, h);
+            const id = ctx.getImageData(0, 0, w, h), d = id.data, n = w * h, g = new Uint8Array(n), st = new Uint8Array(n);
+            let minG = 255, maxG = 0, edgeSum = 0;
+            for (let i = 0; i < n; i++) {
+              const p = i * 4, lum = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]);
+              g[i] = lum; if (lum < minG) minG = lum; if (lum > maxG) maxG = lum;
+            }
+            const range = Math.max(24, maxG - minG);
+            for (let i = 0; i < n; i++) st[i] = Math.round(Math.max(0, Math.min(1, (((g[i] - minG) / range) - 0.5) * 1.45 + 0.5)) * 255);
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x, blur = (st[idx - 1] + st[idx + 1] + st[idx - w] + st[idx + w]) / 4;
+              const sharp = Math.max(0, Math.min(255, Math.round(st[idx] + (st[idx] - blur) * 1.6)));
+              edgeSum += Math.abs(st[idx] - blur);
+              const p = idx * 4; d[p] = d[p + 1] = d[p + 2] = sharp; d[p + 3] = 255;
+            }
+            ctx.putImageData(id, 0, 0);
+            finish(c.toDataURL('image/jpeg', 0.86), Math.max(35, Math.min(99, Math.round(40 + (edgeSum / n) * 4.5))));
+          } catch { finish(rawDataUrl, 70); }
         };
-        img.onerror = () => resolve({ enhancedDataUrl: rawDataUrl, clarityScore: 70 });
+        img.onerror = () => finish(rawDataUrl, 70);
         img.src = rawDataUrl;
       });
     }
@@ -1527,23 +1598,86 @@
       grid.innerHTML = [...q].reverse().map((it) => `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>${esc(it.applicantName)}</strong><div class="mono" style="font-size:11px; color:var(--muted);">ID: ${esc(it.beneficiaryId)} · ${esc(it.gpWard)}</div><div style="font-size:11.5px; margin-top:4px;"><strong>${esc(it.remarks)}</strong>${it.hasLifeCertPhoto ? ' · Life Cert Photo' : ''}${it.hasKycPhoto ? ' · Face RD KYC' : ''}${it.hasThumbPhoto ? ' · Thumbprint' : ''}</div></div><strong style="font-size:12px;">${esc(it.status.toUpperCase())}</strong></div><div style="margin-top:8px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between;"><span>${esc(it.stageText)}</span><span class="mono">${esc(it.syncedAt || it.queuedAt)}</span></div>${it.status === 'failed' ? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button type="button" data-retry-id="${esc(it.id)}" class="btn btn-danger btn-sm">Retry</button><button type="button" data-remove-id="${esc(it.id)}" class="btn btn-outline btn-sm">Dismiss</button></div>` : ''}</div>`).join('');
     }
 
+    function getStepFlags(ben) {
+      const formOk = Boolean(state.formPhotoBase64 || ben?.lifeCertificateForm);
+      const faceOk = Boolean(state.kycResult) || String(ben?.beneficiaryKycData || '').includes('ALIVE_VERIFIED');
+      const thumbOk = Boolean(state.thumbResult || ben?.thumbData);
+      const count = (formOk ? 1 : 0) + (faceOk ? 1 : 0) + (thumbOk ? 1 : 0);
+      const allDone = formOk && faceOk && thumbOk;
+      return { formOk, faceOk, thumbOk, count, allDone };
+    }
+
+    function firstIncompleteStep(ben) {
+      const f = getStepFlags(ben);
+      if (!f.formOk) return 1;
+      if (!f.faceOk) return 2;
+      if (!f.thumbOk) return 3;
+      return null;
+    }
+
+    function advanceAfterCapture(source) {
+      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+      const f = getStepFlags(ben);
+      if (source === 'form') state.activeStep = !f.faceOk ? 2 : !f.thumbOk ? 3 : null;
+      else if (source === 'face') state.activeStep = !f.thumbOk ? 3 : !f.formOk ? 1 : null;
+      else if (source === 'thumb') state.activeStep = !f.formOk ? 1 : !f.faceOk ? 2 : null;
+      renderEditView();
+      if (f.allDone && state.activeStep === null && $('remarksSelect').value === 'Alive') {
+        setTimeout(() => $('saveSubmitBtn')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 140);
+      }
+    }
+
     function updateAliveBlocking() {
       const remarks = $('remarksSelect').value, ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
       const isAlive = remarks === 'Alive';
       $('aliveSection').classList.toggle('hidden', !isAlive);
       if (!ben) return;
-      const faceOk = Boolean(state.kycResult) || String(ben.beneficiaryKycData || '').includes('ALIVE_VERIFIED');
-      const formOk = Boolean(state.formPhotoBase64 || ben.lifeCertificateForm);
-      const blocked = isAlive && (!faceOk || !formOk);
-      $('saveSubmitBtn').disabled = blocked;
-      $('saveSubmitBtn').textContent = blocked ? 'Complete Face Biometrics & Form to Save' : 'Save Verification Instantly';
-      $('saveBlockHint').classList.toggle('hidden', !blocked);
-      if (blocked) $('saveBlockHint').textContent = !faceOk ? 'Complete all 8 Live Face RD checks to enable Save.' : 'Capture or upload Life Certificate Form photo to enable Save.';
+      const f = getStepFlags(ben);
+      const active = f.allDone ? state.activeStep : (state.activeStep ?? firstIncompleteStep(ben));
+
+      $('captureCountPill').textContent = `${f.count} / 3 Done`;
+      $('captureCountPill').style.background = f.allDone ? '#d1fae5' : '#dbeafe';
+      $('captureCountPill').style.color = f.allDone ? '#065f46' : '#1e40af';
+
+      [1, 2, 3].forEach((n) => {
+        const ok = n === 1 ? f.formOk : n === 2 ? f.faceOk : f.thumbOk;
+        const tab = $('stepTab' + n);
+        tab.className = 'step-tab' + (active === n ? ' active' : ok ? ' done' : '');
+        tab.textContent = (ok && active !== n ? '✓ ' : '') + (n === 1 ? '1. Form' : n === 2 ? '2. Face RD' : '3. Thumb');
+        $('stepCard' + n).classList.toggle('hidden', active !== n);
+        $('stepBadge' + n).classList.toggle('hidden', !ok);
+      });
+
+      const showAllDone = isAlive && f.allDone && active === null;
+      $('allThreeDoneBox').classList.toggle('hidden', !showAllDone);
+      if (showAllDone) {
+        const fImg = state.formPhotoBase64 ? `<img src="${state.formPhotoBase64}" alt="Form" />` : `<div style="width:44px;height:48px;border-radius:6px;background:#d1fae5;color:#065f46;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</div>`;
+        const kImg = state.kycResult?.kycPhotoBase64 ? `<img src="${state.kycResult.kycPhotoBase64}" alt="Face" />` : `<div style="width:44px;height:48px;border-radius:6px;background:#d1fae5;color:#065f46;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</div>`;
+        const tImg = state.thumbResult?.thumbEnhancedBase64 ? `<img src="${state.thumbResult.thumbEnhancedBase64}" alt="Thumb" style="background:#0f172a;" />` : `<div style="width:44px;height:48px;border-radius:6px;background:#d1fae5;color:#065f46;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</div>`;
+        const fSub = state.formPhotoBase64 ? 'Photo Ready' : 'Saved on Sheet';
+        const kSub = state.kycResult ? `${state.kycResult.biometricProfile.faceShape} · ${state.kycResult.biometricProfile.eyeColor}` : 'Verified Profile';
+        const tSub = state.thumbResult ? `${state.thumbResult.thumbSide} (${state.thumbResult.clarityScore}%)` : 'Saved on Sheet';
+        $('allThreeSummaryGrid').innerHTML =
+          `<div class="summary-tile">${fImg}<div style="min-width:0;flex:1;font-size:11px;"><div style="font-weight:800;">1. Form</div><div style="color:#065f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(fSub)}</div><button type="button" data-jump-step="1" style="border:none;background:none;padding:0;margin-top:2px;color:#1d4ed8;font-weight:700;font-size:11px;cursor:pointer;">Retake</button></div></div>` +
+          `<div class="summary-tile">${kImg}<div style="min-width:0;flex:1;font-size:11px;"><div style="font-weight:800;">2. Face RD</div><div style="color:#065f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(kSub)}</div><button type="button" data-jump-step="2" style="border:none;background:none;padding:0;margin-top:2px;color:#1d4ed8;font-weight:700;font-size:11px;cursor:pointer;">Retake</button></div></div>` +
+          `<div class="summary-tile">${tImg}<div style="min-width:0;flex:1;font-size:11px;"><div style="font-weight:800;">3. Thumb</div><div style="color:#065f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(tSub)}</div><button type="button" data-jump-step="3" style="border:none;background:none;padding:0;margin-top:2px;color:#1d4ed8;font-weight:700;font-size:11px;cursor:pointer;">Retake</button></div></div>`;
+      }
+
+      const readyToSubmit = Boolean(remarks) && (!isAlive || f.allDone);
+      $('saveSubmitBtn').classList.toggle('hidden', !readyToSubmit);
+      $('saveSubmitBtn').disabled = !readyToSubmit;
+      $('saveBlockHint').classList.toggle('hidden', readyToSubmit);
+      if (!readyToSubmit) {
+        $('saveBlockHint').textContent = !remarks
+          ? 'Select Verification Status (Remarks) above to continue.'
+          : `Complete all 3 captures above (${f.count}/3 done) — Submit button will appear automatically.`;
+      }
     }
 
     function renderEditView() {
       const r = state.allRecords.find((x) => x.beneficiaryId === state.selectedBenId);
       if (!r) return;
+      document.body.style.overflow = '';
       $('editName').textContent = r.applicantName;
       $('editSub').textContent = `ID: ${r.beneficiaryId} · Mobile: ${r.applicantMobileNo}`;
       $('editCurStatus').textContent = r.remarks || 'Pending';
@@ -1566,15 +1700,19 @@
         ['PIN Code', r.pinCode], ['Duare Sarkar', r.duareSarkarPhase], ['Payment Status', r.paymentStatus], ['Type', r.type]
       ];
       $('editDetailsGrid').innerHTML = pairs.map(([k, v]) => `<div><div class="d-k">${esc(k)}</div><div class="d-v">${esc(v || '—')}</div></div>`).join('');
-      $('savedFormLink').innerHTML = r.lifeCertificateForm ? (r.lifeCertificateForm.startsWith('http') ? `Saved Form: <a href="${esc(r.lifeCertificateForm)}" target="_blank" style="color:var(--blue-700); font-weight:700;">View Saved File</a>` : `Saved Form: ${esc(r.lifeCertificateForm)}`) : '';
+
+      const f = getStepFlags(r);
+      $('savedFormLink').innerHTML = r.lifeCertificateForm
+        ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #a7f3d0;border-radius:8px;padding:8px;"><span>${r.lifeCertificateForm.startsWith('http') ? `Saved Form: <a href="${esc(r.lifeCertificateForm)}" target="_blank" style="color:var(--blue-700);font-weight:700;">View File</a>` : `Saved Form: ${esc(r.lifeCertificateForm)}`}</span>${!state.formPhotoBase64 ? `<button type="button" data-jump-step="${!f.faceOk ? 2 : !f.thumbOk ? 3 : 'done'}" class="btn btn-green btn-sm">Keep &amp; Next &#8594;</button>` : ''}</div>`
+        : '';
 
       const savedBio = extractBioProfile(r.beneficiaryKycData);
       $('prevBioCard').classList.toggle('hidden', !(savedBio && !state.kycResult));
       if (savedBio && !state.kycResult) {
-        $('prevBioCard').innerHTML = `<strong>Previously Enrolled Biometric Profile Ready for Matching</strong><div style="margin-top:4px;">Face: <b>${esc(savedBio.faceShape)}</b> · Eye: <b>${esc(savedBio.eyeColor)}</b> · Nose: <b>${esc(savedBio.noseShape)}</b> · Lips: <b>${esc(savedBio.lipShape)}</b></div>`;
-        $('startFaceRdBtn').textContent = 'Verify Identity with 8-Check Face Biometrics';
+        $('prevBioCard').innerHTML = `<strong>Saved Biometric Profile Ready for Matching</strong><div style="margin-top:4px;">Face: <b>${esc(savedBio.faceShape)}</b> · Eye: <b>${esc(savedBio.eyeColor)}</b> · Nose: <b>${esc(savedBio.noseShape)}</b> · Lips: <b>${esc(savedBio.lipShape)}</b></div>`;
+        $('startFaceRdBtn').textContent = 'Verify Identity with Face RD';
       } else {
-        $('startFaceRdBtn').textContent = 'Start Face RD Biometric Capture';
+        $('startFaceRdBtn').textContent = state.kycResult ? 'Recapture Face RD Biometrics' : 'Start Face RD Biometric Capture';
       }
 
       $('formPreviewBox').classList.toggle('hidden', !state.formPhotoBase64);
@@ -1584,28 +1722,34 @@
       if (state.kycResult) {
         const k = state.kycResult, bp = k.biometricProfile;
         $('kycPortraitImg').src = k.kycPhotoBase64;
-        $('bioMetricsGrid').innerHTML = `<div>Face: <b>${esc(bp.faceShape)} (${bp.faceRatio})</b></div><div>Eyeball: <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(bp.eyeColorHex)};border:1px solid #64748b;"></span> <b>${esc(bp.eyeColor)}</b></div><div>Nose: <b>${esc(bp.noseShape)} (${bp.noseIndex})</b></div><div>Lips/Eye: <b>${esc(bp.lipShape)} · ${esc(bp.eyeShape)}</b></div><div>Symmetry: <b class="mono">${bp.symmetryScore ?? '—'}%</b></div><div>Averaged: <b class="mono">${bp.sampleCount || 1} frames</b></div>`;
-        $('bioCropsRow').innerHTML = [['Eyes', k.eyesImg], ['Nose', k.noseImg], ['Lips', k.lipsImg], ['Ear 1', k.ear1Img], ['Ear 2', k.ear2Img]].map(([lbl, src]) => `<div class="crop-item"><img src="${src}" alt="${lbl}" /><span>${lbl}</span></div>`).join('');
+        $('bioMetricsGrid').innerHTML = `<div>Face: <b>${esc(bp.faceShape)} (${bp.faceRatio})</b></div><div>Eyeball: <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(bp.eyeColorHex)};border:1px solid #64748b;"></span> <b>${esc(bp.eyeColor)}</b></div><div>Nose: <b>${esc(bp.noseShape)} (${bp.noseIndex})</b></div><div>Symmetry: <b class="mono">${bp.symmetryScore ?? '—'}%</b></div>`;
         $('bioMatchBanner').classList.toggle('hidden', !k.matchResult);
         if (k.matchResult) {
           $('bioMatchBanner').style.background = k.matchResult.matched ? '#d1fae5' : '#fef3c7';
           $('bioMatchBanner').style.color = k.matchResult.matched ? '#064e3b' : '#78350f';
-          $('bioMatchBanner').innerHTML = `<span>${k.matchResult.matched ? 'Identity Matched with Saved Biometrics' : 'Low Similarity — Review Identity'}</span><span class="mono">${k.matchResult.score}%</span>`;
+          $('bioMatchBanner').innerHTML = `<span>${k.matchResult.matched ? 'Identity Matched' : 'Low Similarity — Review'}</span><span class="mono">${k.matchResult.score}%</span>`;
         }
       }
 
-      $('savedKycSummary').classList.toggle('hidden', !r.beneficiaryKycData);
-      if (r.beneficiaryKycData) $('savedKycSummary').textContent = 'Saved KYC: ' + r.beneficiaryKycData;
+      const showSavedKyc = Boolean(r.beneficiaryKycData && !state.kycResult && String(r.beneficiaryKycData).includes('ALIVE_VERIFIED'));
+      $('savedKycSummary').classList.toggle('hidden', !showSavedKyc);
+      if (showSavedKyc) {
+        $('savedKycSummary').innerHTML = `<span>Previously verified Face KYC on record</span><button type="button" data-jump-step="${!f.thumbOk ? 3 : !f.formOk ? 1 : 'done'}" class="btn btn-green btn-sm">Keep &amp; Next &#8594;</button>`;
+      }
 
       $('thumbPreviewBox').classList.toggle('hidden', !state.thumbResult);
-      $('openThumbBtn').textContent = state.thumbResult ? `Recapture / Edit ${state.thumbResult.thumbSide}` : 'Capture Thumb Impression';
+      $('openThumbBtn').textContent = state.thumbResult ? `Recapture / Edit ${state.thumbResult.thumbSide}` : 'Open Thumb Impression Scanner';
       if (state.thumbResult) {
         $('thumbPreviewImg').src = state.thumbResult.thumbEnhancedBase64;
         $('thumbPreviewTitle').textContent = `${state.thumbResult.thumbSide} Captured`;
-        $('thumbPreviewMeta').textContent = `${state.thumbResult.ridgeLineCount ? state.thumbResult.ridgeLineCount + ' Lines · ' : ''}Clarity: ${state.thumbResult.clarityScore}% · ${state.thumbResult.capturedAt}`;
+        $('thumbPreviewMeta').textContent = `${state.thumbResult.ridgeLineCount ? state.thumbResult.ridgeLineCount + ' Lines · ' : ''}Clarity: ${state.thumbResult.clarityScore}%`;
+        $('doneFromStep3Btn').classList.toggle('hidden', !f.allDone);
       }
-      $('savedThumbSummary').classList.toggle('hidden', !r.thumbData);
-      if (r.thumbData) $('savedThumbSummary').textContent = 'Saved Thumb Data: ' + r.thumbData;
+      const showSavedThumb = Boolean(r.thumbData && !state.thumbResult);
+      $('savedThumbSummary').classList.toggle('hidden', !showSavedThumb);
+      if (showSavedThumb) {
+        $('savedThumbSummary').innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Saved Thumb: ${esc(r.thumbData)}</span>${f.allDone ? `<button type="button" data-jump-step="done" class="btn btn-green btn-sm">Done &#8594;</button>` : ''}`;
+      }
       updateAliveBlocking();
     }
 
@@ -1737,8 +1881,9 @@
 
     /* ---- REAL 3-STEP SCREEN-TOUCH, FINGER & RIDGE-LINE SCANNER CONTROLLER ---- */
     let thumbStream = null, thumbFacing = 'environment', thumbDevId = '', thumbSide = 'Left Thumb', thumbRaw = '', thumbEnh = '', thumbClarity = 0, thumbShowEnh = true;
-    let thumbScanTimer = null, thumbPrevLuma = null, thumbScanPct = 0, thumbBestRaw = '', thumbBestClarity = 0, thumbBestLines = 0, thumbBestCoh = 0, thumbCompleting = false, thumbScreenTouched = false;
+    let thumbScanTimer = null, thumbPrevLuma = null, thumbScanPct = 0, thumbBestRaw = '', thumbBestClarity = 0, thumbBestLines = 0, thumbBestCoh = 0, thumbCompleting = false, thumbScreenTouched = false, thumbTickBusy = false, thumbLastSnapAt = 0;
 
+    let thumbOvalCvs = null;
     function captureCenterOvalThumb(vid, facing) {
       if (!vid.videoWidth) return '';
       const vw = vid.videoWidth, vh = vid.videoHeight, stg = $('thumbStage');
@@ -1749,11 +1894,15 @@
         ch = Math.max(60, Math.min(vh, Math.round(270 / sc)));
       }
       const sx = Math.max(0, Math.round((vw - cw) / 2)), sy = Math.max(0, Math.round((vh - ch) / 2));
-      const c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * (ch / cw));
-      const ctx = c.getContext('2d');
-      if (facing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
-      ctx.drawImage(vid, sx, sy, cw, ch, 0, 0, c.width, c.height);
-      return c.toDataURL('image/jpeg', 0.9);
+      if (!thumbOvalCvs) thumbOvalCvs = document.createElement('canvas');
+      const w = 540, h = Math.max(1, Math.round(540 * (ch / cw)));
+      if (thumbOvalCvs.width !== w || thumbOvalCvs.height !== h) { thumbOvalCvs.width = w; thumbOvalCvs.height = h; }
+      const ctx = thumbOvalCvs.getContext('2d');
+      ctx.save();
+      if (facing === 'user') { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(vid, sx, sy, cw, ch, 0, 0, w, h);
+      ctx.restore();
+      return thumbOvalCvs.toDataURL('image/jpeg', 0.88);
     }
 
     function updateThumbScannerVisual(touched, cv, pct, msg) {
@@ -1806,7 +1955,7 @@
     }
 
     function stopThumbCam() {
-      thumbScreenTouched = false;
+      thumbScreenTouched = false; thumbTickBusy = false;
       if (thumbScanTimer) { clearInterval(thumbScanTimer); thumbScanTimer = null; }
       if (thumbStream) { thumbStream.getTracks().forEach((t) => t.stop()); thumbStream = null; }
       $('thumbVideo').srcObject = null; $('thumbFlashBtn').classList.add('hidden');
@@ -1814,46 +1963,55 @@
 
     function startLiveThumbScanner() {
       if (thumbScanTimer) clearInterval(thumbScanTimer);
-      thumbPrevLuma = null; thumbScanPct = 0; thumbBestRaw = ''; thumbBestClarity = 0; thumbBestLines = 0; thumbBestCoh = 0; thumbCompleting = false; thumbScreenTouched = false;
+      thumbPrevLuma = null; thumbScanPct = 0; thumbBestRaw = ''; thumbBestClarity = 0; thumbBestLines = 0; thumbBestCoh = 0; thumbCompleting = false; thumbScreenTouched = false; thumbTickBusy = false; thumbLastSnapAt = 0;
       updateThumbScannerVisual(false, { fingerDetected: false, ridgesDetected: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0 }, 0, `Step 1: Touch & hold ${thumbSide} on scanner oval first`);
       thumbScanTimer = setInterval(async () => {
-        if (thumbCompleting) return;
-        const vid = $('thumbVideo'), stg = $('thumbStage'), touched = thumbScreenTouched;
-        if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
-        const cv = analyzeLiveThumbPlacement(vid, thumbPrevLuma, { stageW: stg?.clientWidth || 0, stageH: stg?.clientHeight || 0, facing: thumbFacing, overlayCanvas: touched ? $('thumbRidgeCanvas') : null });
-        thumbPrevLuma = cv.lumaGrid;
-        if (!touched) {
-          const ov = $('thumbRidgeCanvas');
-          if (ov) ov.getContext('2d')?.clearRect(0, 0, ov.width, ov.height);
-          if (thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 3);
-          updateThumbScannerVisual(false, { fingerDetected: false, ridgesDetected: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0 }, Math.round(thumbScanPct), `Step 1: Touch & hold ${thumbSide} on scanner oval first`);
-          return;
-        }
-        if (cv.fingerDetected && cv.ridgesDetected) {
-          thumbScanPct = Math.min(100, thumbScanPct + (cv.ridgeLineCount >= 14 ? 7.5 : 5.5));
-          const pct = Math.round(thumbScanPct);
-          if (!thumbBestRaw || (cv.clarity + cv.ridgeLineCount * 1.5) >= (thumbBestClarity + thumbBestLines * 1.5)) {
-            const snap = captureCenterOvalThumb(vid, thumbFacing);
-            if (snap) { thumbBestRaw = snap; thumbBestClarity = cv.clarity; thumbBestLines = cv.ridgeLineCount; thumbBestCoh = cv.coherenceScore; }
+        if (thumbCompleting || thumbTickBusy) return;
+        thumbTickBusy = true;
+        try {
+          const vid = $('thumbVideo'), stg = $('thumbStage'), touched = thumbScreenTouched;
+          if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
+          const cv = analyzeLiveThumbPlacement(vid, thumbPrevLuma, { stageW: stg?.clientWidth || 0, stageH: stg?.clientHeight || 0, facing: thumbFacing, overlayCanvas: touched ? $('thumbRidgeCanvas') : null });
+          thumbPrevLuma = cv.lumaGrid;
+          if (!touched) {
+            const ov = $('thumbRidgeCanvas');
+            if (ov) ov.getContext('2d')?.clearRect(0, 0, ov.width, ov.height);
+            if (thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 3);
+            updateThumbScannerVisual(false, { fingerDetected: false, ridgesDetected: false, clarity: 0, ridgeLineCount: 0, coherenceScore: 0, fingerScore: 0 }, Math.round(thumbScanPct), `Step 1: Touch & hold ${thumbSide} on scanner oval first`);
+            return;
           }
-          updateThumbScannerVisual(true, cv, pct, pct >= 100 ? `100% Finger Lining (${thumbBestLines} lines) — Taking Image...` : `${cv.ridgeLineCount} Ridge Lines Detected · Receiving (${pct}%)`);
-          if (pct >= 100) {
-            thumbCompleting = true;
-            clearInterval(thumbScanTimer); thumbScanTimer = null;
-            const raw = thumbBestRaw || captureCenterOvalThumb(vid, thumbFacing);
-            if (raw) {
-              const res = await enhanceThumbprintImage(raw);
-              setTimeout(() => {
-                state.thumbResult = { thumbSide, thumbRawBase64: raw, thumbEnhancedBase64: res.enhancedDataUrl || raw, clarityScore: res.clarityScore, ridgeLineCount: thumbBestLines || cv.ridgeLineCount, ridgeCoherence: thumbBestCoh || cv.coherenceScore, capturedAt: formatTS() };
-                closeThumbModal();
-                renderEditView();
-              }, 420);
+          if (cv.fingerDetected && cv.ridgesDetected) {
+            thumbScanPct = Math.min(100, thumbScanPct + (cv.ridgeLineCount >= 14 ? 7.5 : 5.5));
+            const pct = Math.round(thumbScanPct), nowMs = Date.now();
+            if (!thumbBestRaw || ((cv.clarity + cv.ridgeLineCount * 1.5) > (thumbBestClarity + thumbBestLines * 1.5 + 3) && nowMs - thumbLastSnapAt > 320)) {
+              thumbLastSnapAt = nowMs;
+              const snap = captureCenterOvalThumb(vid, thumbFacing);
+              if (snap) { thumbBestRaw = snap; thumbBestClarity = cv.clarity; thumbBestLines = cv.ridgeLineCount; thumbBestCoh = cv.coherenceScore; }
             }
+            updateThumbScannerVisual(true, cv, pct, pct >= 100 ? `100% Finger Lining (${thumbBestLines} lines) — Saving...` : `${cv.ridgeLineCount} Ridge Lines Detected · Receiving (${pct}%)`);
+            if (pct >= 100) {
+              const raw = thumbBestRaw || captureCenterOvalThumb(vid, thumbFacing);
+              if (raw) {
+                thumbCompleting = true;
+                stopThumbCam();
+                const res = await enhanceThumbprintImage(raw);
+                setTimeout(() => {
+                  thumbCompleting = false;
+                  state.thumbResult = { thumbSide, thumbRawBase64: raw, thumbEnhancedBase64: res.enhancedDataUrl || raw, clarityScore: res.clarityScore, ridgeLineCount: thumbBestLines || cv.ridgeLineCount, ridgeCoherence: thumbBestCoh || cv.coherenceScore, capturedAt: formatTS() };
+                  closeThumbModal();
+                  advanceAfterCapture('thumb');
+                }, 220);
+              } else {
+                thumbScanPct = 88;
+              }
+            }
+          } else {
+            if (!cv.fingerDetected && thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 2.5);
+            const msg = !cv.fingerDetected ? 'Step 2: Place real human finger in view (objects ignored)' : cv.statusMessage.replace('Step 1:', 'Step 2:').replace('Step 2:', 'Step 3:');
+            updateThumbScannerVisual(true, cv, Math.round(thumbScanPct), msg);
           }
-        } else {
-          if (!cv.fingerDetected && thumbScanPct > 0) thumbScanPct = Math.max(0, thumbScanPct - 2.5);
-          const msg = !cv.fingerDetected ? 'Step 2: Place real human finger in view (objects ignored)' : cv.statusMessage.replace('Step 1:', 'Step 2:').replace('Step 2:', 'Step 3:');
-          updateThumbScannerVisual(true, cv, Math.round(thumbScanPct), msg);
+        } finally {
+          thumbTickBusy = false;
         }
       }, 105);
     }
@@ -1972,7 +2130,7 @@
 
     function finalizeFaceRd() {
       const t = faceTrack, vid = $('faceVideo'), ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
-      const img = t.bestFaceImg || compressToJpeg(vid, 1280, faceFacing === 'user');
+      const img = t.bestFaceImg || compressToJpeg(vid, 960, faceFacing === 'user');
       stopFaceRd();
       $('faceRdModal').classList.add('hidden'); document.body.style.overflow = '';
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -1984,7 +2142,7 @@
       const matchResult = prevBio ? compareBio(prevBio, biometricProfile) : null;
       const kycSummaryStr = [`STATUS: ALIVE_VERIFIED`, `Cam: ${faceFacing === 'user' ? 'FRONT' : 'BACK'}`, `FaceShape: ${biometricProfile.faceShape} (${biometricProfile.faceRatio})`, `Head: TICK (Yaw ${yawSpan}°)`, `EyeColor: ${biometricProfile.eyeColor}`, `NoseShape: ${biometricProfile.noseShape}`, `LipShape: ${biometricProfile.lipShape}`, `Blink: TICK (${t.blinks}, Base ${t.baseEar.toFixed(2)})`, `Lips: TICK (MAR Δ${marDelta})`, `Ears: TICK (L & R Captured)`, `Symmetry: ${biometricProfile.symmetryScore}%`, matchResult ? `MatchScore: ${matchResult.score}%` : null, `Operator: ${OPERATOR.userName}`, `Time: ${capturedAt}`, `[BIO_V2:${JSON.stringify(biometricProfile)}]`].filter(Boolean).join(' | ');
       state.kycResult = { kycPhotoBase64: img, eyesImg: t.eyesImg || img, noseImg: t.noseImg || img, lipsImg: t.lipsImg || img, ear1Img: t.ear1Img || img, ear2Img: t.ear2Img || img, biometricProfile, matchResult, kycSummaryStr };
-      renderEditView();
+      advanceAfterCapture('face');
     }
 
     async function startFaceRdSession(target) {
@@ -2029,7 +2187,7 @@
               $('facePill').className = 'hud-pill ' + (inFrame ? 'ok' : '');
 
               t.frameCount++;
-              if (inFrame && t.frameCount % 5 === 1) { const q = evaluateFaceFrameQuality(vid, lm); t.qualOk = q.ok; t.qualIssue = q.issue; }
+              if (inFrame && t.frameCount % 6 === 1) { const q = evaluateFaceFrameQuality(vid, lm); t.qualOk = q.ok; t.qualIssue = q.issue; }
               const avgEar = (calcEar(lm, LEFT_EYE) + calcEar(lm, RIGHT_EYE)) / 2;
               const bL = gb('eyeBlinkLeft'), bR = gb('eyeBlinkRight'), bAvg = (bL + bR) / 2, bBoth = Math.min(bL, bR);
               if (inFrame && bAvg < 0.25 && avgEar > 0.15 && Math.abs(yaw) < 18) { t.baseEar = t.baseEar ? t.baseEar * 0.85 + avgEar * 0.15 : avgEar; t.baseF++; }
@@ -2041,7 +2199,7 @@
                 const geo = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum });
                 t.faceShape = geo.faceShape; t.faceRatio = geo.faceRatio; t.jawRatio = geo.jawRatio; t.symmetryScore = geo.symmetryScore; t.latestVec = geo.vec;
                 if (t.vecSamples.length < 12) t.vecSamples.push(geo.vec);
-                t.bestFaceImg = compressToJpeg(vid, 1280, faceFacing === 'user');
+                if (!t.bestFaceImg || t.straightFrames % 12 === 1) t.bestFaceImg = compressToJpeg(vid, 960, faceFacing === 'user');
                 if (t.straightFrames >= 6) t.step1 = true;
               }
               if (inFrame && calcEar(lm, LEFT_EYE) >= 0.16 && bL < 0.36 && ++t.lEyeF >= 4) t.lEyeOk = true;
@@ -2106,31 +2264,40 @@
               ctx.fillStyle = 'rgba(125,211,252,0.9)';
               [61,291,0,13,14,17].forEach((idx) => { ctx.beginPath(); ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 2.5, 0, Math.PI * 2); ctx.fill(); });
 
-              if (t.faceShape || t.eyeColorLabel) {
-                $('traitsHud').classList.remove('hidden');
-                $('traitsHud').innerHTML = `${t.faceShape ? `<div>Face: <b>${esc(t.faceShape)}</b> (Sym ${t.symmetryScore}%)</div>` : ''}${t.eyeColorLabel ? `<div>Iris: <b>${esc(t.eyeColorLabel)}</b></div>` : ''}${t.noseShape ? `<div>Nose: <b>${esc(t.noseShape)}</b></div>` : ''}${t.lipShape ? `<div>Lips: <b>${esc(t.lipShape)}</b></div>` : ''}`;
-              }
-              const crops = [t.eyesImg, t.noseImg, t.lipsImg, t.ear1Img, t.ear2Img].filter(Boolean);
-              if (crops.length) { $('cropsHud').classList.remove('hidden'); $('cropsHud').innerHTML = crops.map((s) => `<img src="${s}" alt="crop" />`).join(''); }
+              const passedCnt = [t.step1, t.headOk, t.lEyeOk, t.rEyeOk, t.step3, t.blinks >= 2 && t.eyeSamples >= 2, t.lipsDet && t.lipMoved, Boolean(t.ear1Img && t.ear2Img)].filter(Boolean).length;
+              const willFinish = passedCnt === 8 && !t.autoDone && Boolean(t.bestFaceImg || Math.abs(yaw) < 11);
 
-              const passed = renderFaceStepsHud(t, yaw);
-              if (!inFrame) { $('facePill').textContent = 'Center face inside outline'; $('faceInstr').textContent = 'Center face inside outline'; }
-              else if (!t.qualOk && !t.step1) { $('facePill').textContent = t.qualIssue; $('faceInstr').textContent = t.qualIssue; }
-              else if (passed === 8 && !t.autoDone) {
-                if (t.bestFaceImg || Math.abs(yaw) < 11) {
-                  t.autoDone = true; $('facePill').textContent = '8/8 Live Checks Passed — Saving...';
-                  setTimeout(() => { if (faceRunId === runId) finalizeFaceRd(); }, 350); return;
-                } else {
-                  $('facePill').textContent = 'Look straight at camera to finish'; $('faceInstr').textContent = 'Look straight to finish capture';
+              if (willFinish || t.frameCount % 3 === 1) {
+                if (t.faceShape || t.eyeColorLabel) {
+                  $('traitsHud').classList.remove('hidden');
+                  $('traitsHud').innerHTML = `${t.faceShape ? `<div>Face: <b>${esc(t.faceShape)}</b> (Sym ${t.symmetryScore}%)</div>` : ''}${t.eyeColorLabel ? `<div>Iris: <b>${esc(t.eyeColorLabel)}</b></div>` : ''}${t.noseShape ? `<div>Nose: <b>${esc(t.noseShape)}</b></div>` : ''}${t.lipShape ? `<div>Lips: <b>${esc(t.lipShape)}</b></div>` : ''}`;
                 }
-              } else {
-                const msg = !t.step1 ? 'Look straight to capture Face Shape' : !t.lEyeOk || !t.rEyeOk ? 'Keep both eyes open clearly' : t.blinks < 2 ? `Blink naturally twice (${t.blinks}/2)` : !t.step3 ? 'Look straight to measure Nose Geometry...' : !t.lipsDet || !t.lipMoved ? 'Open & close mouth slightly (or smile)' : !t.ear1Img ? 'Turn slowly left for Ear 1 & Head Move' : !t.ear2Img ? 'Turn slowly right for Ear 2 & Head Move' : 'Turn head slightly left & right (Yaw)';
-                $('facePill').textContent = msg; $('faceInstr').textContent = msg;
+                const crops = [t.eyesImg, t.noseImg, t.lipsImg, t.ear1Img, t.ear2Img].filter(Boolean);
+                if (crops.length) { $('cropsHud').classList.remove('hidden'); $('cropsHud').innerHTML = crops.map((s) => `<img src="${s}" alt="crop" />`).join(''); }
+
+                renderFaceStepsHud(t, yaw);
+                if (!inFrame) { $('facePill').textContent = 'Center face inside outline'; $('faceInstr').textContent = 'Center face inside outline'; }
+                else if (!t.qualOk && !t.step1) { $('facePill').textContent = t.qualIssue; $('faceInstr').textContent = t.qualIssue; }
+                else if (willFinish) { $('facePill').textContent = '8/8 Live Checks Passed — Saving...'; }
+                else if (passedCnt === 8) { $('facePill').textContent = 'Look straight at camera to finish'; $('faceInstr').textContent = 'Look straight to finish capture'; }
+                else {
+                  const msg = !t.step1 ? 'Look straight to capture Face Shape' : !t.lEyeOk || !t.rEyeOk ? 'Keep both eyes open clearly' : t.blinks < 2 ? `Blink naturally twice (${t.blinks}/2)` : !t.step3 ? 'Look straight to measure Nose Geometry...' : !t.lipsDet || !t.lipMoved ? 'Open & close mouth slightly (or smile)' : !t.ear1Img ? 'Turn slowly left for Ear 1 & Head Move' : !t.ear2Img ? 'Turn slowly right for Ear 2 & Head Move' : 'Turn head slightly left & right (Yaw)';
+                  $('facePill').textContent = msg; $('faceInstr').textContent = msg;
+                }
+              }
+
+              if (willFinish) {
+                t.autoDone = true;
+                setTimeout(() => { if (faceRunId === runId) finalizeFaceRd(); }, 250);
+                return;
               }
             } else {
-              $('faceOutlineSvg').setAttribute('stroke', '#ef4444'); $('facePill').className = 'hud-pill';
-              $('facePill').textContent = 'No face detected'; $('faceInstr').textContent = 'Place beneficiary face inside the outline';
-              renderFaceStepsHud(t, 0);
+              t.frameCount++;
+              if (t.frameCount % 4 === 1) {
+                $('faceOutlineSvg').setAttribute('stroke', '#ef4444'); $('facePill').className = 'hud-pill';
+                $('facePill').textContent = 'No face detected'; $('faceInstr').textContent = 'Place beneficiary face inside the outline';
+                renderFaceStepsHud(t, 0);
+              }
             }
           }
           faceRaf = requestAnimationFrame(loop);
@@ -2162,6 +2329,7 @@
         state.selectedBenId = ed.getAttribute('data-edit-id');
         state.formPhotoBase64 = ''; state.kycResult = null; state.thumbResult = null;
         const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+        state.activeStep = firstIncompleteStep(ben);
         $('remarksSelect').value = ben?.remarks || '';
         setView('edit'); window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -2186,12 +2354,32 @@
     $('pauseQueueBtn').onclick = () => { state.isQueuePaused = !state.isQueuePaused; if (!state.isQueuePaused) processUploadQueue(); renderQueueView(); updateHeaderAndQueueStrip(); };
     $('clearSyncedBtn').onclick = () => { state.uploadQueue = state.uploadQueue.filter((q) => q.status !== 'synced'); saveFullQueue(state.uploadQueue); renderQueueView(); updateHeaderAndQueueStrip(); };
 
-    $('remarksSelect').onchange = updateAliveBlocking;
+    $('remarksSelect').onchange = () => {
+      if ($('remarksSelect').value === 'Alive') {
+        const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+        state.activeStep = firstIncompleteStep(ben);
+      }
+      updateAliveBlocking();
+    };
+    $('stepTab1').onclick = () => { state.activeStep = 1; updateAliveBlocking(); };
+    $('stepTab2').onclick = () => { state.activeStep = 2; updateAliveBlocking(); };
+    $('stepTab3').onclick = () => { state.activeStep = 3; updateAliveBlocking(); };
+    $('nextFromStep1Btn').onclick = () => advanceAfterCapture('form');
+    $('nextFromStep2Btn').onclick = () => advanceAfterCapture('face');
+    $('doneFromStep3Btn').onclick = () => { state.activeStep = null; updateAliveBlocking(); };
+    $('editView').addEventListener('click', (e) => {
+      const jb = e.target.closest('[data-jump-step]');
+      if (jb) {
+        const val = jb.getAttribute('data-jump-step');
+        state.activeStep = val === 'done' ? null : Number(val);
+        updateAliveBlocking();
+      }
+    });
     $('openFormCamBtn').onclick = () => openFormModal('camera');
     $('openFormUpBtn').onclick = () => openFormModal('upload');
     $('formFullPreviewBtn').onclick = () => openFormModal('upload', state.formPhotoBase64);
     $('formPreviewImg').onclick = () => openFormModal('upload', state.formPhotoBase64);
-    $('clearFormBtn').onclick = () => { state.formPhotoBase64 = ''; renderEditView(); };
+    $('clearFormBtn').onclick = () => { state.formPhotoBase64 = ''; state.activeStep = 1; renderEditView(); };
     $('startFaceRdBtn').onclick = () => {
       const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
       $('faceSub').textContent = (extractBioProfile(ben?.beneficiaryKycData) ? 'Biometric Verify & Update · ' : '8-Check Liveness & Biometric Capture · ') + (ben?.applicantName || '');
@@ -2199,11 +2387,11 @@
       try { $('faceRdModal').requestFullscreen?.(); } catch {}
       startFaceRdSession(faceFacing);
     };
-    $('clearKycBtn').onclick = () => { state.kycResult = null; renderEditView(); };
+    $('clearKycBtn').onclick = () => { state.kycResult = null; state.activeStep = 2; renderEditView(); };
     $('openThumbBtn').onclick = openThumbModal;
     $('thumbFullBtn').onclick = openThumbModal;
     $('thumbPreviewImg').onclick = openThumbModal;
-    $('clearThumbBtn').onclick = () => { state.thumbResult = null; renderEditView(); };
+    $('clearThumbBtn').onclick = () => { state.thumbResult = null; state.activeStep = 3; renderEditView(); };
 
     // Form modal events
     $('formCloseBtn').onclick = closeFormModal;
@@ -2213,7 +2401,7 @@
     $('formSnapBtn').onclick = () => { const jpg = compressToJpeg($('formVideo'), 1400, formFacing === 'user'); if (jpg) { stopFormCam(); formPreview = jpg; syncFormModalUi(); } };
     $('formRotateBtn').onclick = async () => { if (formPreview) { formPreview = await rotateDataUrl90(formPreview); syncFormModalUi(); } };
     $('formRetakeBtn').onclick = () => { formPreview = ''; syncFormModalUi(); if (formMode === 'camera') startFormCam(formFacing); else $('formGalleryInput').click(); };
-    $('formUseBtn').onclick = () => { state.formPhotoBase64 = formPreview; closeFormModal(); renderEditView(); };
+    $('formUseBtn').onclick = () => { state.formPhotoBase64 = formPreview; closeFormModal(); advanceAfterCapture('form'); };
     $('formSwitchUpBtn').onclick = () => { stopFormCam(); formMode = 'upload'; formPreview = ''; syncFormModalUi(); };
     $('formStageLiveBtn').onclick = () => { formMode = 'camera'; formPreview = ''; syncFormModalUi(); startFormCam(formFacing); };
     $('formStageGalleryBtn').onclick = $('formErrGalleryBtn').onclick = () => $('formGalleryInput').click();
@@ -2255,7 +2443,7 @@
     $('thumbToggleEnhBtn').onclick = () => { thumbShowEnh = !thumbShowEnh; $('thumbReviewImg').src = thumbShowEnh ? thumbEnh : thumbRaw; $('thumbToggleEnhBtn').textContent = thumbShowEnh ? 'Showing Ridge-Enhanced B&W' : 'Showing Original Color'; };
     $('thumbRotateBtn').onclick = async () => { if (thumbRaw) processThumbRaw(await rotateDataUrl90(thumbRaw)); };
     $('thumbRetakeBtn').onclick = () => { thumbRaw = ''; thumbEnh = ''; $('thumbReviewWrap').classList.add('hidden'); $('thumbReviewControls').classList.add('hidden'); $('thumbCamControls').classList.remove('hidden'); $('thumbOvalGuide').classList.remove('hidden'); $('thumbVideo').classList.remove('hidden'); updateThumbSideUi(); startThumbCam(thumbFacing); };
-    $('thumbUseBtn').onclick = () => { state.thumbResult = { thumbSide, thumbRawBase64: thumbRaw, thumbEnhancedBase64: thumbEnh || thumbRaw, clarityScore: thumbClarity, capturedAt: formatTS() }; closeThumbModal(); renderEditView(); };
+    $('thumbUseBtn').onclick = () => { state.thumbResult = { thumbSide, thumbRawBase64: thumbRaw, thumbEnhancedBase64: thumbEnh || thumbRaw, clarityScore: thumbClarity, capturedAt: formatTS() }; closeThumbModal(); advanceAfterCapture('thumb'); };
     $('thumbGalleryBtn').onclick = $('thumbErrGalleryBtn').onclick = () => $('thumbGalleryInput').click();
     $('thumbNativeBtn').onclick = $('thumbErrNativeBtn').onclick = () => $('thumbNativeCamInput').click();
     const onThumbFile = (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { stopThumbCam(); processThumbRaw(r.result); }; r.readAsDataURL(f); };
