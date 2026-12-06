@@ -39,9 +39,14 @@
     .hidden { display: none !important; }
     .mirror { transform: scaleX(-1); }
 
+    /* ---- HEADER ---- */
     .app-header {
       background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--sky-500) 100%);
-      color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 40;
+      color: #fff;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       box-shadow: 0 6px 22px rgba(15, 58, 138, 0.24);
     }
     .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -50,9 +55,20 @@
     .brand-sub { font-size: 11px; color: #dbeafe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .hdr-btn {
-      border: 1px solid rgba(255, 255, 255, 0.30); background: rgba(255, 255, 255, 0.15); color: #fff;
-      border-radius: 11px; min-height: 40px; padding: 0 11px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-radius: 11px;
+      min-height: 40px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-family: inherit;
     }
     .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .hdr-btn.active { background: #fff; color: var(--blue-900); border-color: #fff; }
@@ -65,15 +81,22 @@
     @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .main-wrap { max-width: 960px; margin: 0 auto; padding: 14px 12px 24px; }
-    .alert { border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 12px; border: 1px solid transparent; }
+
+    /* ---- ALERTS & CAMERA PERM ---- */
+    .alert {
+      border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+      margin-bottom: 12px; border: 1px solid transparent;
+    }
     .alert-ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
     .alert-err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
     .perm-bar {
-      background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 14px; padding: 12px 14px;
-      margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
     }
     .perm-text { font-size: 12.5px; color: #0f3a8a; line-height: 1.4; flex: 1; min-width: 180px; }
 
+    /* ---- STATS & PROGRESS ---- */
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; }
     .stat-k { font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -81,20 +104,27 @@
     .stat-v.green { color: #16a34a; }
     .stat-v.amber { color: #d97706; }
 
-    .sync-card { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+    .sync-card {
+      background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px;
+    }
     .sync-card.done { background: #ecfdf5; border-color: #6ee7b7; }
     .sync-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
     .prog-track { width: 100%; height: 9px; background: #dbeafe; border-radius: 999px; overflow: hidden; }
     .prog-fill {
       height: 100%; border-radius: 999px; transition: width 0.3s ease;
       background-image: linear-gradient(135deg, #1d4ed8 25%, #38bdf8 25%, #38bdf8 50%, #1d4ed8 50%, #1d4ed8 75%, #38bdf8 75%, #38bdf8 100%);
-      background-size: 18px 18px; animation: stripes 0.9s linear infinite;
+      background-size: 18px 18px;
+      animation: stripes 0.9s linear infinite;
     }
     .prog-fill.solid-green { background: #16a34a; animation: none; }
     .prog-fill.indet { width: 38% !important; background: linear-gradient(90deg, transparent, #1d4ed8, #0284c7, transparent); animation: indet 1.25s ease-in-out infinite; }
     .sync-sub { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
-    .cloud-strip { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 16px; padding: 11px 14px; margin-bottom: 12px; }
+    .cloud-strip {
+      background: #fff; border: 1.5px solid #bfdbfe; border-radius: 16px;
+      padding: 11px 14px; margin-bottom: 12px;
+    }
     .cloud-strip.offline { background: #fef2f2; border-color: #fca5a5; }
     .cloud-strip.has-failed { background: #fffbeb; border-color: #fcd34d; }
     .cloud-strip.all-synced { background: #ecfdf5; border-color: #a7f3d0; }
@@ -104,25 +134,32 @@
     .mini-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .mini-fill { height: 100%; border-radius: 999px; background: #16a34a; transition: width 0.3s ease; }
 
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(15, 58, 138, 0.04); margin-bottom: 12px; }
+    /* ---- SEARCH & FILTERS ---- */
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; box-shadow: 0 2px 10px rgba(15, 58, 138, 0.04); margin-bottom: 12px;
+    }
     .filter-grid { display: grid; gap: 8px; }
     .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .input, .select {
-      width: 100%; min-height: 46px; border: 1px solid #bfdbfe; border-radius: 12px; padding: 0 12px;
-      font-size: 14px; font-family: inherit; color: var(--text); background: #fff; outline: none;
+      width: 100%; min-height: 46px; border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 0 12px; font-size: 14px; font-family: inherit; color: var(--text);
+      background: #fff; outline: none;
     }
     .input:focus, .select:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
     .readonly-box { background: #f0f6ff; font-weight: 700; color: var(--text); }
     .filter-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
 
+    /* ---- LIST & CARDS ---- */
     .list-scroll { max-height: 64vh; overflow-y: auto; padding-right: 2px; }
     .ben-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 720px) { .ben-grid { grid-template-columns: 1fr 1fr; } }
 
     .ben-card {
       background: linear-gradient(135deg, #f472b6 0%, #f9a8d4 52%, #fbcfe8 100%);
-      border: 1.5px solid #ec4899; border-radius: 16px; padding: 13px 14px;
-      display: flex; flex-direction: column; gap: 9px; box-shadow: 0 4px 14px rgba(219, 39, 119, 0.18);
+      border: 1.5px solid #ec4899;
+      border-radius: 16px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.18);
     }
     .ben-card.st-uploading { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
     .ben-card.st-queued { border-color: #d97706; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22); }
@@ -131,38 +168,52 @@
     .ben-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .ben-avatar-wrap { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
     .ben-avatar {
-      width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 2.5px solid #fff;
-      box-shadow: 0 0 0 2px #16a34a, 0 3px 10px rgba(15, 23, 42, 0.22); background: #fce7f3;
-      display: flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+      border: 2.5px solid #fff; box-shadow: 0 0 0 2px #16a34a, 0 3px 10px rgba(15, 23, 42, 0.22);
+      background: #fce7f3; display: flex; align-items: center; justify-content: center;
     }
     .ben-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ben-avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d1fae5 0%, #fce7f3 100%); color: #065f46; }
+    .ben-avatar-fallback {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #d1fae5 0%, #fce7f3 100%); color: #065f46;
+    }
     .ben-avatar-badge {
-      position: absolute; right: -2px; bottom: -2px; width: 20px; height: 20px; border-radius: 50%;
-      background: #16a34a; color: #fff; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
+      position: absolute; right: -2px; bottom: -2px; width: 20px; height: 20px;
+      border-radius: 50%; background: #16a34a; color: #fff; border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
     }
     .ben-info { min-width: 0; flex: 1; }
     .ben-name { font-size: 15px; font-weight: 800; color: #0f172a; word-break: break-word; }
     .ben-sub { font-size: 11.5px; color: #1e293b; font-weight: 500; margin-top: 2px; }
     .ben-ids { font-size: 11.5px; color: #0f172a; font-weight: 600; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
     .ben-status { font-size: 12px; font-weight: 800; margin-top: 4px; }
-    .ben-status.alive { color: #064e3b; } .ben-status.death { color: #7f1d1d; } .ben-status.other { color: #78350f; } .ben-status.pending { color: #1e293b; }
+    .ben-status.alive { color: #064e3b; }
+    .ben-status.death { color: #7f1d1d; }
+    .ben-status.other { color: #78350f; }
+    .ben-status.pending { color: #1e293b; }
 
     .pencil-btn {
-      width: 44px; height: 44px; border-radius: 12px; border: 2px solid #db2777;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid #db2777;
       background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 48%, #fbcfe8 100%);
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
     }
     .card-queue-bar { background: rgba(255, 255, 255, 0.85); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; }
     .cq-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .cq-uploading { color: #1d4ed8; font-weight: 700; } .cq-queued { color: #b45309; font-weight: 600; }
-    .cq-synced { color: #15803d; font-weight: 600; } .cq-failed { color: #b91c1c; font-weight: 600; }
+    .cq-uploading { color: #1d4ed8; font-weight: 700; }
+    .cq-queued { color: #b45309; font-weight: 600; }
+    .cq-synced { color: #15803d; font-weight: 600; }
+    .cq-failed { color: #b91c1c; font-weight: 600; }
     .spinner-xs { display: inline-block; width: 12px; height: 12px; border: 2px solid #bfdbfe; border-top-color: #1d4ed8; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 4px; }
 
+    /* ---- BUTTONS ---- */
     .btn {
-      min-height: 46px; border: none; border-radius: 12px; padding: 0 16px; font-size: 14px; font-weight: 700;
-      font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+      min-height: 46px; border: none; border-radius: 12px; padding: 0 16px;
+      font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--sky-500) 100%); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
@@ -175,6 +226,7 @@
     .btn-sm { min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: 10px; }
     .btn-full { width: 100%; }
 
+    /* ---- EDIT VIEW ---- */
     .details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 12px; border-top: 1px solid #e2e8f0; margin-top: 12px; }
     @media (min-width: 640px) { .details-grid { grid-template-columns: repeat(3, 1fr); } }
     .d-k { font-size: 11px; color: var(--muted); }
@@ -186,31 +238,88 @@
     .crop-item { text-align: center; font-size: 10px; font-weight: 700; color: #065f46; }
     .crop-item img { display: block; height: 44px; min-width: 40px; max-width: 82px; border-radius: 6px; border: 1px solid #6ee7b7; background: #0f172a; object-fit: cover; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #fff; border-radius: 20px; border: 1px solid var(--border); width: 100%; max-width: 420px; padding: 20px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28); animation: popIn 0.2s ease-out; }
+    /* ---- MODALS ---- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
+      z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 20px; border: 1px solid var(--border);
+      width: 100%; max-width: 420px; padding: 20px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+      animation: popIn 0.2s ease-out;
+    }
     .modal-icon { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
     .modal-icon.ask { background: #eff6ff; color: #1d4ed8; border: 2px solid #93c5fd; }
     .modal-icon.ok { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
     .modal-summary { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin: 14px 0; display: grid; gap: 6px; font-size: 12.5px; }
     .ms-row { display: flex; justify-content: space-between; gap: 10px; }
 
-    .fs-overlay { position: fixed; inset: 0; z-index: 125; width: 100vw; height: 100dvh; background: #020617; color: #fff; display: flex; flex-direction: column; user-select: none; }
-    .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #1e293b; }
-    .fs-top-btn { min-height: 40px; padding: 0 11px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; }
-    .fs-stage { position: relative; flex: 1; min-height: 0; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .fs-video, .fs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .fs-bottom { background: rgba(15, 23, 42, 0.96); border-top: 1px solid #1e293b; padding: 12px 14px max(12px, env(safe-area-inset-bottom)); }
-    .shutter-btn { width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff; background: #2563eb; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45); flex-shrink: 0; }
+    /* ---- FULL-SCREEN CAMERA / FACE RD / THUMB MODALS ---- */
+    .fs-overlay {
+      position: fixed; inset: 0; z-index: 125; width: 100vw; height: 100dvh;
+      background: #020617; color: #fff; display: flex; flex-direction: column; user-select: none;
+    }
+    .fs-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #1e293b;
+    }
+    .fs-top-btn {
+      min-height: 40px; padding: 0 11px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+    }
+    .fs-stage {
+      position: relative; flex: 1; min-height: 0; background: #000;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .fs-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fs-bottom {
+      background: rgba(15, 23, 42, 0.96); border-top: 1px solid #1e293b;
+      padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    }
+    .shutter-btn {
+      width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff;
+      background: #2563eb; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45); flex-shrink: 0;
+    }
     .shutter-btn.amber { background: #f59e0b; color: #0f172a; }
     .shutter-inner { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
-    .step-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-width: 680px; margin: 0 auto; }
-    .step-chip { border-radius: 10px; border: 1px solid #334155; background: rgba(30, 41, 59, 0.85); padding: 6px 4px; text-align: center; }
+    .step-grid-5 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; max-width: 780px; margin: 0 auto; }
+    @media (min-width: 600px) { .step-grid-5 { grid-template-columns: repeat(4, 1fr); } }
+    .step-chip {
+      border-radius: 10px; border: 1px solid #334155; background: rgba(30, 41, 59, 0.85);
+      padding: 6px 8px; text-align: left;
+    }
     .step-chip.active { border-color: #38bdf8; background: rgba(12, 74, 110, 0.85); }
     .step-chip.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.85); }
-    .hud-pill { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid #f87171; background: rgba(69, 10, 10, 0.85); color: #fecaca; backdrop-filter: blur(6px); }
+    .thumb-scanner-oval {
+      position: relative; width: 206px; height: 270px; border-radius: 105px;
+      border: 4px dashed #fbbf24; background: rgba(2, 6, 23, 0.14);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      cursor: pointer; transition: all 0.15s ease;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.56);
+    }
+    .thumb-scanner-oval.placed {
+      border-style: solid; border-color: #34d399; background: rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.45), 0 0 0 9999px rgba(2, 6, 23, 0.56);
+    }
+    .hud-pill {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+      border: 1px solid #f87171; background: rgba(69, 10, 10, 0.85); color: #fecaca; backdrop-filter: blur(6px);
+    }
     .hud-pill.ok { border-color: #34d399; background: rgba(2, 44, 34, 0.85); color: #a7f3d0; }
-    .traits-hud { position: absolute; left: 10px; bottom: 58px; z-index: 5; background: rgba(2, 6, 23, 0.82); border: 1px solid #334155; border-radius: 12px; padding: 7px 9px; font-size: 10.5px; display: grid; gap: 3px; backdrop-filter: blur(6px); }
-    .crops-hud { position: absolute; right: 10px; bottom: 58px; z-index: 5; background: rgba(2, 6, 23, 0.82); border: 1px solid #334155; border-radius: 12px; padding: 5px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 190px; }
+    .traits-hud {
+      position: absolute; left: 10px; bottom: 58px; z-index: 5;
+      background: rgba(2, 6, 23, 0.82); border: 1px solid #334155; border-radius: 12px;
+      padding: 7px 9px; font-size: 10.5px; display: grid; gap: 3px; backdrop-filter: blur(6px);
+    }
+    .crops-hud {
+      position: absolute; right: 10px; bottom: 58px; z-index: 5;
+      background: rgba(2, 6, 23, 0.82); border: 1px solid #334155; border-radius: 12px;
+      padding: 5px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 190px;
+    }
     .crops-hud img { width: 34px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid #38bdf8; display: block; }
   </style>
 </head>
@@ -242,6 +351,7 @@
       </div>
     </div>
 
+    <!-- LIST VIEW -->
     <section id="listView">
       <div class="stats-grid">
         <div class="stat-card"><div class="stat-k">Total</div><div id="stTotal" class="stat-v mono">0</div></div>
@@ -251,7 +361,10 @@
       </div>
 
       <div id="sheetSyncCard" class="sync-card hidden">
-        <div class="sync-top"><span id="sheetSyncTitle">Syncing Google Sheet...</span><span id="sheetSyncPct" class="mono">...</span></div>
+        <div class="sync-top">
+          <span id="sheetSyncTitle">Syncing Google Sheet...</span>
+          <span id="sheetSyncPct" class="mono">...</span>
+        </div>
         <div class="prog-track"><div id="sheetSyncBar" class="prog-fill indet"></div></div>
         <div class="sync-sub"><span id="sheetSyncBatch">Batch 1</span><span id="sheetSyncCount" class="mono"></span></div>
       </div>
@@ -285,16 +398,22 @@
               <option value="CLOUD_FAILED">Failed Cloud Upload</option>
             </select>
           </div>
-          <div class="filter-meta mono"><span id="filterCountMeta">0 of 0</span><span id="lastSyncMeta"></span></div>
+          <div class="filter-meta mono">
+            <span id="filterCountMeta">0 of 0</span>
+            <span id="lastSyncMeta"></span>
+          </div>
         </div>
       </div>
 
       <div id="listScroll" class="list-scroll">
         <div id="benGrid" class="ben-grid"></div>
-        <div id="loadMoreWrap" class="hidden" style="padding-top:10px;"><button type="button" id="loadMoreBtn" class="btn btn-outline btn-full"></button></div>
+        <div id="loadMoreWrap" class="hidden" style="padding-top:10px;">
+          <button type="button" id="loadMoreBtn" class="btn btn-outline btn-full"></button>
+        </div>
       </div>
     </section>
 
+    <!-- QUEUE VIEW -->
     <section id="queueView" class="hidden">
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <button type="button" id="queueBackBtn" class="btn btn-outline btn-sm">&#8592; Back to Beneficiaries</button>
@@ -321,13 +440,17 @@
       <div id="queueGrid" class="ben-grid"></div>
     </section>
 
+    <!-- EDIT VIEW -->
     <section id="editView" class="hidden">
       <button type="button" id="editBackBtn" class="btn btn-outline btn-full" style="justify-content:flex-start; margin-bottom:12px;">&#8592; Back to Beneficiary List</button>
       <div id="editQueueBanner" class="alert hidden"></div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-          <div><h2 id="editName" style="font-size:18px; font-weight:800;"></h2><div id="editSub" class="mono" style="font-size:12px; color:var(--muted); margin-top:2px;"></div></div>
+          <div>
+            <h2 id="editName" style="font-size:18px; font-weight:800;"></h2>
+            <div id="editSub" class="mono" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+          </div>
           <span id="editCurStatus" style="font-size:12px; font-weight:800; color:var(--blue-700);">Pending</span>
         </div>
         <div id="editDetailsGrid" class="details-grid"></div>
@@ -347,6 +470,7 @@
         </div>
 
         <div id="aliveSection" class="section-div hidden">
+          <!-- LIFE CERTIFICATE FORM -->
           <div>
             <div style="font-size:13.5px; font-weight:700;">Life Certificate Form</div>
             <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Opens in Full Screen for clear camera capture or photo upload</div>
@@ -367,17 +491,21 @@
             <div id="savedFormLink" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
           </div>
 
+          <!-- 8-CHECK FACE BIOMETRICS -->
           <div class="section-div">
-            <div style="font-size:13.5px; font-weight:700;">Beneficiary Facial Biometrics (5-Step Face RD &amp; Identity Match)</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Collects Face Shape, Eyeball/Iris Color, Nose Geometry, Lips Profile &amp; Left/Right Ears with roll normalization &amp; multi-frame averaging.</div>
+            <div style="font-size:13.5px; font-weight:700;">Beneficiary Facial Biometrics (8-Check Liveness &amp; Identity Match)</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Verifies live Eye Blink (2x), Head Movement &amp; Lips Movement while capturing Face Shape, Eyeball Color, Nose Geometry &amp; Ears.</div>
+
             <div id="prevBioCard" class="hidden" style="margin-bottom:10px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:12px; padding:10px; font-size:11.5px;"></div>
+
             <button type="button" id="startFaceRdBtn" class="btn btn-primary btn-full" style="min-height:48px;">Start Face RD Biometric Capture</button>
+
             <div id="bioCapturedBox" class="bio-box hidden">
               <div id="bioMatchBanner" class="hidden" style="margin-bottom:10px; border-radius:8px; padding:8px 10px; font-size:12px; font-weight:700; display:flex; justify-content:space-between; align-items:center;"></div>
               <div style="display:flex; gap:12px; align-items:flex-start;">
                 <img id="kycPortraitImg" alt="KYC Portrait" style="width:76px; height:92px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; flex-shrink:0;" />
                 <div style="flex:1; min-width:0;">
-                  <div style="font-size:12px; font-weight:800; color:#064e3b;">5-Step Biometric Template Captured</div>
+                  <div style="font-size:12px; font-weight:800; color:#064e3b;">8-Check Live Biometric Template Captured</div>
                   <div id="bioMetricsGrid" class="bio-grid"></div>
                   <div id="bioCropsRow" class="crop-row"></div>
                   <button type="button" id="clearKycBtn" class="btn btn-outline btn-sm" style="margin-top:8px;">Clear &amp; Recapture Biometrics</button>
@@ -387,9 +515,10 @@
             <div id="savedKycSummary" class="mono hidden" style="margin-top:8px; font-size:11px; color:var(--muted); background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; word-break:break-word;"></div>
           </div>
 
+          <!-- FULL-SCREEN THUMB IMPRESSION CAPTURE -->
           <div class="section-div">
-            <div style="font-size:13.5px; font-weight:700;">Thumb Impression Capture (Biometric Ridge Print)</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Opens in Full Screen with Left/Right Thumb selector and ridge-contrast enhancement</div>
+            <div style="font-size:13.5px; font-weight:700;">Thumb Impression Capture (Biometric Ridge Scanner)</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Turns green when thumb is placed, fills 0% to 100% data received, and minimizes automatically at 100%.</div>
             <button type="button" id="openThumbBtn" class="btn btn-amber btn-full" style="min-height:46px;">Capture Thumb Impression</button>
             <div id="thumbPreviewBox" class="hidden" style="margin-top:10px; border:1px solid #a7f3d0; background:#ecfdf5; border-radius:12px; padding:10px; display:flex; align-items:center; gap:12px;">
               <img id="thumbPreviewImg" alt="Thumb Preview" style="width:72px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #6ee7b7; background:#0f172a; cursor:pointer;" />
@@ -406,8 +535,14 @@
         </div>
 
         <div class="filter-row" style="margin-top:14px;">
-          <div><label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Signed-in User Name</label><input id="opNameInput" type="text" class="input readonly-box" readonly /></div>
-          <div><label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Date (dd/mm/yyyy)</label><input id="opDateInput" type="text" class="input readonly-box mono" readonly /></div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Signed-in User Name</label>
+            <input id="opNameInput" type="text" class="input readonly-box" readonly />
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Date (dd/mm/yyyy)</label>
+            <input id="opDateInput" type="text" class="input readonly-box mono" readonly />
+          </div>
         </div>
 
         <div id="saveBlockHint" class="hidden" style="margin-top:12px; border:1px solid #fcd34d; background:#fffbeb; color:#78350f; border-radius:12px; padding:10px; font-size:12px; font-weight:600;"></div>
@@ -416,80 +551,166 @@
     </section>
   </main>
 
+  <!-- FULL-SCREEN FORM CAPTURE / UPLOAD MODAL -->
   <div id="formCaptureModal" class="fs-overlay hidden" role="dialog" aria-modal="true">
     <input id="formGalleryInput" type="file" accept="image/*" class="hidden" />
     <input id="formNativeCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
     <div class="fs-top">
-      <div style="min-width:0; flex:1;"><div id="formModalTitle" style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Capture Life Certificate</div><div id="formModalSub" style="font-size:11px; color:#94a3b8;">Beneficiary Form Photo</div></div>
-      <div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" id="formFlashBtn" class="fs-top-btn hidden">Flash</button><button type="button" id="formFlipBtn" class="fs-top-btn">Back</button><button type="button" id="formFsBtn" class="fs-top-btn">&#x26F6;</button><button type="button" id="formCloseBtn" class="fs-top-btn">&#10005; Close</button></div>
+      <div style="min-width:0; flex:1;">
+        <div id="formModalTitle" style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Capture Life Certificate</div>
+        <div id="formModalSub" style="font-size:11px; color:#94a3b8;">Beneficiary Form Photo</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="formFlashBtn" class="fs-top-btn hidden">Flash</button>
+        <button type="button" id="formFlipBtn" class="fs-top-btn">Back</button>
+        <button type="button" id="formFsBtn" class="fs-top-btn">&#x26F6;</button>
+        <button type="button" id="formCloseBtn" class="fs-top-btn">&#10005; Close</button>
+      </div>
     </div>
     <div class="fs-stage">
       <video id="formVideo" class="fs-video" autoplay playsinline muted></video>
       <div id="formCamGuide" style="pointer-events:none; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px;">
-        <div style="width:100%; max-width:440px; height:76%; border:2px dashed rgba(56,189,248,0.85); border-radius:16px; box-shadow:0 0 0 9999px rgba(2,6,23,0.42); display:flex; justify-content:center; align-items:flex-start; padding-top:12px;"><span style="background:rgba(2,6,23,0.8); color:#bae6fd; font-size:11px; font-weight:600; padding:4px 12px; border-radius:999px;">Align Life Certificate Form inside frame</span></div>
+        <div style="width:100%; max-width:440px; height:76%; border:2px dashed rgba(56,189,248,0.85); border-radius:16px; box-shadow:0 0 0 9999px rgba(2,6,23,0.42); display:flex; justify-content:center; align-items:flex-start; padding-top:12px;">
+          <span style="background:rgba(2,6,23,0.8); color:#bae6fd; font-size:11px; font-weight:600; padding:4px 12px; border-radius:999px;">Align Life Certificate Form inside frame</span>
+        </div>
       </div>
-      <div id="formReviewWrap" class="hidden" style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:16px;"><img id="formReviewImg" alt="Preview" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:12px; border:1px solid #334155;" /></div>
+      <div id="formReviewWrap" class="hidden" style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <img id="formReviewImg" alt="Preview" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:12px; border:1px solid #334155;" />
+      </div>
       <div id="formUploadStage" class="hidden" style="width:100%; max-width:380px; background:#0f172a; border:1px solid #1e293b; border-radius:20px; padding:22px; text-align:center;">
         <h3 style="font-size:17px; font-weight:800; margin-bottom:8px;">Upload Life Certificate Photo</h3>
         <p style="font-size:12px; color:#cbd5e1; margin-bottom:16px;">Choose from gallery, open phone native camera, or switch to live full-screen camera.</p>
-        <div style="display:grid; gap:10px;"><button type="button" id="formStageGalleryBtn" class="btn btn-primary btn-full">Choose Photo from Gallery</button><button type="button" id="formStageNativeBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Phone Native Camera</button><button type="button" id="formStageLiveBtn" class="btn btn-outline btn-full" style="background:#0f172a; color:#7dd3fc; border-color:#334155;">Switch to Live Camera</button></div>
+        <div style="display:grid; gap:10px;">
+          <button type="button" id="formStageGalleryBtn" class="btn btn-primary btn-full">Choose Photo from Gallery</button>
+          <button type="button" id="formStageNativeBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Phone Native Camera</button>
+          <button type="button" id="formStageLiveBtn" class="btn btn-outline btn-full" style="background:#0f172a; color:#7dd3fc; border-color:#334155;">Switch to Live Camera</button>
+        </div>
       </div>
       <div id="formErrBox" class="hidden" style="position:absolute; inset:0; background:rgba(2,6,23,0.94); display:flex; align-items:center; justify-content:center; padding:20px;">
-        <div style="max-width:360px; width:100%; background:#0f172a; border:1px solid rgba(245,158,11,0.45); border-radius:18px; padding:18px; text-align:center;"><h3 style="font-size:16px; font-weight:800;">Live Camera Unavailable</h3><p id="formErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p><div style="display:grid; gap:8px;"><button type="button" id="formErrNativeBtn" class="btn btn-primary btn-full">Use Phone Native Camera</button><button type="button" id="formErrGalleryBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Upload Photo</button></div></div>
+        <div style="max-width:360px; width:100%; background:#0f172a; border:1px solid rgba(245,158,11,0.45); border-radius:18px; padding:18px; text-align:center;">
+          <h3 style="font-size:16px; font-weight:800;">Live Camera Unavailable</h3>
+          <p id="formErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p>
+          <div style="display:grid; gap:8px;">
+            <button type="button" id="formErrNativeBtn" class="btn btn-primary btn-full">Use Phone Native Camera</button>
+            <button type="button" id="formErrGalleryBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Upload Photo</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="fs-bottom">
-      <div id="formCamControls" style="max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px;"><button type="button" id="formNativeBtn" class="fs-top-btn" style="min-height:46px;">Native Cam</button><button type="button" id="formSnapBtn" class="shutter-btn" aria-label="Capture Photo"><span class="shutter-inner"></span></button><button type="button" id="formSwitchUpBtn" class="fs-top-btn" style="min-height:46px;">Upload</button></div>
-      <div id="formReviewControls" class="hidden" style="max-width:520px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button type="button" id="formRotateBtn" class="fs-top-btn" style="min-height:48px;">Rotate 90&deg;</button><button type="button" id="formRetakeBtn" class="fs-top-btn" style="min-height:48px;">Retake</button><button type="button" id="formUseBtn" class="btn btn-green" style="flex:1; min-height:48px;">&#10003; Use This Photo</button></div>
+      <div id="formCamControls" style="max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <button type="button" id="formNativeBtn" class="fs-top-btn" style="min-height:46px;">Native Cam</button>
+        <button type="button" id="formSnapBtn" class="shutter-btn" aria-label="Capture Photo"><span class="shutter-inner"></span></button>
+        <button type="button" id="formSwitchUpBtn" class="fs-top-btn" style="min-height:46px;">Upload</button>
+      </div>
+      <div id="formReviewControls" class="hidden" style="max-width:520px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="formRotateBtn" class="fs-top-btn" style="min-height:48px;">Rotate 90&deg;</button>
+        <button type="button" id="formRetakeBtn" class="fs-top-btn" style="min-height:48px;">Retake</button>
+        <button type="button" id="formUseBtn" class="btn btn-green" style="flex:1; min-height:48px;">&#10003; Use This Photo</button>
+      </div>
     </div>
   </div>
 
+  <!-- FULL-SCREEN 5-STEP FACE RD BIOMETRIC MODAL -->
   <div id="faceRdModal" class="fs-overlay hidden" role="dialog" aria-modal="true" style="z-index:130;">
     <div class="fs-top">
-      <div style="min-width:0; flex:1;"><div id="faceInstr" style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Starting Face Biometric RD...</div><div id="faceSub" style="font-size:11px; color:#94a3b8;">5-Step Biometric Capture</div></div>
-      <div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" id="faceFlipBtn" class="fs-top-btn">Front</button><button type="button" id="faceFsBtn" class="fs-top-btn">&#x26F6;</button><button type="button" id="faceCloseBtn" class="fs-top-btn">&#10005; Close</button></div>
+      <div style="min-width:0; flex:1;">
+        <div id="faceInstr" style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Starting Face Biometric RD...</div>
+        <div id="faceSub" style="font-size:11px; color:#94a3b8;">8-Check Liveness &amp; Biometric Capture</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="faceFlipBtn" class="fs-top-btn">Front</button>
+        <button type="button" id="faceFsBtn" class="fs-top-btn">&#x26F6;</button>
+        <button type="button" id="faceCloseBtn" class="fs-top-btn">&#10005; Close</button>
+      </div>
     </div>
     <div class="fs-stage" style="padding:6px;">
       <div style="position:relative; width:100%; max-width:540px; height:100%; border-radius:16px; overflow:hidden; background:#000;">
         <video id="faceVideo" class="fs-video mirror" autoplay playsinline muted></video>
         <canvas id="faceCanvas" class="fs-canvas mirror"></canvas>
         <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" style="pointer-events:none; position:absolute; inset:0; width:100%; height:100%; z-index:3;">
-          <defs><mask id="wcdMask"><rect x="0" y="0" width="300" height="400" fill="white" /><path d="M150 58 C196 58 226 96 228 148 C240 150 245 168 242 186 C239 202 232 208 225 206 C217 248 188 286 150 286 C112 286 83 248 75 206 C68 208 61 202 58 186 C55 168 60 150 72 148 C74 96 104 58 150 58 Z" fill="black" /></mask></defs>
+          <defs>
+            <mask id="wcdMask">
+              <rect x="0" y="0" width="300" height="400" fill="white" />
+              <path d="M150 58 C196 58 226 96 228 148 C240 150 245 168 242 186 C239 202 232 208 225 206 C217 248 188 286 150 286 C112 286 83 248 75 206 C68 208 61 202 58 186 C55 168 60 150 72 148 C74 96 104 58 150 58 Z" fill="black" />
+            </mask>
+          </defs>
           <rect x="0" y="0" width="300" height="400" fill="rgba(2,6,23,0.42)" mask="url(#wcdMask)" />
           <g id="faceOutlineSvg" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round">
-            <path d="M36 74 L36 46 L64 46" /><path d="M264 74 L264 46 L236 46" /><path d="M36 276 L36 304 L64 304" /><path d="M264 276 L264 304 L236 304" />
+            <path d="M36 74 L36 46 L64 46" /><path d="M264 74 L264 46 L236 46" />
+            <path d="M36 276 L36 304 L64 304" /><path d="M264 276 L264 304 L236 304" />
             <path d="M150 58 C196 58 226 96 228 148 C229 168 228 190 225 206 C217 248 188 286 150 286 C112 286 83 248 75 206 C72 190 71 168 72 148 C74 96 104 58 150 58 Z" stroke-dasharray="8 5" />
-            <path d="M72 148 C59 149 55 168 58 186 C61 202 68 208 75 205" /><path d="M228 148 C241 149 245 168 242 186 C239 202 232 208 225 205" />
+            <path d="M72 148 C59 149 55 168 58 186 C61 202 68 208 75 205" />
+            <path d="M228 148 C241 149 245 168 242 186 C239 202 232 208 225 205" />
           </g>
         </svg>
         <div id="facePill" class="hud-pill">Initializing 478-Point Face &amp; Iris AI...</div>
         <div id="traitsHud" class="traits-hud hidden"></div>
         <div id="cropsHud" class="crops-hud hidden"></div>
-        <div id="faceProgressPill" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:8px; background:rgba(2,6,23,0.85); border:1px solid #334155; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap;"><span id="facePassText">0 / 5 Biometric Checks</span><button type="button" id="faceManualBtn" class="hidden btn btn-green btn-sm">Capture &amp; Save</button></div>
+        <div id="faceProgressPill" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:8px; background:rgba(2,6,23,0.85); border:1px solid #334155; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap;">
+          <span id="facePassText">0 / 8 Live Checks</span>
+          <button type="button" id="faceManualBtn" class="hidden btn btn-green btn-sm">Capture &amp; Save</button>
+        </div>
         <div id="faceCamErrBox" class="hidden" style="position:absolute; inset:0; z-index:10; background:rgba(2,6,23,0.95); display:flex; align-items:center; justify-content:center; padding:20px;">
-          <div style="max-width:340px; width:100%; background:#0f172a; border:1px solid rgba(248,113,113,0.45); border-radius:18px; padding:18px; text-align:center;"><h3 style="font-size:16px; font-weight:800;">Camera Permission Required</h3><p id="faceErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p><button type="button" id="faceRetryBtn" class="btn btn-primary btn-full">Retry Camera</button></div>
+          <div style="max-width:340px; width:100%; background:#0f172a; border:1px solid rgba(248,113,113,0.45); border-radius:18px; padding:18px; text-align:center;">
+            <h3 style="font-size:16px; font-weight:800;">Camera Permission Required</h3>
+            <p id="faceErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p>
+            <button type="button" id="faceRetryBtn" class="btn btn-primary btn-full">Retry Camera</button>
+          </div>
         </div>
       </div>
     </div>
-    <div class="fs-bottom"><div id="faceStepGrid" class="step-grid-5"></div></div>
+    <div class="fs-bottom">
+      <div id="faceStepGrid" class="step-grid-5"></div>
+    </div>
   </div>
 
+  <!-- FULL-SCREEN BIOMETRIC THUMB IMPRESSION SCANNER MODAL -->
   <div id="thumbCaptureModal" class="fs-overlay hidden" role="dialog" aria-modal="true" style="z-index:128;">
     <input id="thumbGalleryInput" type="file" accept="image/*" class="hidden" />
     <input id="thumbNativeCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
     <div class="fs-top">
-      <div style="min-width:0; flex:1;"><div id="thumbModalTitle" style="font-size:14px; font-weight:700;">Capture Left Thumb Impression</div><div id="thumbModalSub" style="font-size:11px; color:#94a3b8;">Beneficiary Biometric Thumbprint</div></div>
-      <div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" id="thumbFlashBtn" class="fs-top-btn hidden">Flash</button><button type="button" id="thumbFlipBtn" class="fs-top-btn">Back</button><button type="button" id="thumbFsBtn" class="fs-top-btn">&#x26F6;</button><button type="button" id="thumbCloseBtn" class="fs-top-btn">&#10005; Close</button></div>
+      <div style="min-width:0; flex:1;">
+        <div id="thumbModalTitle" style="font-size:14px; font-weight:700;">Scan Left Thumb Impression</div>
+        <div id="thumbModalSub" style="font-size:11px; color:#94a3b8;">Beneficiary Biometric Thumbprint</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="thumbFlashBtn" class="fs-top-btn hidden">Flash</button>
+        <button type="button" id="thumbFlipBtn" class="fs-top-btn">Back</button>
+        <button type="button" id="thumbFsBtn" class="fs-top-btn">&#x26F6;</button>
+        <button type="button" id="thumbCloseBtn" class="fs-top-btn">&#10005; Close</button>
+      </div>
     </div>
     <div style="display:flex; justify-content:center; gap:8px; padding:8px 12px; background:#0f172a; border-bottom:1px solid #1e293b;">
-      <button type="button" id="sideLeftBtn" class="btn btn-sm" style="background:#f59e0b; color:#0f172a; min-height:38px;">Left Thumb</button>
+      <button type="button" id="sideLeftBtn" class="btn btn-sm" style="background:#10b981; color:#020617; min-height:38px;">Left Thumb</button>
       <button type="button" id="sideRightBtn" class="btn btn-sm" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; min-height:38px;">Right Thumb</button>
     </div>
     <div class="fs-stage">
       <video id="thumbVideo" class="fs-video" autoplay playsinline muted></video>
-      <div id="thumbOvalGuide" style="pointer-events:none; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
-        <div style="width:210px; height:280px; border-radius:110px; border:3px dashed #fbbf24; box-shadow:0 0 0 9999px rgba(2,6,23,0.48);"></div>
-        <div id="thumbGuideLabel" style="margin-top:14px; background:rgba(2,6,23,0.85); color:#fde68a; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px;">Center Left Thumb pad or inked print inside oval</div>
+      <div id="thumbOvalGuide" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px;">
+        <div id="thumbGuideLabel" style="margin-bottom:14px; background:rgba(2,6,23,0.88); border:1px solid rgba(251,191,36,0.75); color:#fde68a; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px;">Place Left Thumb inside scanner oval (0%)</div>
+        <div id="thumbScannerOval" class="thumb-scanner-oval" role="button" tabindex="0" aria-label="Thumb Scanner Zone">
+          <div id="thumbFillBg" style="pointer-events:none; position:absolute; left:0; right:0; bottom:0; height:0%; background:rgba(16,185,129,0.28); transition:height 0.1s linear;"></div>
+          <svg id="thumbFpBase" viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="rgba(252,211,77,0.48)" stroke-width="1.6" stroke-linecap="round" style="position:relative; z-index:1;">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+          </svg>
+          <div id="thumbFpGreenWrap" style="pointer-events:none; position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; clip-path:inset(100% 0 0 0); transition:clip-path 0.1s linear;">
+            <svg viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="#34d399" stroke-width="1.85" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(52,211,153,0.9));">
+              <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+            </svg>
+          </div>
+          <div id="thumbPctPill" class="mono" style="pointer-events:none; position:absolute; bottom:18px; z-index:3; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(2,6,23,0.88); color:#fde68a; font-size:14px; font-weight:800; padding:4px 12px;">0%</div>
+        </div>
+        <div style="margin-top:16px; width:100%; max-width:280px; border-radius:14px; border:1px solid #334155; background:rgba(2,6,23,0.9); padding:10px 12px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;">
+            <span id="thumbHudLabel" style="color:#cbd5e1;">Awaiting Thumb Placement</span>
+            <span id="thumbHudPct" class="mono" style="color:#fbbf24; font-weight:800;">0%</span>
+          </div>
+          <div style="margin-top:7px; height:9px; border-radius:999px; background:#1e293b; overflow:hidden;">
+            <div id="thumbHudBar" style="height:100%; width:0%; border-radius:999px; background:#f59e0b; transition:width 0.1s linear;"></div>
+          </div>
+          <div id="thumbHudSub" class="mono" style="margin-top:5px; font-size:10px; color:#94a3b8;">Place thumb in oval or hold icon · Auto-minimizes at 100%</div>
+        </div>
       </div>
       <div id="thumbReviewWrap" class="hidden" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
         <img id="thumbReviewImg" alt="Thumb Preview" style="max-width:100%; max-height:74%; object-fit:contain; border-radius:16px; border:1px solid #334155;" />
@@ -499,25 +720,45 @@
         </div>
       </div>
       <div id="thumbErrBox" class="hidden" style="position:absolute; inset:0; background:rgba(2,6,23,0.95); display:flex; align-items:center; justify-content:center; padding:20px;">
-        <div style="max-width:360px; width:100%; background:#0f172a; border:1px solid rgba(245,158,11,0.45); border-radius:18px; padding:18px; text-align:center;"><h3 style="font-size:16px; font-weight:800;">Live Camera Unavailable</h3><p id="thumbErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p><div style="display:grid; gap:8px;"><button type="button" id="thumbErrNativeBtn" class="btn btn-sm btn-full" style="background:#f59e0b; color:#0f172a; min-height:46px;">Use Phone Native Camera</button><button type="button" id="thumbErrGalleryBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Upload Thumbprint Photo</button></div></div>
+        <div style="max-width:360px; width:100%; background:#0f172a; border:1px solid rgba(245,158,11,0.45); border-radius:18px; padding:18px; text-align:center;">
+          <h3 style="font-size:16px; font-weight:800;">Live Camera Unavailable</h3>
+          <p id="thumbErrMsg" style="font-size:12px; color:#cbd5e1; margin:8px 0 14px;"></p>
+          <div style="display:grid; gap:8px;">
+            <button type="button" id="thumbErrNativeBtn" class="btn btn-sm btn-full" style="background:#10b981; color:#020617; min-height:46px;">Use Phone Native Camera</button>
+            <button type="button" id="thumbErrGalleryBtn" class="btn btn-outline btn-full" style="background:#1e293b; color:#fff; border-color:#334155;">Upload Thumbprint Photo</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="fs-bottom">
-      <div id="thumbCamControls" style="max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px;"><button type="button" id="thumbNativeBtn" class="fs-top-btn" style="min-height:46px;">Native Cam</button><button type="button" id="thumbSnapBtn" class="shutter-btn amber" aria-label="Capture Thumbprint"><span style="font-size:12px; font-weight:800;">SNAP</span></button><button type="button" id="thumbGalleryBtn" class="fs-top-btn" style="min-height:46px;">Upload</button></div>
-      <div id="thumbReviewControls" class="hidden" style="max-width:520px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button type="button" id="thumbRotateBtn" class="fs-top-btn" style="min-height:48px;">Rotate 90&deg;</button><button type="button" id="thumbRetakeBtn" class="fs-top-btn" style="min-height:48px;">Retake</button><button type="button" id="thumbUseBtn" class="btn btn-green" style="flex:1; min-height:48px;">&#10003; Use Thumb</button></div>
+      <div id="thumbCamControls" style="max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <button type="button" id="thumbNativeBtn" class="fs-top-btn" style="min-height:46px;">Native Cam</button>
+        <button type="button" id="thumbSnapBtn" class="shutter-btn amber" aria-label="Manual Snap Thumbprint"><span style="font-size:12px; font-weight:800;">SNAP</span></button>
+        <button type="button" id="thumbGalleryBtn" class="fs-top-btn" style="min-height:46px;">Upload</button>
+      </div>
+      <div id="thumbReviewControls" class="hidden" style="max-width:520px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="thumbRotateBtn" class="fs-top-btn" style="min-height:48px;">Rotate 90&deg;</button>
+        <button type="button" id="thumbRetakeBtn" class="fs-top-btn" style="min-height:48px;">Rescan Thumb</button>
+        <button type="button" id="thumbUseBtn" class="btn btn-green" style="flex:1; min-height:48px;">&#10003; Use Thumb</button>
+      </div>
     </div>
   </div>
 
+  <!-- PRE-SAVE CONFIRM MODAL -->
   <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-icon ask">?</div>
       <h3 style="text-align:center; font-size:18px; font-weight:800;">Confirm Instant Save?</h3>
       <p style="text-align:center; font-size:12px; color:var(--muted); margin-top:4px;">Saves immediately to device storage and queues for sequential Google Sheet upload.</p>
       <div id="confirmSummary" class="modal-summary"></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"><button type="button" id="confirmCancelBtn" class="btn btn-outline">Cancel</button><button type="button" id="confirmOkBtn" class="btn btn-green">Save &amp; Queue</button></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-green">Save &amp; Queue</button>
+      </div>
     </div>
   </div>
 
+  <!-- POST-SAVE DONE MODAL -->
   <div id="doneModal" class="modal-backdrop hidden">
     <div class="modal-card" style="border-color:#a7f3d0;">
       <div class="modal-icon ok">&#10003;</div>
@@ -532,13 +773,45 @@
     import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
 
     const VERIFICATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG_V5Fah1aZkNoaW-pht4_ImYUqdNktfU-sNYmx0T6mUWx9uaVuf0qFcEkMLyFJcJ_/exec';
-    const DB_NAME = 'WCD_Verification_DB', DB_VERSION = 2, STORE_KV = 'kv', STORE_QUEUE = 'uploadQueue';
-    const CACHE_KEY = 'wcd_full_data_v1', FACE_PHOTOS_KEY = 'wcd_face_photos_v1', LS_QUEUE_META_KEY = 'wcd_upload_queue_meta_v1', LS_LOCAL_PATCHES_KEY = 'wcd_beneficiary_patches_v1';
-    const SYNC_CHUNK_SIZE = 2000, RENDER_STEP = 100;
+    const DB_NAME = 'WCD_Verification_DB';
+    const DB_VERSION = 2;
+    const STORE_KV = 'kv';
+    const STORE_QUEUE = 'uploadQueue';
+    const CACHE_KEY = 'wcd_full_data_v1';
+    const FACE_PHOTOS_KEY = 'wcd_face_photos_v1';
+    const LS_QUEUE_META_KEY = 'wcd_upload_queue_meta_v1';
+    const LS_LOCAL_PATCHES_KEY = 'wcd_beneficiary_patches_v1';
+    const SYNC_CHUNK_SIZE = 2000;
+    const RENDER_STEP = 100;
 
     const params = new URLSearchParams(window.location.search);
-    const OPERATOR = { userName: (params.get('user') || '').trim() || 'Signed-in Operator', gp: (params.get('gp') || '').trim().toUpperCase(), mobile: (params.get('mobile') || '').trim(), role: (params.get('role') || 'User').trim() };
-    const state = { allRecords: [], uploadQueue: [], facePhotosMap: {}, activeView: 'list', selectedBenId: null, searchText: '', gpFilter: 'ALL', statusFilter: 'ALL', renderLimit: RENDER_STEP, lastSyncMetaText: '', isOnline: navigator.onLine, isQueuePaused: false, isProcessingQueue: false, isSheetSyncing: false, formPhotoBase64: '', kycResult: null, thumbResult: null, pendingPayload: null };
+    const OPERATOR = {
+      userName: (params.get('user') || '').trim() || 'Signed-in Operator',
+      gp: (params.get('gp') || '').trim().toUpperCase(),
+      mobile: (params.get('mobile') || '').trim(),
+      role: (params.get('role') || 'User').trim(),
+    };
+
+    const state = {
+      allRecords: [],
+      uploadQueue: [],
+      facePhotosMap: {},
+      activeView: 'list',
+      selectedBenId: null,
+      searchText: '',
+      gpFilter: 'ALL',
+      statusFilter: 'ALL',
+      renderLimit: RENDER_STEP,
+      lastSyncMetaText: '',
+      isOnline: navigator.onLine,
+      isQueuePaused: false,
+      isProcessingQueue: false,
+      isSheetSyncing: false,
+      formPhotoBase64: '',
+      kycResult: null,
+      thumbResult: null,
+      pendingPayload: null,
+    };
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -547,7 +820,9 @@
     const formatTS = (d = new Date()) => `${formatDDMMYYYY(d)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
 
     function showAlert(msg, isErr = false) {
-      const el = $('globalAlert'); el.textContent = msg; el.className = `alert ${isErr ? 'alert-err' : 'alert-ok'}`;
+      const el = $('globalAlert');
+      el.textContent = msg;
+      el.className = `alert ${isErr ? 'alert-err' : 'alert-ok'}`;
       if (!isErr) setTimeout(() => { if (el.textContent === msg) el.classList.add('hidden'); }, 4200);
     }
 
@@ -559,12 +834,18 @@
     function unpackCompactRow(arr) {
       const s = (i) => String(arr[i] ?? '');
       return indexRowSearch({
-        rowNumber: Number(arr[0] ?? 0), beneficiaryId: s(1), applicantName: s(2), applicantGender: s(3), applicantMobileNo: s(4), applicantDob: s(5), age: s(6), caste: s(7), aadhaarNo: s(8), bankIfsc: s(9), bankAccountNo: s(10), rationCardNo: s(11), epicNo: s(12), fatherName: s(13), motherName: s(14), spouseName: s(15), gpWard: s(16), villageTownCity: s(17), housePremiseNo: s(18), postOffice: s(19), pinCode: s(20), duareSarkarPhase: s(21), paymentStatus: s(22), type: s(23), remarks: s(24), lifeCertificateForm: s(25), beneficiaryKycData: s(26), userName: s(27), date: s(28), timeStamp: s(29), _search: ''
+        rowNumber: Number(arr[0] ?? 0), beneficiaryId: s(1), applicantName: s(2), applicantGender: s(3),
+        applicantMobileNo: s(4), applicantDob: s(5), age: s(6), caste: s(7), aadhaarNo: s(8), bankIfsc: s(9),
+        bankAccountNo: s(10), rationCardNo: s(11), epicNo: s(12), fatherName: s(13), motherName: s(14),
+        spouseName: s(15), gpWard: s(16), villageTownCity: s(17), housePremiseNo: s(18), postOffice: s(19),
+        pinCode: s(20), duareSarkarPhase: s(21), paymentStatus: s(22), type: s(23), remarks: s(24),
+        lifeCertificateForm: s(25), beneficiaryKycData: s(26), userName: s(27), date: s(28), timeStamp: s(29), _search: ''
       });
     }
 
     function extractFacePhotoUrl(kycData) {
-      const str = String(kycData || '');
+      if (!kycData) return '';
+      const str = String(kycData);
       const dm = str.match(/data:image\/[a-zA-Z+]+;base64,[A-Za-z0-9+/=]+/);
       if (dm) return dm[0];
       const gd = str.match(/https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) || str.match(/https?:\/\/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i) || str.match(/https?:\/\/drive\.google\.com\/uc\?[^\s|]*id=([a-zA-Z0-9_-]+)/i);
@@ -573,6 +854,7 @@
       return um ? um[0] : '';
     }
 
+    /* ---- INDEXEDDB & QUEUE PERSISTENCE ---- */
     function openDb() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('No IndexedDB'));
@@ -586,51 +868,110 @@
         req.onerror = () => reject(req.error);
       });
     }
+
     async function readKV(key, fallback) {
-      try { const db = await openDb(); return await new Promise((res) => { const req = db.transaction(STORE_KV, 'readonly').objectStore(STORE_KV).get(key); req.onsuccess = () => res(req.result ?? fallback); req.onerror = () => res(fallback); }); } catch { return fallback; }
+      try {
+        const db = await openDb();
+        return await new Promise((res) => {
+          const req = db.transaction(STORE_KV, 'readonly').objectStore(STORE_KV).get(key);
+          req.onsuccess = () => res(req.result ?? fallback);
+          req.onerror = () => res(fallback);
+        });
+      } catch { return fallback; }
     }
+
     async function writeKV(key, val) {
-      try { const db = await openDb(); await new Promise((res) => { const tx = db.transaction(STORE_KV, 'readwrite'); tx.objectStore(STORE_KV).put(val, key); tx.oncomplete = res; tx.onerror = res; }); } catch {}
+      try {
+        const db = await openDb();
+        await new Promise((res) => {
+          const tx = db.transaction(STORE_KV, 'readwrite');
+          tx.objectStore(STORE_KV).put(val, key);
+          tx.oncomplete = res; tx.onerror = res;
+        });
+      } catch {}
     }
+
     function mirrorQueue(items) {
-      try { localStorage.setItem(LS_QUEUE_META_KEY, JSON.stringify(items.map((it) => ({ ...it, payload: { ...it.payload, lifeCertificateBase64: it.payload.lifeCertificateBase64 ? '[IDB]' : '', beneficiaryKycPhotoBase64: it.payload.beneficiaryKycPhotoBase64 ? '[IDB]' : '', thumbImpressionBase64: it.payload.thumbImpressionBase64 ? '[IDB]' : '' } })))); } catch {}
+      try {
+        localStorage.setItem(LS_QUEUE_META_KEY, JSON.stringify(items.map((it) => ({
+          ...it,
+          payload: { ...it.payload, lifeCertificateBase64: it.payload.lifeCertificateBase64 ? '[IDB]' : '', beneficiaryKycPhotoBase64: it.payload.beneficiaryKycPhotoBase64 ? '[IDB]' : '', thumbImpressionBase64: it.payload.thumbImpressionBase64 ? '[IDB]' : '' }
+        }))));
+      } catch {}
     }
+
     async function readUploadQueue() {
       try {
         const db = await openDb();
-        const items = await new Promise((res) => { const req = db.transaction(STORE_QUEUE, 'readonly').objectStore(STORE_QUEUE).getAll(); req.onsuccess = () => res(req.result || []); req.onerror = () => res([]); });
+        const items = await new Promise((res) => {
+          const req = db.transaction(STORE_QUEUE, 'readonly').objectStore(STORE_QUEUE).getAll();
+          req.onsuccess = () => res(req.result || []);
+          req.onerror = () => res([]);
+        });
         return items.map((it) => it.status === 'uploading' ? { ...it, status: 'queued', progressPct: 0, stageText: 'Queued after reload' } : it).sort((a, b) => a.id.localeCompare(b.id));
-      } catch { try { return JSON.parse(localStorage.getItem(LS_QUEUE_META_KEY) || '[]'); } catch { return []; } }
+      } catch {
+        try { return JSON.parse(localStorage.getItem(LS_QUEUE_META_KEY) || '[]'); } catch { return []; }
+      }
     }
+
     async function saveFullQueue(items) {
       mirrorQueue(items);
-      try { const db = await openDb(); await new Promise((res) => { const tx = db.transaction(STORE_QUEUE, 'readwrite'), store = tx.objectStore(STORE_QUEUE); store.clear(); items.forEach((it) => store.put(it)); tx.oncomplete = res; tx.onerror = res; }); } catch {}
+      try {
+        const db = await openDb();
+        await new Promise((res) => {
+          const tx = db.transaction(STORE_QUEUE, 'readwrite');
+          const store = tx.objectStore(STORE_QUEUE);
+          store.clear();
+          items.forEach((it) => store.put(it));
+          tx.oncomplete = res; tx.onerror = res;
+        });
+      } catch {}
     }
-    function savePatch(id, patch) { try { const m = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}'); m[id] = patch; localStorage.setItem(LS_LOCAL_PATCHES_KEY, JSON.stringify(m)); } catch {} }
-    function removePatch(id) { try { const m = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}'); delete m[id]; localStorage.setItem(LS_LOCAL_PATCHES_KEY, JSON.stringify(m)); } catch {} }
+
+    function savePatch(id, patch) {
+      try {
+        const m = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}');
+        m[id] = patch;
+        localStorage.setItem(LS_LOCAL_PATCHES_KEY, JSON.stringify(m));
+      } catch {}
+    }
+    function removePatch(id) {
+      try {
+        const m = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}');
+        delete m[id];
+        localStorage.setItem(LS_LOCAL_PATCHES_KEY, JSON.stringify(m));
+      } catch {}
+    }
+
     function applyPatches(rows, qItems) {
-      let patches = {}; try { patches = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}'); } catch {}
-      const pMap = new Map(); qItems.forEach((it) => { if (['queued', 'uploading', 'failed'].includes(it.status)) pMap.set(it.beneficiaryId, it); });
+      let patches = {};
+      try { patches = JSON.parse(localStorage.getItem(LS_LOCAL_PATCHES_KEY) || '{}'); } catch {}
+      const pMap = new Map();
+      qItems.forEach((it) => { if (['queued', 'uploading', 'failed'].includes(it.status)) pMap.set(it.beneficiaryId, it); });
       return rows.map((row) => {
-        const q = pMap.get(row.beneficiaryId), lp = patches[row.beneficiaryId];
+        const q = pMap.get(row.beneficiaryId);
+        const lp = patches[row.beneficiaryId];
         if (q) return indexRowSearch({ ...row, remarks: q.payload.remarks, userName: q.payload.userName, date: q.payload.date, timeStamp: q.payload.timeStamp, beneficiaryKycData: q.payload.beneficiaryKycSummary || row.beneficiaryKycData, lifeCertificateForm: q.payload.lifeCertificateText || (q.hasLifeCertPhoto ? 'Local photo queued' : row.lifeCertificateForm) });
         if (lp && (!row.remarks || row.timeStamp !== lp.timeStamp)) return indexRowSearch({ ...row, ...lp });
         return row;
       });
     }
+
     async function apiPost(payload) {
       const res = await fetch(VERIFICATION_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }
 
+    /* ---- CAMERA & IMAGE UTILITIES ---- */
     async function openCameraStream(preferredFacing, idealWidth, avoidDeviceId = '') {
       await new Promise((r) => setTimeout(r, 120));
       const attempts = [{ video: { facingMode: { exact: preferredFacing }, width: { ideal: idealWidth } }, audio: false }];
       try {
         const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
         if (devs.length > 0) {
-          const wantRear = preferredFacing === 'environment', rx = wantRear ? /back|rear|environment|world|main|wide/i : /front|user|selfie|face/i;
+          const wantRear = preferredFacing === 'environment';
+          const rx = wantRear ? /back|rear|environment|world|main|wide/i : /front|user|selfie|face/i;
           let matched = devs.find((d) => rx.test(d.label || '') && d.deviceId !== avoidDeviceId) || devs.find((d) => rx.test(d.label || ''));
           if (!matched && devs.length > 1) matched = devs.find((d) => d.deviceId && d.deviceId !== avoidDeviceId) || (wantRear ? devs[devs.length - 1] : devs[0]);
           if (matched && matched.deviceId) attempts.push({ video: { deviceId: { exact: matched.deviceId }, width: { ideal: idealWidth } }, audio: false });
@@ -640,7 +981,10 @@
       let lastErr = null;
       for (const c of attempts) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia(c), vt = stream.getVideoTracks()[0], st = vt?.getSettings?.() || {}, lbl = vt?.label || '';
+          const stream = await navigator.mediaDevices.getUserMedia(c);
+          const vt = stream.getVideoTracks()[0];
+          const st = vt && vt.getSettings ? vt.getSettings() : {};
+          const lbl = (vt && vt.label) || '';
           let actual = preferredFacing;
           if (st.facingMode === 'user' || st.facingMode === 'environment') actual = st.facingMode;
           else if (/front|user|selfie|face/i.test(lbl)) actual = 'user';
@@ -652,9 +996,12 @@
     }
 
     function compressToJpeg(src, maxW = 1400, mirrorX = false) {
-      const sw = src instanceof HTMLVideoElement ? src.videoWidth : src.naturalWidth, sh = src instanceof HTMLVideoElement ? src.videoHeight : src.naturalHeight;
+      const sw = src instanceof HTMLVideoElement ? src.videoWidth : src.naturalWidth;
+      const sh = src instanceof HTMLVideoElement ? src.videoHeight : src.naturalHeight;
       if (!sw || !sh) return '';
-      const scale = sw > maxW ? maxW / sw : 1, c = document.createElement('canvas'); c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+      const scale = sw > maxW ? maxW / sw : 1;
+      const c = document.createElement('canvas');
+      c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
       const ctx = c.getContext('2d');
       if (mirrorX) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
       ctx.drawImage(src, 0, 0, c.width, c.height);
@@ -665,38 +1012,64 @@
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const c = document.createElement('canvas'); c.width = img.naturalHeight; c.height = img.naturalWidth;
-          const ctx = c.getContext('2d'); ctx.translate(c.width / 2, c.height / 2); ctx.rotate(Math.PI / 2);
-          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2); resolve(c.toDataURL('image/jpeg', 0.86));
+          const c = document.createElement('canvas');
+          c.width = img.naturalHeight; c.height = img.naturalWidth;
+          const ctx = c.getContext('2d');
+          ctx.translate(c.width / 2, c.height / 2); ctx.rotate(Math.PI / 2);
+          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+          resolve(c.toDataURL('image/jpeg', 0.86));
         };
-        img.onerror = () => resolve(dataUrl); img.src = dataUrl;
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
       });
     }
 
-    async function toggleFs(el) { try { if (document.fullscreenElement) await document.exitFullscreen(); else if (el?.requestFullscreen) await el.requestFullscreen(); } catch {} }
+    async function toggleFs(el) {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (el && el.requestFullscreen) await el.requestFullscreen();
+      } catch {}
+    }
 
+    /* ---- BIOMETRICS: ROLL COMPENSATION, QUALITY GATE, IRIS COLOR, AVERAGING & THUMB RIDGE ENHANCEMENT ---- */
     const dist2D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
     const dist3D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, (a.z - b.z) * 0.5);
     const round2 = (n) => Math.round(n * 100) / 100;
     const round3 = (n) => Math.round(n * 1000) / 1000;
 
     function normalizeRoll(lm) {
-      const l = lm.length >= 478 ? lm[468] : lm[133], r = lm.length >= 478 ? lm[473] : lm[362];
-      const cx = (l.x + r.x) / 2, cy = (l.y + r.y) / 2, ang = Math.atan2(r.y - l.y, r.x - l.x), cos = Math.cos(-ang), sin = Math.sin(-ang);
-      return lm.map((pt) => { const dx = pt.x - cx, dy = pt.y - cy; return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos, z: pt.z, visibility: pt.visibility }; });
+      const l = lm.length >= 478 ? lm[468] : lm[133];
+      const r = lm.length >= 478 ? lm[473] : lm[362];
+      const cx = (l.x + r.x) / 2, cy = (l.y + r.y) / 2;
+      const ang = Math.atan2(r.y - l.y, r.x - l.x);
+      const cos = Math.cos(-ang), sin = Math.sin(-ang);
+      return lm.map((pt) => {
+        const dx = pt.x - cx, dy = pt.y - cy;
+        return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos, z: pt.z, visibility: pt.visibility };
+      });
     }
 
     function evaluateFaceFrameQuality(video, lm) {
-      if (!video.videoWidth) return { ok: true, issue: '' };
+      if (!video.videoWidth || !video.videoHeight) return { ok: true, issue: '' };
       const c = document.createElement('canvas'); c.width = 160; c.height = 120;
-      const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(video, 0, 0, c.width, c.height);
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(video, 0, 0, c.width, c.height);
       const x0 = Math.max(0, Math.floor(lm[234].x * c.width)), x1 = Math.min(c.width - 1, Math.ceil(lm[454].x * c.width));
       const y0 = Math.max(0, Math.floor(lm[10].y * c.height)), y1 = Math.min(c.height - 1, Math.ceil(lm[152].y * c.height));
       if (x1 - x0 < 12 || y1 - y0 < 12) return { ok: true, issue: '' };
-      const w = x1 - x0 + 1, h = y1 - y0 + 1, data = ctx.getImageData(x0, y0, w, h).data, lumas = new Float32Array(w * h);
+      const w = x1 - x0 + 1, h = y1 - y0 + 1;
+      const data = ctx.getImageData(x0, y0, w, h).data;
+      const lumas = new Float32Array(w * h);
       let lSum = 0, eSum = 0;
-      for (let i = 0; i < w * h; i++) { const p = i * 4, l = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]; lumas[i] = l; lSum += l; }
-      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const idx = y * w + x; eSum += Math.abs(lumas[idx + 1] - lumas[idx - 1]) + Math.abs(lumas[idx + w] - lumas[idx - w]); }
+      for (let i = 0; i < w * h; i++) {
+        const p = i * 4;
+        const l = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+        lumas[i] = l; lSum += l;
+      }
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        eSum += Math.abs(lumas[idx + 1] - lumas[idx - 1]) + Math.abs(lumas[idx + w] - lumas[idx - w]);
+      }
       const bright = lSum / (w * h), sharp = eSum / Math.max(1, (w - 2) * (h - 2));
       if (bright < 48) return { ok: false, issue: 'Too dark — move to brighter light' };
       if (bright > 235) return { ok: false, issue: 'Too bright / glare — adjust angle' };
@@ -727,32 +1100,42 @@
 
     function sampleIrisColor(video, lm) {
       if (!video.videoWidth) return { label: 'Dark Brown', hex: '#3b261d', hue: 20, lum: 0.18 };
-      const c = document.createElement('canvas'), w = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * (w / video.videoWidth));
-      c.width = w; c.height = h; const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(video, 0, 0, w, h);
+      const c = document.createElement('canvas');
+      const w = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * (w / video.videoWidth));
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(video, 0, 0, w, h);
       const irises = lm.length >= 478 ? [{ c: lm[468], e: lm[469] }, { c: lm[473], e: lm[474] }] : [];
       let rS = 0, gS = 0, bS = 0, cnt = 0;
       for (const ir of irises) {
-        const cx = ir.c.x * w, cy = ir.c.y * h, rad = Math.max(4, Math.hypot((ir.e.x - ir.c.x) * w, (ir.e.y - ir.c.y) * h));
-        const x0 = Math.max(0, Math.floor(cx - rad)), y0 = Math.max(0, Math.floor(cy - rad)), x1 = Math.min(w - 1, Math.ceil(cx + rad)), y1 = Math.min(h - 1, Math.ceil(cy + rad));
+        const cx = ir.c.x * w, cy = ir.c.y * h;
+        const rad = Math.max(4, Math.hypot((ir.e.x - ir.c.x) * w, (ir.e.y - ir.c.y) * h));
+        const x0 = Math.max(0, Math.floor(cx - rad)), y0 = Math.max(0, Math.floor(cy - rad));
+        const x1 = Math.min(w - 1, Math.ceil(cx + rad)), y1 = Math.min(h - 1, Math.ceil(cy + rad));
         if (x1 <= x0 || y1 <= y0) continue;
         const d = ctx.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1).data, rw = x1 - x0 + 1;
         for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {
-          const dist = Math.hypot(px - cx, py - cy); if (dist < rad * 0.36 || dist > rad * 0.85) continue;
-          const idx = ((py - y0) * rw + (px - x0)) * 4, [, , lum] = rgbToHsl(d[idx], d[idx + 1], d[idx + 2]);
+          const dist = Math.hypot(px - cx, py - cy);
+          if (dist < rad * 0.36 || dist > rad * 0.85) continue;
+          const idx = ((py - y0) * rw + (px - x0)) * 4;
+          const [, , lum] = rgbToHsl(d[idx], d[idx + 1], d[idx + 2]);
           if (lum < 0.05 || lum > 0.82) continue;
           rS += d[idx]; gS += d[idx + 1]; bS += d[idx + 2]; cnt++;
         }
       }
       if (cnt < 6) return { label: 'Dark Brown', hex: '#3b261d', hue: 20, lum: 0.18 };
-      const mr = Math.round(rS / cnt), mg = Math.round(gS / cnt), mb = Math.round(bS / cnt), [hue, , lum] = rgbToHsl(mr, mg, mb);
+      const mr = Math.round(rS / cnt), mg = Math.round(gS / cnt), mb = Math.round(bS / cnt);
+      const [hue, , lum] = rgbToHsl(mr, mg, mb);
       return { ...classifyEyeColor(mr, mg, mb), hue, lum };
     }
 
     function cropRegion(video, nx0, ny0, nx1, ny1, outW, outH, facing) {
       if (!video.videoWidth) return '';
       const sx = Math.max(0, Math.floor(nx0 * video.videoWidth)), sy = Math.max(0, Math.floor(ny0 * video.videoHeight));
-      const sw = Math.max(16, Math.min(video.videoWidth, Math.ceil(nx1 * video.videoWidth)) - sx), sh = Math.max(16, Math.min(video.videoHeight, Math.ceil(ny1 * video.videoHeight)) - sy);
-      const c = document.createElement('canvas'); c.width = outW; c.height = outH; const ctx = c.getContext('2d');
+      const sw = Math.max(16, Math.min(video.videoWidth, Math.ceil(nx1 * video.videoWidth)) - sx);
+      const sh = Math.max(16, Math.min(video.videoHeight, Math.ceil(ny1 * video.videoHeight)) - sy);
+      const c = document.createElement('canvas'); c.width = outW; c.height = outH;
+      const ctx = c.getContext('2d');
       if (facing === 'user') { ctx.translate(outW, 0); ctx.scale(-1, 1); }
       ctx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
       return c.toDataURL('image/jpeg', 0.84);
@@ -769,20 +1152,35 @@
       else if (fRatio > jawRatio + 0.08 && chinTaper < 0.76) faceShape = 'Heart';
       else if (faceRatio < 1.24 && jawRatio >= 0.76) faceShape = 'Round';
       else if (fRatio < 0.78 && jawRatio < 0.76) faceShape = 'Diamond';
-      const lc = lm.length >= 478 ? lm[468] : lm[133], rc = lm.length >= 478 ? lm[473] : lm[362], ipd = Math.max(0.01, dist2D(lc, rc)), ipdRatio = round2(ipd / faceW);
+
+      const lc = lm.length >= 478 ? lm[468] : lm[133], rc = lm.length >= 478 ? lm[473] : lm[362];
+      const ipd = Math.max(0.01, dist2D(lc, rc)), ipdRatio = round2(ipd / faceW);
       const lEyeW = dist2D(lm[33], lm[133]), lEyeH = dist2D(lm[159], lm[145]), rEyeW = dist2D(lm[362], lm[263]), rEyeH = dist2D(lm[386], lm[374]);
       const avgEyeAsp = (lEyeH / Math.max(0.005, lEyeW) + rEyeH / Math.max(0.005, rEyeW)) / 2;
       const eyeShape = avgEyeAsp >= 0.36 ? 'Round / Wide' : avgEyeAsp <= 0.24 ? 'Hooded / Narrow' : 'Almond';
-      const noseLen = Math.max(0.005, dist2D(lm[168], lm[2])), noseW = dist2D(lm[129], lm[358]), noseIndex = round2(noseW / noseLen), noseTipZ = Math.abs(lm[1].z - (lm[129].z + lm[358].z) / 2);
+
+      const noseLen = Math.max(0.005, dist2D(lm[168], lm[2])), noseW = dist2D(lm[129], lm[358]), noseIndex = round2(noseW / noseLen);
+      const noseTipZ = Math.abs(lm[1].z - (lm[129].z + lm[358].z) / 2);
       let noseShape = 'Straight / Medium';
       if (noseIndex >= 0.92) noseShape = 'Broad / Wide';
       else if (noseIndex <= 0.66 && noseTipZ > 0.045) noseShape = 'Narrow / Aquiline';
       else if (noseLen / faceH < 0.29) noseShape = 'Short / Button';
-      const mouthW = dist2D(lm[61], lm[291]), uLip = dist2D(lm[0], lm[13]), lLip = dist2D(lm[14], lm[17]), lipFull = (uLip + lLip) / Math.max(0.01, mouthW);
+
+      const mouthW = dist2D(lm[61], lm[291]), uLip = dist2D(lm[0], lm[13]), lLip = dist2D(lm[14], lm[17]);
+      const lipFull = (uLip + lLip) / Math.max(0.01, mouthW);
       const lipShape = lipFull >= 0.28 ? 'Full' : lipFull <= 0.16 ? 'Thin' : 'Medium';
-      const lcd = dist2D(lm[234], lm[1]), rcd = dist2D(lm[454], lm[1]), symmetryScore = Math.round((Math.min(lcd, rcd) / Math.max(0.001, Math.max(lcd, rcd))) * 100);
-      const philtrum = dist2D(lm[2], lm[0]), lowerH = Math.max(0.01, dist2D(lm[2], lm[152])), avgBrow = (dist2D(lm[105], lm[159]) + dist2D(lm[334], lm[386])) / (2 * faceH);
-      const vec = [round3(faceH/ipd), round3(faceW/ipd), round3(jawW/ipd), round3(foreheadW/ipd), round3(lowerJawW/ipd), round3(lEyeW/ipd), round3(rEyeW/ipd), round3(avgEyeAsp), round3(noseLen/ipd), round3(noseW/ipd), round3(noseIndex), round3(noseTipZ/ipd), round3(mouthW/ipd), round3(mouthW/Math.max(0.005,noseW)), round3(uLip/Math.max(0.002,lLip)), round3(philtrum/lowerH), round3(avgBrow), round3(dist3D(lm[234],lm[1])/ipd), round3(eyeColor.lum)];
+
+      const lcd = dist2D(lm[234], lm[1]), rcd = dist2D(lm[454], lm[1]);
+      const symmetryScore = Math.round((Math.min(lcd, rcd) / Math.max(0.001, Math.max(lcd, rcd))) * 100);
+      const philtrum = dist2D(lm[2], lm[0]), lowerH = Math.max(0.01, dist2D(lm[2], lm[152]));
+      const avgBrow = (dist2D(lm[105], lm[159]) + dist2D(lm[334], lm[386])) / (2 * faceH);
+
+      const vec = [
+        round3(faceH / ipd), round3(faceW / ipd), round3(jawW / ipd), round3(foreheadW / ipd), round3(lowerJawW / ipd),
+        round3(lEyeW / ipd), round3(rEyeW / ipd), round3(avgEyeAsp), round3(noseLen / ipd), round3(noseW / ipd),
+        round3(noseIndex), round3(noseTipZ / ipd), round3(mouthW / ipd), round3(mouthW / Math.max(0.005, noseW)),
+        round3(uLip / Math.max(0.002, lLip)), round3(philtrum / lowerH), round3(avgBrow), round3(dist3D(lm[234], lm[1]) / ipd), round3(eyeColor.lum)
+      ];
       return { faceShape, faceRatio, jawRatio, eyeShape, ipdRatio, noseShape, noseIndex, lipShape, symmetryScore, vec };
     }
 
@@ -792,17 +1190,25 @@
       samples.forEach((s) => s.forEach((v, i) => { sums[i] += v || 0; }));
       return sums.map((v) => round3(v / samples.length));
     }
+
     function extractBioProfile(kycData) {
       const m = String(kycData || '').match(/\[BIO_V2:(\{.*?\})\]/);
       if (!m) return null;
       try { const p = JSON.parse(m[1]); return p && p.v === 2 && Array.isArray(p.vec) ? p : null; } catch { return null; }
     }
+
     const BIO_WEIGHTS = [1.4, 1.3, 1.2, 1.1, 1.1, 1.2, 1.2, 0.9, 1.4, 1.4, 1.3, 0.8, 1.0, 1.0, 0.7, 0.9, 0.8, 1.1, 0.4];
     function compareBio(prev, curr) {
-      const len = Math.min(prev.vec.length, curr.vec.length); if (!len) return { score: 0, matched: false };
+      const len = Math.min(prev.vec.length, curr.vec.length);
+      if (!len) return { score: 0, matched: false };
       let wSum = 0, wTot = 0;
-      for (let i = 0; i < len; i++) { const w = BIO_WEIGHTS[i] ?? 1; wSum += w * Math.pow(prev.vec[i] - curr.vec[i], 2); wTot += w; }
-      const score = Math.max(0, Math.min(100, Math.round((1 - Math.sqrt(wSum / Math.max(1, wTot)) / 0.34) * 100)));
+      for (let i = 0; i < len; i++) {
+        const w = BIO_WEIGHTS[i] ?? 1;
+        wSum += w * Math.pow(prev.vec[i] - curr.vec[i], 2);
+        wTot += w;
+      }
+      const rms = Math.sqrt(wSum / Math.max(1, wTot));
+      const score = Math.max(0, Math.min(100, Math.round((1 - rms / 0.34) * 100)));
       return { score, matched: score >= 75 };
     }
 
@@ -811,15 +1217,22 @@
         const img = new Image();
         img.onload = () => {
           const w = Math.min(720, img.naturalWidth || 720), h = Math.round((img.naturalHeight || 960) * (w / Math.max(1, img.naturalWidth || 720)));
-          const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, w, h);
           const id = ctx.getImageData(0, 0, w, h), d = id.data, n = w * h, g = new Uint8Array(n), st = new Uint8Array(n);
           let minG = 255, maxG = 0, edgeSum = 0;
-          for (let i = 0; i < n; i++) { const p = i * 4, lum = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]); g[i] = lum; if (lum < minG) minG = lum; if (lum > maxG) maxG = lum; }
+          for (let i = 0; i < n; i++) {
+            const p = i * 4, lum = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]);
+            g[i] = lum; if (lum < minG) minG = lum; if (lum > maxG) maxG = lum;
+          }
           const range = Math.max(24, maxG - minG);
           for (let i = 0; i < n; i++) st[i] = Math.round(Math.max(0, Math.min(1, (((g[i] - minG) / range) - 0.5) * 1.45 + 0.5)) * 255);
           for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-            const idx = y * w + x, blur = (st[idx - 1] + st[idx + 1] + st[idx - w] + st[idx + w]) / 4, sharp = Math.max(0, Math.min(255, Math.round(st[idx] + (st[idx] - blur) * 1.6)));
-            edgeSum += Math.abs(st[idx] - blur); const p = idx * 4; d[p] = d[p + 1] = d[p + 2] = sharp; d[p + 3] = 255;
+            const idx = y * w + x, blur = (st[idx - 1] + st[idx + 1] + st[idx - w] + st[idx + w]) / 4;
+            const sharp = Math.max(0, Math.min(255, Math.round(st[idx] + (st[idx] - blur) * 1.6)));
+            edgeSum += Math.abs(st[idx] - blur);
+            const p = idx * 4; d[p] = d[p + 1] = d[p + 2] = sharp; d[p + 3] = 255;
           }
           ctx.putImageData(id, 0, 0);
           resolve({ enhancedDataUrl: c.toDataURL('image/jpeg', 0.88), clarityScore: Math.max(35, Math.min(99, Math.round(40 + (edgeSum / n) * 4.5))) });
@@ -829,18 +1242,73 @@
       });
     }
 
+    let thumbScanCvs = null;
+    function analyzeLiveThumbPlacement(video, prevGrid) {
+      const empty = new Uint8Array(0);
+      if (!video.videoWidth || !video.videoHeight || video.readyState < 2) {
+        return { placed: false, tooDark: false, clarity: 0, statusMessage: 'Place thumb inside scanner oval', lumaGrid: empty };
+      }
+      const w = 72, h = 88;
+      if (!thumbScanCvs) thumbScanCvs = document.createElement('canvas');
+      if (thumbScanCvs.width !== w) { thumbScanCvs.width = w; thumbScanCvs.height = h; }
+      const ctx = thumbScanCvs.getContext('2d', { willReadFrequently: true });
+      const sx = Math.round(video.videoWidth * 0.27), sy = Math.round(video.videoHeight * 0.23);
+      const sw = Math.max(16, Math.round(video.videoWidth * 0.46)), sh = Math.max(16, Math.round(video.videoHeight * 0.54));
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h).data, tot = w * h, grid = new Uint8Array(tot);
+      let lSum = 0, inSum = 0, inCnt = 0, outSum = 0, outCnt = 0, skin = 0, warm = 0, darkInk = 0, motion = 0, minL = 255, maxL = 0, ovalCnt = 0;
+      const cx = w / 2, cy = h / 2, rx = w * 0.44, ry = h * 0.44;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x, p = i * 4, r = d[p], g = d[p + 1], b = d[p + 2], l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+        grid[i] = l; lSum += l; if (l < minL) minL = l; if (l > maxL) maxL = l;
+        if (prevGrid && prevGrid.length === tot) motion += Math.abs(l - prevGrid[i]);
+        const nd = ((x - cx) * (x - cx)) / (rx * rx) + ((y - cy) * (y - cy)) / (ry * ry);
+        if (nd <= 1) {
+          ovalCnt++; inSum += l; inCnt++;
+          if (r > 48 && r >= g * 1.02 && r >= b * 1.06 && (Math.max(r, g, b) - Math.min(r, g, b)) >= 7) skin++;
+          if (r > 60 && r > g * 1.24 && r > b * 1.45) warm++;
+          if (l < 95) darkInk++;
+        } else { outSum += l; outCnt++; }
+      }
+      let eSum = 0;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x; eSum += Math.abs(grid[idx + 1] - grid[idx - 1]) + Math.abs(grid[idx + w] - grid[idx - w]);
+      }
+      const meanL = lSum / tot, inL = inSum / Math.max(1, inCnt), outL = outSum / Math.max(1, outCnt), eAvg = eSum / Math.max(1, (w - 2) * (h - 2));
+      const spread = maxL - minL, mDelta = prevGrid && prevGrid.length === tot ? motion / tot : 0;
+      const tooDark = meanL < 20, tooBright = meanL > 246 && spread < 16, tooFast = mDelta > 30;
+      const placed = !tooDark && !tooBright && !tooFast && (
+        (skin / Math.max(1, ovalCnt) >= 0.34 && eAvg >= 2.6 && spread >= 16) ||
+        (warm / Math.max(1, ovalCnt) >= 0.42 && meanL >= 22 && eAvg >= 1.8) ||
+        (spread >= 48 && eAvg >= 8.5 && darkInk / Math.max(1, ovalCnt) >= 0.14 && (outL - inL) >= 14)
+      );
+      const clarity = Math.max(35, Math.min(99, Math.round(42 + eAvg * 2.4 + Math.min(20, spread * 0.18))));
+      const statusMessage = tooDark ? 'Too dark — turn on Flash or add light' : tooBright ? 'Too bright — reduce glare' : tooFast ? 'Hold thumb steady inside oval' : placed ? 'Thumb placed — receiving biometric data...' : 'Place thumb inside scanner oval';
+      return { placed, tooDark, clarity, statusMessage, lumaGrid: grid };
+    }
+
+    /* ---- RENDERING ---- */
     function setView(view) {
       state.activeView = view;
-      $('listView').classList.toggle('hidden', view !== 'list'); $('queueView').classList.toggle('hidden', view !== 'queue'); $('editView').classList.toggle('hidden', view !== 'edit');
+      $('listView').classList.toggle('hidden', view !== 'list');
+      $('queueView').classList.toggle('hidden', view !== 'queue');
+      $('editView').classList.toggle('hidden', view !== 'edit');
       $('queueHdrBtn').classList.toggle('active', view === 'queue');
-      if (view === 'list') renderListView(); else if (view === 'queue') renderQueueView(); else if (view === 'edit') renderEditView();
+      if (view === 'list') renderListView();
+      else if (view === 'queue') renderQueueView();
+      else if (view === 'edit') renderEditView();
     }
 
     function updateHeaderAndQueueStrip() {
       $('brandSub').textContent = `${OPERATOR.userName} · ${state.isOnline ? 'Online' : 'Offline Mode'}`;
-      const q = state.uploadQueue, total = q.length, synced = q.filter((x) => x.status === 'synced').length, uploading = q.find((x) => x.status === 'uploading'), queued = q.filter((x) => x.status === 'queued').length, failed = q.filter((x) => x.status === 'failed').length, pendFail = queued + (uploading ? 1 : 0) + failed;
+      const q = state.uploadQueue, total = q.length, synced = q.filter((x) => x.status === 'synced').length;
+      const uploading = q.find((x) => x.status === 'uploading'), queued = q.filter((x) => x.status === 'queued').length, failed = q.filter((x) => x.status === 'failed').length;
+      const pendFail = queued + (uploading ? 1 : 0) + failed;
       $('queueHdrBtn').innerHTML = `&#9729; ${pendFail > 0 ? `Queue (${pendFail})` : total > 0 ? `Queue (${total})` : 'Queue'}`;
-      const strip = $('cloudStrip'); if (!total) { strip.classList.add('hidden'); return; } strip.classList.remove('hidden');
+
+      const strip = $('cloudStrip');
+      if (!total) { strip.classList.add('hidden'); return; }
+      strip.classList.remove('hidden');
       const pct = Math.round((synced / total) * 100);
       strip.className = 'cloud-strip ' + (!state.isOnline && (queued + (uploading ? 1 : 0)) > 0 ? 'offline' : failed > 0 && !uploading ? 'has-failed' : (queued === 0 && !uploading && failed === 0) ? 'all-synced' : '');
       $('cloudStripTitle').innerHTML = !state.isOnline && (queued + (uploading ? 1 : 0)) > 0 ? `Offline · ${queued} waiting` : state.isQueuePaused && queued > 0 ? `Paused · ${queued} waiting` : uploading ? `<span class="spinner-xs"></span>Uploading: ${esc(uploading.applicantName)}` : failed > 0 ? `${failed} failed · ${synced} in cloud` : `All ${synced} records safely uploaded`;
@@ -850,15 +1318,25 @@
     }
 
     function renderListView() {
-      const recs = state.allRecords; let alive = 0, pending = 0;
+      const recs = state.allRecords;
+      let alive = 0, pending = 0;
       recs.forEach((r) => { if (r.remarks === 'Alive') alive++; else if (!r.remarks) pending++; });
-      $('stTotal').textContent = recs.length.toLocaleString(); $('stAlive').textContent = alive.toLocaleString(); $('stPending').textContent = pending.toLocaleString(); $('stOther').textContent = (recs.length - alive - pending).toLocaleString();
-      const gpSel = $('gpSelect'), curGp = gpSel.value || state.gpFilter, gps = Array.from(new Set(recs.map((r) => r.gpWard).filter(Boolean))).sort();
-      gpSel.innerHTML = `<option value="ALL">All GPs / Wards (${gps.length})</option>` + gps.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
-      gpSel.value = gps.includes(curGp) ? curGp : 'ALL'; state.gpFilter = gpSel.value;
+      $('stTotal').textContent = recs.length.toLocaleString();
+      $('stAlive').textContent = alive.toLocaleString();
+      $('stPending').textContent = pending.toLocaleString();
+      $('stOther').textContent = (recs.length - alive - pending).toLocaleString();
 
-      const qMap = new Map(), qOrder = new Map(); let pos = 1;
+      const gpSel = $('gpSelect');
+      const curGp = gpSel.value || state.gpFilter;
+      const gps = Array.from(new Set(recs.map((r) => r.gpWard).filter(Boolean))).sort();
+      gpSel.innerHTML = `<option value="ALL">All GPs / Wards (${gps.length})</option>` + gps.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+      gpSel.value = gps.includes(curGp) ? curGp : 'ALL';
+      state.gpFilter = gpSel.value;
+
+      const qMap = new Map(), qOrder = new Map();
+      let pos = 1;
       state.uploadQueue.forEach((it) => { qMap.set(it.beneficiaryId, it); if (it.status === 'queued') qOrder.set(it.id, pos++); });
+
       const query = state.searchText.trim().toLowerCase();
       const filtered = recs.filter((r) => {
         if (state.gpFilter !== 'ALL' && r.gpWard !== state.gpFilter) return false;
@@ -872,14 +1350,18 @@
         }
         return !query || r._search.includes(query);
       });
+
       $('filterCountMeta').textContent = `${filtered.length.toLocaleString()} of ${recs.length.toLocaleString()}`;
       $('lastSyncMeta').textContent = state.lastSyncMetaText;
-      const slice = filtered.slice(0, state.renderLimit), grid = $('benGrid');
+
+      const slice = filtered.slice(0, state.renderLimit);
+      const grid = $('benGrid');
       if (!slice.length) {
         grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">${recs.length === 0 ? 'Tap "Sync Sheet" above to download beneficiaries.' : 'No matching beneficiaries found.'}</div>`;
       } else {
         grid.innerHTML = slice.map((r) => {
-          const qi = qMap.get(r.beneficiaryId), st = qi ? qi.status : '', stCls = r.remarks === 'Alive' ? 'alive' : r.remarks === 'Death' ? 'death' : r.remarks ? 'other' : 'pending';
+          const qi = qMap.get(r.beneficiaryId), st = qi ? qi.status : '';
+          const stCls = r.remarks === 'Alive' ? 'alive' : r.remarks === 'Death' ? 'death' : r.remarks ? 'other' : 'pending';
           const isFaceOk = (qi && qi.payload?.remarks === 'Alive' && (qi.hasKycPhoto || String(qi.payload?.beneficiaryKycSummary || '').includes('ALIVE_VERIFIED'))) || (String(r.beneficiaryKycData || '').includes('ALIVE_VERIFIED') && (!r.remarks || r.remarks === 'Alive'));
           const photo = isFaceOk ? ((qi?.payload?.beneficiaryKycPhotoBase64?.startsWith('data:image/') && qi.payload.beneficiaryKycPhotoBase64) || state.facePhotosMap[r.beneficiaryId] || extractFacePhotoUrl(r.beneficiaryKycData)) : '';
           const avatarHtml = isFaceOk ? `<div class="ben-avatar-wrap"><div class="ben-avatar">${photo ? `<img src="${esc(photo)}" loading="lazy" alt="KYC" />` : `<div class="ben-avatar-fallback">&#10003;</div>`}</div><span class="ben-avatar-badge">&#10003;</span></div>` : '';
@@ -900,167 +1382,379 @@
     }
 
     function renderQueueView() {
-      const q = state.uploadQueue, total = q.length, synced = q.filter((x) => x.status === 'synced').length, uploading = q.find((x) => x.status === 'uploading'), queued = q.filter((x) => x.status === 'queued').length, failed = q.filter((x) => x.status === 'failed').length, pct = total ? Math.round((synced / total) * 100) : 100;
-      $('qCountText').textContent = `${synced} / ${total} Uploaded`; $('qPctText').textContent = `${pct}% Complete`; $('qProgressBar').style.width = `${pct}%`; $('qProgressBar').className = 'prog-fill ' + (uploading ? '' : 'solid-green');
-      $('retryAllBtn').classList.toggle('hidden', !failed); $('pauseQueueBtn').classList.toggle('hidden', !(queued + (uploading ? 1 : 0))); $('pauseQueueBtn').textContent = state.isQueuePaused ? 'Resume Upload' : 'Pause Upload'; $('clearSyncedBtn').classList.toggle('hidden', !synced);
+      const q = state.uploadQueue, total = q.length, synced = q.filter((x) => x.status === 'synced').length;
+      const uploading = q.find((x) => x.status === 'uploading'), queued = q.filter((x) => x.status === 'queued').length, failed = q.filter((x) => x.status === 'failed').length;
+      const pct = total ? Math.round((synced / total) * 100) : 100;
+      $('qCountText').textContent = `${synced} / ${total} Uploaded`;
+      $('qPctText').textContent = `${pct}% Complete`;
+      $('qProgressBar').style.width = `${pct}%`;
+      $('qProgressBar').className = 'prog-fill ' + (uploading ? '' : 'solid-green');
+      $('retryAllBtn').classList.toggle('hidden', !failed);
+      $('pauseQueueBtn').classList.toggle('hidden', !(queued + (uploading ? 1 : 0)));
+      $('pauseQueueBtn').textContent = state.isQueuePaused ? 'Resume Upload' : 'Pause Upload';
+      $('clearSyncedBtn').classList.toggle('hidden', !synced);
       $('qStatusLine').textContent = `Uploading: ${uploading ? 1 : 0} · Queued: ${queued} · Failed: ${failed} · Synced: ${synced}`;
+
       const grid = $('queueGrid');
       if (!total) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">No local verification uploads yet.</div>`; return; }
       grid.innerHTML = [...q].reverse().map((it) => `<div class="card"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>${esc(it.applicantName)}</strong><div class="mono" style="font-size:11px; color:var(--muted);">ID: ${esc(it.beneficiaryId)} · ${esc(it.gpWard)}</div><div style="font-size:11.5px; margin-top:4px;"><strong>${esc(it.remarks)}</strong>${it.hasLifeCertPhoto ? ' · Life Cert Photo' : ''}${it.hasKycPhoto ? ' · Face RD KYC' : ''}${it.hasThumbPhoto ? ' · Thumbprint' : ''}</div></div><strong style="font-size:12px;">${esc(it.status.toUpperCase())}</strong></div><div style="margin-top:8px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between;"><span>${esc(it.stageText)}</span><span class="mono">${esc(it.syncedAt || it.queuedAt)}</span></div>${it.status === 'failed' ? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button type="button" data-retry-id="${esc(it.id)}" class="btn btn-danger btn-sm">Retry</button><button type="button" data-remove-id="${esc(it.id)}" class="btn btn-outline btn-sm">Dismiss</button></div>` : ''}</div>`).join('');
     }
 
     function updateAliveBlocking() {
-      const remarks = $('remarksSelect').value, ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId), isAlive = remarks === 'Alive';
+      const remarks = $('remarksSelect').value, ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+      const isAlive = remarks === 'Alive';
       $('aliveSection').classList.toggle('hidden', !isAlive);
       if (!ben) return;
-      const faceOk = Boolean(state.kycResult) || String(ben.beneficiaryKycData || '').includes('ALIVE_VERIFIED'), formOk = Boolean(state.formPhotoBase64 || ben.lifeCertificateForm), blocked = isAlive && (!faceOk || !formOk);
-      $('saveSubmitBtn').disabled = blocked; $('saveSubmitBtn').textContent = blocked ? 'Complete Face Biometrics & Form to Save' : 'Save Verification Instantly';
+      const faceOk = Boolean(state.kycResult) || String(ben.beneficiaryKycData || '').includes('ALIVE_VERIFIED');
+      const formOk = Boolean(state.formPhotoBase64 || ben.lifeCertificateForm);
+      const blocked = isAlive && (!faceOk || !formOk);
+      $('saveSubmitBtn').disabled = blocked;
+      $('saveSubmitBtn').textContent = blocked ? 'Complete Face Biometrics & Form to Save' : 'Save Verification Instantly';
       $('saveBlockHint').classList.toggle('hidden', !blocked);
-      if (blocked) $('saveBlockHint').textContent = !faceOk ? 'Complete all 5 Biometric Face RD steps to enable Save.' : 'Capture or upload Life Certificate Form photo to enable Save.';
+      if (blocked) $('saveBlockHint').textContent = !faceOk ? 'Complete all 8 Live Face RD checks to enable Save.' : 'Capture or upload Life Certificate Form photo to enable Save.';
     }
 
     function renderEditView() {
-      const r = state.allRecords.find((x) => x.beneficiaryId === state.selectedBenId); if (!r) return;
-      $('editName').textContent = r.applicantName; $('editSub').textContent = `ID: ${r.beneficiaryId} · Mobile: ${r.applicantMobileNo}`; $('editCurStatus').textContent = r.remarks || 'Pending';
-      $('opNameInput').value = OPERATOR.userName; $('opDateInput').value = formatDDMMYYYY();
+      const r = state.allRecords.find((x) => x.beneficiaryId === state.selectedBenId);
+      if (!r) return;
+      $('editName').textContent = r.applicantName;
+      $('editSub').textContent = `ID: ${r.beneficiaryId} · Mobile: ${r.applicantMobileNo}`;
+      $('editCurStatus').textContent = r.remarks || 'Pending';
+      $('opNameInput').value = OPERATOR.userName;
+      $('opDateInput').value = formatDDMMYYYY();
+
       const qi = state.uploadQueue.find((x) => x.beneficiaryId === r.beneficiaryId);
       $('editQueueBanner').classList.toggle('hidden', !qi);
-      if (qi) { $('editQueueBanner').className = `alert ${qi.status === 'failed' ? 'alert-err' : 'alert-ok'}`; $('editQueueBanner').textContent = `${qi.stageText} (${qi.syncedAt || qi.queuedAt})`; }
-      const pairs = [['Gender / Age', `${r.applicantGender} · ${r.age} yrs`], ['DOB', r.applicantDob], ['Caste', r.caste], ['Aadhaar NO.', r.aadhaarNo], ['Bank IFSC', r.bankIfsc], ['Bank Account', r.bankAccountNo], ['Ration Card', r.rationCardNo], ['EPIC No.', r.epicNo], ["Father's Name", r.fatherName], ["Mother's Name", r.motherName], ['Spouse Name', r.spouseName], ['GP / WARD', r.gpWard], ['Village / Town', r.villageTownCity], ['House Premise', r.housePremiseNo], ['Post Office', r.postOffice], ['PIN Code', r.pinCode], ['Duare Sarkar', r.duareSarkarPhase], ['Payment Status', r.paymentStatus], ['Type', r.type]];
+      if (qi) {
+        $('editQueueBanner').className = `alert ${qi.status === 'failed' ? 'alert-err' : 'alert-ok'}`;
+        $('editQueueBanner').textContent = `${qi.stageText} (${qi.syncedAt || qi.queuedAt})`;
+      }
+
+      const pairs = [
+        ['Gender / Age', `${r.applicantGender} · ${r.age} yrs`], ['DOB', r.applicantDob], ['Caste', r.caste],
+        ['Aadhaar NO.', r.aadhaarNo], ['Bank IFSC', r.bankIfsc], ['Bank Account', r.bankAccountNo],
+        ['Ration Card', r.rationCardNo], ['EPIC No.', r.epicNo], ["Father's Name", r.fatherName],
+        ["Mother's Name", r.motherName], ['Spouse Name', r.spouseName], ['GP / WARD', r.gpWard],
+        ['Village / Town', r.villageTownCity], ['House Premise', r.housePremiseNo], ['Post Office', r.postOffice],
+        ['PIN Code', r.pinCode], ['Duare Sarkar', r.duareSarkarPhase], ['Payment Status', r.paymentStatus], ['Type', r.type]
+      ];
       $('editDetailsGrid').innerHTML = pairs.map(([k, v]) => `<div><div class="d-k">${esc(k)}</div><div class="d-v">${esc(v || '—')}</div></div>`).join('');
       $('savedFormLink').innerHTML = r.lifeCertificateForm ? (r.lifeCertificateForm.startsWith('http') ? `Saved Form: <a href="${esc(r.lifeCertificateForm)}" target="_blank" style="color:var(--blue-700); font-weight:700;">View Saved File</a>` : `Saved Form: ${esc(r.lifeCertificateForm)}`) : '';
+
       const savedBio = extractBioProfile(r.beneficiaryKycData);
       $('prevBioCard').classList.toggle('hidden', !(savedBio && !state.kycResult));
       if (savedBio && !state.kycResult) {
         $('prevBioCard').innerHTML = `<strong>Previously Enrolled Biometric Profile Ready for Matching</strong><div style="margin-top:4px;">Face: <b>${esc(savedBio.faceShape)}</b> · Eye: <b>${esc(savedBio.eyeColor)}</b> · Nose: <b>${esc(savedBio.noseShape)}</b> · Lips: <b>${esc(savedBio.lipShape)}</b></div>`;
-        $('startFaceRdBtn').textContent = 'Verify Identity with 5-Step Face Biometrics';
-      } else $('startFaceRdBtn').textContent = 'Start Face RD Biometric Capture';
+        $('startFaceRdBtn').textContent = 'Verify Identity with 8-Check Face Biometrics';
+      } else {
+        $('startFaceRdBtn').textContent = 'Start Face RD Biometric Capture';
+      }
+
       $('formPreviewBox').classList.toggle('hidden', !state.formPhotoBase64);
       if (state.formPhotoBase64) $('formPreviewImg').src = state.formPhotoBase64;
+
       $('bioCapturedBox').classList.toggle('hidden', !state.kycResult);
       if (state.kycResult) {
-        const k = state.kycResult, bp = k.biometricProfile; $('kycPortraitImg').src = k.kycPhotoBase64;
+        const k = state.kycResult, bp = k.biometricProfile;
+        $('kycPortraitImg').src = k.kycPhotoBase64;
         $('bioMetricsGrid').innerHTML = `<div>Face: <b>${esc(bp.faceShape)} (${bp.faceRatio})</b></div><div>Eyeball: <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(bp.eyeColorHex)};border:1px solid #64748b;"></span> <b>${esc(bp.eyeColor)}</b></div><div>Nose: <b>${esc(bp.noseShape)} (${bp.noseIndex})</b></div><div>Lips/Eye: <b>${esc(bp.lipShape)} · ${esc(bp.eyeShape)}</b></div><div>Symmetry: <b class="mono">${bp.symmetryScore ?? '—'}%</b></div><div>Averaged: <b class="mono">${bp.sampleCount || 1} frames</b></div>`;
         $('bioCropsRow').innerHTML = [['Eyes', k.eyesImg], ['Nose', k.noseImg], ['Lips', k.lipsImg], ['Ear 1', k.ear1Img], ['Ear 2', k.ear2Img]].map(([lbl, src]) => `<div class="crop-item"><img src="${src}" alt="${lbl}" /><span>${lbl}</span></div>`).join('');
         $('bioMatchBanner').classList.toggle('hidden', !k.matchResult);
-        if (k.matchResult) { $('bioMatchBanner').style.background = k.matchResult.matched ? '#d1fae5' : '#fef3c7'; $('bioMatchBanner').style.color = k.matchResult.matched ? '#064e3b' : '#78350f'; $('bioMatchBanner').innerHTML = `<span>${k.matchResult.matched ? 'Identity Matched with Saved Biometrics' : 'Low Similarity — Review Identity'}</span><span class="mono">${k.matchResult.score}%</span>`; }
+        if (k.matchResult) {
+          $('bioMatchBanner').style.background = k.matchResult.matched ? '#d1fae5' : '#fef3c7';
+          $('bioMatchBanner').style.color = k.matchResult.matched ? '#064e3b' : '#78350f';
+          $('bioMatchBanner').innerHTML = `<span>${k.matchResult.matched ? 'Identity Matched with Saved Biometrics' : 'Low Similarity — Review Identity'}</span><span class="mono">${k.matchResult.score}%</span>`;
+        }
       }
+
       $('savedKycSummary').classList.toggle('hidden', !r.beneficiaryKycData);
       if (r.beneficiaryKycData) $('savedKycSummary').textContent = 'Saved KYC: ' + r.beneficiaryKycData;
+
       $('thumbPreviewBox').classList.toggle('hidden', !state.thumbResult);
       $('openThumbBtn').textContent = state.thumbResult ? `Recapture / Edit ${state.thumbResult.thumbSide}` : 'Capture Thumb Impression';
-      if (state.thumbResult) { $('thumbPreviewImg').src = state.thumbResult.thumbEnhancedBase64; $('thumbPreviewTitle').textContent = `${state.thumbResult.thumbSide} Captured`; $('thumbPreviewMeta').textContent = `Ridge Clarity: ${state.thumbResult.clarityScore}% · ${state.thumbResult.capturedAt}`; }
+      if (state.thumbResult) {
+        $('thumbPreviewImg').src = state.thumbResult.thumbEnhancedBase64;
+        $('thumbPreviewTitle').textContent = `${state.thumbResult.thumbSide} Captured`;
+        $('thumbPreviewMeta').textContent = `Ridge Clarity: ${state.thumbResult.clarityScore}% · ${state.thumbResult.capturedAt}`;
+      }
       updateAliveBlocking();
     }
 
+    /* ---- SYNC & UPLOAD QUEUE ENGINE ---- */
     async function syncFromSheet(force) {
-      if (state.isSheetSyncing) return; state.isSheetSyncing = true;
-      $('syncHdrBtn').disabled = true; $('syncSpin').classList.add('spin'); $('sheetSyncCard').classList.remove('hidden', 'done'); $('sheetSyncTitle').textContent = 'Connecting to Google Sheet...';
+      if (state.isSheetSyncing) return;
+      state.isSheetSyncing = true;
+      $('syncHdrBtn').disabled = true; $('syncSpin').classList.add('spin');
+      $('sheetSyncCard').classList.remove('hidden', 'done');
+      $('sheetSyncTitle').textContent = 'Connecting to Google Sheet...';
       try {
-        const fresh = []; let offset = 0, hasMore = true, batch = 0;
+        const fresh = [];
+        let offset = 0, hasMore = true, batch = 0;
         while (hasMore) {
           batch++;
           const res = await apiPost({ action: 'getBeneficiaries', offset, limit: SYNC_CHUNK_SIZE, compact: true, userName: OPERATOR.userName, mobileNo: OPERATOR.mobile, forceRefresh: force && offset === 0 });
           if (!res.ok) throw new Error(res.error || 'Sheet sync failed');
-          const totalRows = Number(res.totalRows || 0), rows = res.compact && Array.isArray(res.rows) ? res.rows.map(unpackCompactRow) : (res.beneficiaries || []).map((x) => indexRowSearch({ ...x }));
-          fresh.push(...rows); hasMore = Boolean(res.hasMore); offset = Number(res.nextOffset || offset + SYNC_CHUNK_SIZE);
-          const loaded = Math.min(offset, totalRows || fresh.length), pct = totalRows > 0 ? Math.min(100, Math.round((loaded / totalRows) * 100)) : 0;
-          $('sheetSyncTitle').textContent = 'Syncing full sheet...'; $('sheetSyncPct').textContent = totalRows ? `${pct}%` : '...';
-          $('sheetSyncBar').className = totalRows ? 'prog-fill' : 'prog-fill indet'; if (totalRows) $('sheetSyncBar').style.width = `${pct}%`;
-          $('sheetSyncBatch').textContent = `Batch ${batch}`; $('sheetSyncCount').textContent = totalRows ? `${loaded.toLocaleString()} / ${totalRows.toLocaleString()}` : '';
+          const totalRows = Number(res.totalRows || 0);
+          const rows = res.compact && Array.isArray(res.rows) ? res.rows.map(unpackCompactRow) : (res.beneficiaries || []).map((x) => indexRowSearch({ ...x }));
+          fresh.push(...rows);
+          hasMore = Boolean(res.hasMore); offset = Number(res.nextOffset || offset + SYNC_CHUNK_SIZE);
+          const loaded = Math.min(offset, totalRows || fresh.length);
+          const pct = totalRows > 0 ? Math.min(100, Math.round((loaded / totalRows) * 100)) : 0;
+          $('sheetSyncTitle').textContent = 'Syncing full sheet...';
+          $('sheetSyncPct').textContent = totalRows ? `${pct}%` : '...';
+          $('sheetSyncBar').className = totalRows ? 'prog-fill' : 'prog-fill indet';
+          if (totalRows) $('sheetSyncBar').style.width = `${pct}%`;
+          $('sheetSyncBatch').textContent = `Batch ${batch}`;
+          $('sheetSyncCount').textContent = totalRows ? `${loaded.toLocaleString()} / ${totalRows.toLocaleString()}` : '';
         }
         state.allRecords = applyPatches(fresh, state.uploadQueue);
-        const stamped = formatTS(); await writeKV(CACHE_KEY, { rows: state.allRecords, syncedAt: stamped }); state.lastSyncMetaText = `Synced: ${stamped}`;
-        $('sheetSyncCard').classList.add('done'); $('sheetSyncTitle').textContent = `✓ Synced ${state.allRecords.length.toLocaleString()} records!`; $('sheetSyncBar').className = 'prog-fill solid-green'; $('sheetSyncBar').style.width = '100%';
+        const stamped = formatTS();
+        await writeKV(CACHE_KEY, { rows: state.allRecords, syncedAt: stamped });
+        state.lastSyncMetaText = `Synced: ${stamped}`;
+        $('sheetSyncCard').classList.add('done');
+        $('sheetSyncTitle').textContent = `✓ Synced ${state.allRecords.length.toLocaleString()} records!`;
+        $('sheetSyncBar').className = 'prog-fill solid-green'; $('sheetSyncBar').style.width = '100%';
         setTimeout(() => $('sheetSyncCard').classList.add('hidden'), 1200);
         showAlert(`Synced ${state.allRecords.length.toLocaleString()} records successfully.`);
         if (state.activeView === 'list') renderListView();
-      } catch (err) { $('sheetSyncCard').classList.add('hidden'); showAlert(err.message || 'Network error syncing Sheet', true); }
-      finally { state.isSheetSyncing = false; $('syncHdrBtn').disabled = false; $('syncSpin').classList.remove('spin'); }
+      } catch (err) {
+        $('sheetSyncCard').classList.add('hidden');
+        showAlert(err.message || 'Network error syncing Sheet', true);
+      } finally {
+        state.isSheetSyncing = false; $('syncHdrBtn').disabled = false; $('syncSpin').classList.remove('spin');
+      }
     }
 
     async function processUploadQueue() {
       if (state.isProcessingQueue || !state.isOnline || state.isQueuePaused) return;
-      const next = state.uploadQueue.find((it) => it.status === 'queued'); if (!next) return;
+      const next = state.uploadQueue.find((it) => it.status === 'queued');
+      if (!next) return;
       state.isProcessingQueue = true;
       try {
         next.status = 'uploading'; next.progressPct = 45; next.stageText = 'Uploading to Google Sheet...'; next.error = undefined;
-        await saveFullQueue(state.uploadQueue); updateHeaderAndQueueStrip();
+        await saveFullQueue(state.uploadQueue);
+        updateHeaderAndQueueStrip();
         if (state.activeView === 'list') renderListView(); else if (state.activeView === 'queue') renderQueueView();
-        const res = await apiPost(next.payload); if (!res.ok) throw new Error(res.error || 'Sheet rejected update');
+
+        const res = await apiPost(next.payload);
+        if (!res.ok) throw new Error(res.error || 'Sheet rejected update');
         removePatch(next.beneficiaryId);
-        if (res.updated) { state.allRecords = state.allRecords.map((r) => r.beneficiaryId === next.beneficiaryId ? indexRowSearch({ ...r, ...res.updated }) : r); await writeKV(CACHE_KEY, { rows: state.allRecords, syncedAt: formatTS() }); }
+        if (res.updated) {
+          state.allRecords = state.allRecords.map((r) => r.beneficiaryId === next.beneficiaryId ? indexRowSearch({ ...r, ...res.updated }) : r);
+          await writeKV(CACHE_KEY, { rows: state.allRecords, syncedAt: formatTS() });
+        }
         next.status = 'synced'; next.progressPct = 100; next.syncedAt = formatTS(); next.stageText = 'Safely uploaded to cloud';
       } catch (err) {
         next.status = 'failed'; next.progressPct = 100; next.attempts = (next.attempts || 0) + 1; next.error = err.message || 'Network error'; next.stageText = 'Upload failed — tap Retry';
       } finally {
-        await saveFullQueue(state.uploadQueue); updateHeaderAndQueueStrip();
+        await saveFullQueue(state.uploadQueue);
+        updateHeaderAndQueueStrip();
         if (state.activeView === 'list') renderListView(); else if (state.activeView === 'queue') renderQueueView();
-        state.isProcessingQueue = false; setTimeout(processUploadQueue, 350);
+        state.isProcessingQueue = false;
+        setTimeout(processUploadQueue, 350);
       }
     }
 
+    /* ---- FORM CAPTURE / UPLOAD MODAL CONTROLLER ---- */
     let formStream = null, formFacing = 'environment', formDevId = '', formMode = 'camera', formPreview = '', formTorch = false;
-    function stopFormCam() { if (formStream) { formStream.getTracks().forEach((t) => t.stop()); formStream = null; } $('formVideo').srcObject = null; formTorch = false; $('formFlashBtn').classList.add('hidden'); }
+    function stopFormCam() {
+      if (formStream) { formStream.getTracks().forEach((t) => t.stop()); formStream = null; }
+      $('formVideo').srcObject = null; formTorch = false; $('formFlashBtn').classList.add('hidden');
+    }
     async function startFormCam(target) {
       stopFormCam(); $('formErrBox').classList.add('hidden');
       try {
-        const res = await openCameraStream(target, 1600, formDevId); formStream = res.stream; formFacing = res.facing; formDevId = res.deviceId;
-        $('formFlipBtn').textContent = formFacing === 'environment' ? 'Back' : 'Front'; $('formVideo').srcObject = res.stream; $('formVideo').classList.toggle('mirror', formFacing === 'user');
+        const res = await openCameraStream(target, 1600, formDevId);
+        formStream = res.stream; formFacing = res.facing; formDevId = res.deviceId;
+        $('formFlipBtn').textContent = formFacing === 'environment' ? 'Back' : 'Front';
+        $('formVideo').srcObject = res.stream;
+        $('formVideo').classList.toggle('mirror', formFacing === 'user');
         try { await $('formVideo').play(); } catch {}
-        if (res.stream.getVideoTracks()[0]?.getCapabilities?.()?.torch) $('formFlashBtn').classList.remove('hidden');
-      } catch (err) { $('formErrMsg').textContent = err.message || 'Camera permission error'; $('formErrBox').classList.remove('hidden'); }
+        const caps = res.stream.getVideoTracks()[0]?.getCapabilities?.();
+        if (caps && caps.torch) $('formFlashBtn').classList.remove('hidden');
+      } catch (err) {
+        $('formErrMsg').textContent = err.message || 'Camera permission error';
+        $('formErrBox').classList.remove('hidden');
+      }
     }
     function syncFormModalUi() {
       const hasPrev = Boolean(formPreview);
       $('formModalTitle').textContent = hasPrev ? 'Review Life Certificate Form' : formMode === 'camera' ? 'Capture Life Certificate (Full Screen)' : 'Upload Life Certificate (Full Screen)';
-      $('formReviewWrap').classList.toggle('hidden', !hasPrev); $('formReviewControls').classList.toggle('hidden', !hasPrev);
-      $('formCamControls').classList.toggle('hidden', hasPrev || formMode !== 'camera'); $('formCamGuide').classList.toggle('hidden', hasPrev || formMode !== 'camera');
-      $('formVideo').classList.toggle('hidden', hasPrev || formMode !== 'camera'); $('formUploadStage').classList.toggle('hidden', hasPrev || formMode !== 'upload');
-      $('formFlipBtn').classList.toggle('hidden', hasPrev || formMode !== 'camera'); if (hasPrev) $('formReviewImg').src = formPreview;
+      $('formReviewWrap').classList.toggle('hidden', !hasPrev);
+      $('formReviewControls').classList.toggle('hidden', !hasPrev);
+      $('formCamControls').classList.toggle('hidden', hasPrev || formMode !== 'camera');
+      $('formCamGuide').classList.toggle('hidden', hasPrev || formMode !== 'camera');
+      $('formVideo').classList.toggle('hidden', hasPrev || formMode !== 'camera');
+      $('formUploadStage').classList.toggle('hidden', hasPrev || formMode !== 'upload');
+      $('formFlipBtn').classList.toggle('hidden', hasPrev || formMode !== 'camera');
+      if (hasPrev) $('formReviewImg').src = formPreview;
     }
     function openFormModal(mode, initialPrev = '') {
-      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId); formMode = mode; formPreview = initialPrev;
-      $('formModalSub').textContent = ben?.applicantName || 'Beneficiary Form Photo'; $('formCaptureModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
-      try { $('formCaptureModal').requestFullscreen?.(); } catch {} syncFormModalUi(); if (mode === 'camera' && !initialPrev) startFormCam('environment');
+      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+      formMode = mode; formPreview = initialPrev;
+      $('formModalSub').textContent = ben?.applicantName || 'Beneficiary Form Photo';
+      $('formCaptureModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      try { $('formCaptureModal').requestFullscreen?.(); } catch {}
+      syncFormModalUi();
+      if (mode === 'camera' && !initialPrev) startFormCam('environment');
     }
-    function closeFormModal() { stopFormCam(); $('formCaptureModal').classList.add('hidden'); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
+    function closeFormModal() {
+      stopFormCam();
+      $('formCaptureModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    }
 
+    /* ---- BIOMETRIC THUMB IMPRESSION FULL-SCREEN SCANNER CONTROLLER ---- */
     let thumbStream = null, thumbFacing = 'environment', thumbDevId = '', thumbSide = 'Left Thumb', thumbRaw = '', thumbEnh = '', thumbClarity = 0, thumbShowEnh = true;
-    function stopThumbCam() { if (thumbStream) { thumbStream.getTracks().forEach((t) => t.stop()); thumbStream = null; } $('thumbVideo').srcObject = null; $('thumbFlashBtn').classList.add('hidden'); }
+    let thumbScanTimer = null, thumbPrevLuma = null, thumbScanPct = 0, thumbBestRaw = '', thumbBestClarity = 0, thumbCompleting = false, thumbTouchHold = false;
+
+    function captureCenterOvalThumb(vid, facing) {
+      if (!vid.videoWidth) return '';
+      const cw = Math.round(vid.videoWidth * 0.56), ch = Math.round(vid.videoHeight * 0.62), sx = Math.round((vid.videoWidth - cw) / 2), sy = Math.round((vid.videoHeight - ch) / 2);
+      const c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * (ch / cw));
+      const ctx = c.getContext('2d');
+      if (facing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(vid, sx, sy, cw, ch, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.9);
+    }
+
+    function updateThumbScannerVisual(placed, pct, msg, clarity = 0) {
+      const oval = $('thumbScannerOval'), lbl = $('thumbGuideLabel'), pctPill = $('thumbPctPill');
+      oval.classList.toggle('placed', placed);
+      $('thumbFillBg').style.height = `${pct}%`;
+      $('thumbFpGreenWrap').style.clipPath = `inset(${Math.max(0, 100 - pct)}% 0 0 0)`;
+      $('thumbFpBase').setAttribute('stroke', placed ? 'rgba(52,211,153,0.4)' : 'rgba(252,211,77,0.48)');
+      pctPill.textContent = `${pct}%`;
+      pctPill.style.color = placed ? '#6ee7b7' : '#fde68a';
+      lbl.textContent = msg;
+      lbl.style.borderColor = placed ? '#34d399' : 'rgba(251,191,36,0.75)';
+      lbl.style.color = placed ? '#a7f3d0' : '#fde68a';
+      lbl.style.background = placed ? 'rgba(2,44,34,0.9)' : 'rgba(2,6,23,0.88)';
+      $('thumbHudLabel').textContent = placed ? 'Biometric Data Received' : 'Awaiting Thumb Placement';
+      $('thumbHudLabel').style.color = placed ? '#6ee7b7' : '#cbd5e1';
+      $('thumbHudPct').textContent = `${pct}%`;
+      $('thumbHudPct').style.color = placed ? '#34d399' : '#fbbf24';
+      $('thumbHudBar').style.width = `${pct}%`;
+      $('thumbHudBar').style.background = placed ? 'linear-gradient(90deg, #10b981, #4ade80)' : '#f59e0b';
+      $('thumbHudSub').textContent = `${placed ? 'Auto-minimizes at 100%' : 'Place thumb in oval or hold icon'}${clarity ? ' · Clarity ' + clarity + '%' : ''}`;
+      $('thumbSnapBtn').style.background = placed ? '#10b981' : '#f59e0b';
+    }
+
+    function stopThumbCam() {
+      if (thumbScanTimer) { clearInterval(thumbScanTimer); thumbScanTimer = null; }
+      if (thumbStream) { thumbStream.getTracks().forEach((t) => t.stop()); thumbStream = null; }
+      $('thumbVideo').srcObject = null; $('thumbFlashBtn').classList.add('hidden');
+      thumbTouchHold = false;
+    }
+
+    function startLiveThumbScanner() {
+      if (thumbScanTimer) clearInterval(thumbScanTimer);
+      thumbPrevLuma = null; thumbScanPct = 0; thumbBestRaw = ''; thumbBestClarity = 0; thumbCompleting = false;
+      updateThumbScannerVisual(false, 0, `Place ${thumbSide} inside scanner oval (0%)`, 0);
+      thumbScanTimer = setInterval(async () => {
+        if (thumbCompleting) return;
+        const vid = $('thumbVideo');
+        if (!vid || vid.readyState < 2 || !vid.videoWidth) return;
+        const cv = analyzeLiveThumbPlacement(vid, thumbPrevLuma);
+        thumbPrevLuma = cv.lumaGrid;
+        const active = cv.placed || (thumbTouchHold && !cv.tooDark);
+        if (active) {
+          thumbScanPct = Math.min(100, thumbScanPct + (cv.clarity >= 72 ? 6.5 : 5));
+          const pct = Math.round(thumbScanPct);
+          if (!thumbBestRaw || cv.clarity >= thumbBestClarity) {
+            const snap = captureCenterOvalThumb(vid, thumbFacing);
+            if (snap) { thumbBestRaw = snap; thumbBestClarity = cv.clarity; }
+          }
+          updateThumbScannerVisual(true, pct, pct >= 100 ? '100% Data Received — Saving...' : `Thumb Placed · Receiving Data (${pct}%)`, cv.clarity);
+          if (pct >= 100) {
+            thumbCompleting = true;
+            clearInterval(thumbScanTimer); thumbScanTimer = null;
+            const raw = thumbBestRaw || captureCenterOvalThumb(vid, thumbFacing);
+            if (raw) {
+              const res = await enhanceThumbprintImage(raw);
+              setTimeout(() => {
+                state.thumbResult = { thumbSide, thumbRawBase64: raw, thumbEnhancedBase64: res.enhancedDataUrl || raw, clarityScore: res.clarityScore, capturedAt: formatTS() };
+                closeThumbModal();
+                renderEditView();
+              }, 420);
+            }
+          }
+        } else {
+          const pct = Math.round(thumbScanPct);
+          updateThumbScannerVisual(false, pct, pct > 0 ? `${cv.statusMessage} (${pct}% saved)` : cv.statusMessage, cv.clarity);
+        }
+      }, 90);
+    }
+
     async function startThumbCam(target) {
       stopThumbCam(); $('thumbErrBox').classList.add('hidden');
       try {
-        const res = await openCameraStream(target, 1600, thumbDevId); thumbStream = res.stream; thumbFacing = res.facing; thumbDevId = res.deviceId;
-        $('thumbFlipBtn').textContent = thumbFacing === 'environment' ? 'Back' : 'Front'; $('thumbVideo').srcObject = res.stream;
+        const res = await openCameraStream(target, 1600, thumbDevId);
+        thumbStream = res.stream; thumbFacing = res.facing; thumbDevId = res.deviceId;
+        $('thumbFlipBtn').textContent = thumbFacing === 'environment' ? 'Back' : 'Front';
+        $('thumbVideo').srcObject = res.stream;
         try { await $('thumbVideo').play(); } catch {}
-        if (res.stream.getVideoTracks()[0]?.getCapabilities?.()?.torch) $('thumbFlashBtn').classList.remove('hidden');
-      } catch (err) { $('thumbErrMsg').textContent = err.message || 'Camera permission error'; $('thumbErrBox').classList.remove('hidden'); }
-    }
-    function updateThumbSideUi() {
-      $('sideLeftBtn').style.background = thumbSide === 'Left Thumb' ? '#f59e0b' : '#1e293b'; $('sideLeftBtn').style.color = thumbSide === 'Left Thumb' ? '#0f172a' : '#cbd5e1';
-      $('sideRightBtn').style.background = thumbSide === 'Right Thumb' ? '#f59e0b' : '#1e293b'; $('sideRightBtn').style.color = thumbSide === 'Right Thumb' ? '#0f172a' : '#cbd5e1';
-      $('thumbModalTitle').textContent = thumbRaw ? `Review ${thumbSide} Impression` : `Capture ${thumbSide} Impression`;
-      $('thumbGuideLabel').textContent = `Center ${thumbSide} pad or inked print inside oval · Keep steady`; $('thumbUseBtn').textContent = `✓ Use ${thumbSide}`;
-    }
-    async function processThumbRaw(raw) {
-      thumbRaw = raw; const res = await enhanceThumbprintImage(raw); thumbEnh = res.enhancedDataUrl; thumbClarity = res.clarityScore; thumbShowEnh = true;
-      $('thumbReviewWrap').classList.remove('hidden'); $('thumbReviewControls').classList.remove('hidden'); $('thumbCamControls').classList.add('hidden'); $('thumbOvalGuide').classList.add('hidden'); $('thumbVideo').classList.add('hidden');
-      $('thumbReviewImg').src = thumbEnh; $('thumbClarityBadge').textContent = `Ridge Clarity: ${thumbClarity}%`; $('thumbToggleEnhBtn').textContent = 'Showing Ridge-Enhanced B&W'; updateThumbSideUi();
-    }
-    function openThumbModal() {
-      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId); $('thumbModalSub').textContent = ben?.applicantName || 'Beneficiary Biometric Thumbprint';
-      $('thumbCaptureModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; try { $('thumbCaptureModal').requestFullscreen?.(); } catch {}
-      if (state.thumbResult) {
-        thumbSide = state.thumbResult.thumbSide; thumbRaw = state.thumbResult.thumbRawBase64; thumbEnh = state.thumbResult.thumbEnhancedBase64; thumbClarity = state.thumbResult.clarityScore;
-        $('thumbReviewWrap').classList.remove('hidden'); $('thumbReviewControls').classList.remove('hidden'); $('thumbCamControls').classList.add('hidden'); $('thumbOvalGuide').classList.add('hidden'); $('thumbVideo').classList.add('hidden');
-        $('thumbReviewImg').src = thumbEnh; $('thumbClarityBadge').textContent = `Ridge Clarity: ${thumbClarity}%`; updateThumbSideUi();
-      } else {
-        thumbRaw = ''; thumbEnh = ''; $('thumbReviewWrap').classList.add('hidden'); $('thumbReviewControls').classList.add('hidden'); $('thumbCamControls').classList.remove('hidden'); $('thumbOvalGuide').classList.remove('hidden'); $('thumbVideo').classList.remove('hidden'); updateThumbSideUi(); startThumbCam('environment');
+        const caps = res.stream.getVideoTracks()[0]?.getCapabilities?.();
+        if (caps && caps.torch) $('thumbFlashBtn').classList.remove('hidden');
+        startLiveThumbScanner();
+      } catch (err) {
+        $('thumbErrMsg').textContent = err.message || 'Camera permission error';
+        $('thumbErrBox').classList.remove('hidden');
       }
     }
-    function closeThumbModal() { stopThumbCam(); $('thumbCaptureModal').classList.add('hidden'); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
+    function updateThumbSideUi() {
+      $('sideLeftBtn').style.background = thumbSide === 'Left Thumb' ? '#10b981' : '#1e293b';
+      $('sideLeftBtn').style.color = thumbSide === 'Left Thumb' ? '#020617' : '#cbd5e1';
+      $('sideRightBtn').style.background = thumbSide === 'Right Thumb' ? '#10b981' : '#1e293b';
+      $('sideRightBtn').style.color = thumbSide === 'Right Thumb' ? '#020617' : '#cbd5e1';
+      $('thumbModalTitle').textContent = thumbRaw ? `Review ${thumbSide} Impression` : `Scan ${thumbSide} Impression`;
+      $('thumbUseBtn').textContent = `✓ Use ${thumbSide}`;
+    }
+    async function processThumbRaw(raw) {
+      thumbRaw = raw;
+      const res = await enhanceThumbprintImage(raw);
+      thumbEnh = res.enhancedDataUrl; thumbClarity = res.clarityScore; thumbShowEnh = true;
+      $('thumbReviewWrap').classList.remove('hidden');
+      $('thumbReviewControls').classList.remove('hidden');
+      $('thumbCamControls').classList.add('hidden');
+      $('thumbOvalGuide').classList.add('hidden');
+      $('thumbVideo').classList.add('hidden');
+      $('thumbReviewImg').src = thumbEnh;
+      $('thumbClarityBadge').textContent = `Ridge Clarity: ${thumbClarity}%`;
+      $('thumbToggleEnhBtn').textContent = 'Showing Ridge-Enhanced B&W';
+      updateThumbSideUi();
+    }
+    function openThumbModal() {
+      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+      $('thumbModalSub').textContent = ben?.applicantName || 'Beneficiary Biometric Thumbprint';
+      $('thumbCaptureModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      try { $('thumbCaptureModal').requestFullscreen?.(); } catch {}
+      if (state.thumbResult) {
+        thumbSide = state.thumbResult.thumbSide; thumbRaw = state.thumbResult.thumbRawBase64;
+        thumbEnh = state.thumbResult.thumbEnhancedBase64; thumbClarity = state.thumbResult.clarityScore;
+        $('thumbReviewWrap').classList.remove('hidden'); $('thumbReviewControls').classList.remove('hidden');
+        $('thumbCamControls').classList.add('hidden'); $('thumbOvalGuide').classList.add('hidden'); $('thumbVideo').classList.add('hidden');
+        $('thumbReviewImg').src = thumbEnh; $('thumbClarityBadge').textContent = `Ridge Clarity: ${thumbClarity}%`;
+        updateThumbSideUi();
+      } else {
+        thumbRaw = ''; thumbEnh = '';
+        $('thumbReviewWrap').classList.add('hidden'); $('thumbReviewControls').classList.add('hidden');
+        $('thumbCamControls').classList.remove('hidden'); $('thumbOvalGuide').classList.remove('hidden'); $('thumbVideo').classList.remove('hidden');
+        updateThumbSideUi();
+        startThumbCam('environment');
+      }
+    }
+    function closeThumbModal() {
+      stopThumbCam();
+      $('thumbCaptureModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    }
 
+    /* ---- 8-CHECK LIVENESS & BIOMETRIC FACE RD MODAL CONTROLLER ---- */
     let faceStream = null, faceRaf = null, faceLandmarker = null, faceRunId = 0, faceFacing = 'user', faceDevId = '', faceTrack = null;
     const LEFT_EYE = [33, 160, 158, 133, 153, 144], RIGHT_EYE = [362, 385, 387, 263, 373, 380];
     const calcEar = (lm, idx) => (dist2D(lm[idx[1]], lm[idx[5]]) + dist2D(lm[idx[2]], lm[idx[4]])) / Math.max(0.001, 2 * dist2D(lm[idx[0]], lm[idx[3]]));
@@ -1069,112 +1763,222 @@
       if (faceLandmarker) return faceLandmarker;
       const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
       const model = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-      try { faceLandmarker = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: model, delegate: 'GPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true }); }
-      catch { faceLandmarker = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: model, delegate: 'CPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true }); }
+      try {
+        faceLandmarker = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: model, delegate: 'GPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+      } catch {
+        faceLandmarker = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: model, delegate: 'CPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+      }
       return faceLandmarker;
     }
-    function stopFaceRd() { faceRunId++; if (faceRaf) { cancelAnimationFrame(faceRaf); faceRaf = null; } if (faceStream) { faceStream.getTracks().forEach((t) => t.stop()); faceStream = null; } $('faceVideo').srcObject = null; }
-    function renderFaceStepsHud(t) {
-      const activeId = !t.step1 ? 1 : !t.step2 ? 2 : !t.step3 ? 3 : !t.step4 ? 4 : 5;
-      const items = [['1. Face', t.step1, activeId === 1, t.step1 ? t.faceShape : `${Math.min(100, Math.round((t.straightFrames / 8) * 100))}%`], ['2. Eye/Iris', t.step2, activeId === 2, t.step2 ? t.eyeColorLabel : `Blink ${t.blinks}/2`], ['3. Nose', t.step3, activeId === 3, t.step3 ? t.noseShape.split(' ')[0] : `${Math.min(100, Math.round((t.noseFrames / 6) * 100))}%`], ['4. Lips', t.step4, activeId === 4, t.step4 ? t.lipShape : (t.lipMoved ? 'OK' : 'Move')], ['5. Ears', t.step5, activeId === 5, t.step5 ? '2/2 OK' : `${(t.ear1Img ? 1 : 0) + (t.ear2Img ? 1 : 0)}/2`]];
-      $('faceStepGrid').innerHTML = items.map(([ttl, ok, act, det]) => `<div class="step-chip ${ok ? 'ok' : act ? 'active' : ''}"><div style="font-size:10px; font-weight:800;">${ttl}</div><div style="font-size:9px; color:#cbd5e1; margin-top:2px;">${ok ? '✓ ' + esc(det) : esc(det)}</div></div>`).join('');
-      const passed = items.filter((x) => x[1]).length; $('facePassText').textContent = `${passed} / 5 Biometric Checks`; $('faceManualBtn').classList.toggle('hidden', passed < 5); return passed;
+
+    function stopFaceRd() {
+      faceRunId++;
+      if (faceRaf) { cancelAnimationFrame(faceRaf); faceRaf = null; }
+      if (faceStream) { faceStream.getTracks().forEach((t) => t.stop()); faceStream = null; }
+      $('faceVideo').srcObject = null;
     }
+
+    function renderFaceStepsHud(t, yawDeg = 0) {
+      const blinkOk = t.blinks >= 2 && t.eyeSamples >= 2;
+      const lipsOk = t.lipsDet && t.lipMoved;
+      const earsOk = Boolean(t.ear1Img && t.ear2Img);
+      const marDelta = Math.max(0, t.maxMar - t.minMar);
+      const items = [
+        ['1. Face Shape', t.step1, !t.step1, t.step1 ? t.faceShape : `${Math.min(100, Math.round((t.straightFrames / 6) * 100))}%`],
+        ['2. Head Move', t.headOk, t.step1 && !t.headOk, t.headOk ? `OK ${Math.round(t.maxYaw - t.minYaw)}°` : `${Math.round(yawDeg)}°`],
+        ['3. Left Eye', t.lEyeOk, !t.lEyeOk, t.lEyeOk ? 'OK' : 'Show'],
+        ['4. Right Eye', t.rEyeOk, !t.rEyeOk, t.rEyeOk ? 'OK' : 'Show'],
+        ['5. Nose Shape', t.step3, t.step1 && !t.step3, t.step3 ? t.noseShape.split(' ')[0] : `${Math.min(100, Math.round((t.noseFrames / 5) * 100))}%`],
+        ['6. Eye Blink', blinkOk, t.lEyeOk && t.rEyeOk && !blinkOk, blinkOk ? `OK (${t.blinks}/2)` : `${t.blinks}/2`],
+        ['7. Lips Move', lipsOk, t.lipsDet && !lipsOk, lipsOk ? (t.lipShape || 'Live OK') : `Δ${marDelta.toFixed(2)}`],
+        ['8. L & R Ears', earsOk, t.step1 && !earsOk, earsOk ? '2/2 OK' : `${(t.ear1Img ? 1 : 0) + (t.ear2Img ? 1 : 0)}/2`]
+      ];
+      $('faceStepGrid').innerHTML = items.map(([ttl, ok, act, det]) => `<div class="step-chip ${ok ? 'ok' : act ? 'active' : ''}"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; font-size:10px; font-weight:800;"><span>${ok ? '✓ ' : ''}${ttl}</span><span class="mono" style="font-size:9.5px; color:#cbd5e1;">${esc(det)}</span></div></div>`).join('');
+      const passed = items.filter((x) => x[1]).length;
+      $('facePassText').textContent = `${passed} / 8 Live Checks`;
+      $('faceManualBtn').classList.toggle('hidden', passed < 8);
+      return passed;
+    }
+
     function finalizeFaceRd() {
-      const t = faceTrack, vid = $('faceVideo'), ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId), img = t.bestFaceImg || compressToJpeg(vid, 1280, faceFacing === 'user');
-      stopFaceRd(); $('faceRdModal').classList.add('hidden'); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); if (!img) return;
-      const capturedAt = formatTS(), yawSpan = t.maxYaw > -900 ? Math.round(t.maxYaw - t.minYaw) : 0, vec = t.vecSamples.length ? averageVectors(t.vecSamples) : t.latestVec;
+      const t = faceTrack, vid = $('faceVideo'), ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+      const img = t.bestFaceImg || compressToJpeg(vid, 1280, faceFacing === 'user');
+      stopFaceRd();
+      $('faceRdModal').classList.add('hidden'); document.body.style.overflow = '';
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      if (!img) return;
+      const capturedAt = formatTS(), yawSpan = t.maxYaw > -900 ? Math.round(t.maxYaw - t.minYaw) : 0, marDelta = Math.max(0, t.maxMar - t.minMar).toFixed(2);
+      const vec = t.vecSamples.length ? averageVectors(t.vecSamples) : t.latestVec;
       const biometricProfile = { v: 2, faceShape: t.faceShape || 'Oval', faceRatio: t.faceRatio || 1.32, jawRatio: t.jawRatio || 0.78, eyeColor: t.eyeColorLabel || 'Dark Brown', eyeColorHex: t.eyeColorHex || '#3b261d', eyeShape: t.eyeShape || 'Almond', ipdRatio: t.ipdRatio || 0.45, noseShape: t.noseShape || 'Straight / Medium', noseIndex: t.noseIndex || 0.75, lipShape: t.lipShape || 'Medium', symmetryScore: t.symmetryScore || 95, sampleCount: t.vecSamples.length || 1, blinks: t.blinks, yawSpan, capturedAt, vec };
-      const prevBio = ben ? extractBioProfile(ben.beneficiaryKycData) : null, matchResult = prevBio ? compareBio(prevBio, biometricProfile) : null;
-      const kycSummaryStr = [`STATUS: ALIVE_VERIFIED`, `Cam: ${faceFacing === 'user' ? 'FRONT' : 'BACK'}`, `FaceShape: ${biometricProfile.faceShape} (${biometricProfile.faceRatio})`, `EyeColor: ${biometricProfile.eyeColor}`, `NoseShape: ${biometricProfile.noseShape}`, `LipShape: ${biometricProfile.lipShape}`, `Symmetry: ${biometricProfile.symmetryScore}%`, `Blink: TICK (${t.blinks})`, `Ears: TICK (Yaw ${yawSpan}°)`, matchResult ? `MatchScore: ${matchResult.score}%` : null, `Operator: ${OPERATOR.userName}`, `Time: ${capturedAt}`, `[BIO_V2:${JSON.stringify(biometricProfile)}]`].filter(Boolean).join(' | ');
+      const prevBio = ben ? extractBioProfile(ben.beneficiaryKycData) : null;
+      const matchResult = prevBio ? compareBio(prevBio, biometricProfile) : null;
+      const kycSummaryStr = [`STATUS: ALIVE_VERIFIED`, `Cam: ${faceFacing === 'user' ? 'FRONT' : 'BACK'}`, `FaceShape: ${biometricProfile.faceShape} (${biometricProfile.faceRatio})`, `Head: TICK (Yaw ${yawSpan}°)`, `EyeColor: ${biometricProfile.eyeColor}`, `NoseShape: ${biometricProfile.noseShape}`, `LipShape: ${biometricProfile.lipShape}`, `Blink: TICK (${t.blinks}, Base ${t.baseEar.toFixed(2)})`, `Lips: TICK (MAR Δ${marDelta})`, `Ears: TICK (L & R Captured)`, `Symmetry: ${biometricProfile.symmetryScore}%`, matchResult ? `MatchScore: ${matchResult.score}%` : null, `Operator: ${OPERATOR.userName}`, `Time: ${capturedAt}`, `[BIO_V2:${JSON.stringify(biometricProfile)}]`].filter(Boolean).join(' | ');
       state.kycResult = { kycPhotoBase64: img, eyesImg: t.eyesImg || img, noseImg: t.noseImg || img, lipsImg: t.lipsImg || img, ear1Img: t.ear1Img || img, ear2Img: t.ear2Img || img, biometricProfile, matchResult, kycSummaryStr };
       renderEditView();
     }
 
     async function startFaceRdSession(target) {
-      stopFaceRd(); const runId = ++faceRunId;
-      faceTrack = { straightFrames: 0, step1: false, bestFaceImg: '', faceShape: '', faceRatio: 0, jawRatio: 0, lEyeF: 0, rEyeF: 0, lEyeOk: false, rEyeOk: false, baseEar: 0, baseF: 0, wasClosed: false, closeAt: 0, lastBlink: 0, blinks: 0, eyeColorLabel: '', eyeColorHex: '#3b261d', eyeHue: 20, eyeLum: 0.18, eyeSamples: 0, eyeShape: '', ipdRatio: 0, eyesImg: '', step2: false, noseFrames: 0, noseShape: '', noseIndex: 0, noseImg: '', step3: false, lipsF: 0, lipsDet: false, lipShape: '', lipMoved: false, minMar: 1, maxMar: 0, minJaw: 1, maxJaw: 0, lipsImg: '', step4: false, minYaw: 999, maxYaw: -999, headOk: false, ear1Img: '', ear2Img: '', bestE1: -999, bestE2: 999, step5: false, symmetryScore: 0, vecSamples: [], latestVec: [], frameCount: 0, qualOk: true, qualIssue: '', autoDone: false };
-      renderFaceStepsHud(faceTrack); $('faceCamErrBox').classList.add('hidden'); $('traitsHud').classList.add('hidden'); $('cropsHud').classList.add('hidden'); $('faceInstr').textContent = 'Opening Camera & 478-Point Face AI...';
+      stopFaceRd();
+      const runId = ++faceRunId;
+      faceTrack = { straightFrames: 0, step1: false, bestFaceImg: '', faceShape: '', faceRatio: 0, jawRatio: 0, lEyeF: 0, rEyeF: 0, lEyeOk: false, rEyeOk: false, baseEar: 0, baseF: 0, wasClosed: false, closeAt: 0, lastBlink: 0, blinks: 0, eyeColorLabel: '', eyeColorHex: '#3b261d', eyeHue: 20, eyeLum: 0.18, eyeSamples: 0, eyeShape: '', ipdRatio: 0, eyesImg: '', noseFrames: 0, noseShape: '', noseIndex: 0, noseImg: '', step3: false, lipsF: 0, lipsDet: false, lipShape: '', lipMoved: false, minMar: 1, maxMar: 0, minJaw: 1, maxJaw: 0, minSmile: 1, maxSmile: 0, lipsImg: '', minYaw: 999, maxYaw: -999, headOk: false, ear1Img: '', ear2Img: '', bestE1: -999, bestE2: 999, symmetryScore: 0, vecSamples: [], latestVec: [], frameCount: 0, qualOk: true, qualIssue: '', autoDone: false };
+      renderFaceStepsHud(faceTrack, 0);
+      $('faceCamErrBox').classList.add('hidden');
+      $('traitsHud').classList.add('hidden'); $('cropsHud').classList.add('hidden');
+      $('faceInstr').textContent = 'Opening Camera & 478-Point Face AI...';
       try {
-        const lmPromise = ensureFaceLandmarker(), opened = await openCameraStream(target, 1280, faceDevId);
+        const lmPromise = ensureFaceLandmarker();
+        const opened = await openCameraStream(target, 1280, faceDevId);
         if (faceRunId !== runId) { opened.stream.getTracks().forEach((t) => t.stop()); return; }
-        faceStream = opened.stream; faceFacing = opened.facing; faceDevId = opened.deviceId; $('faceFlipBtn').textContent = faceFacing === 'user' ? 'Front' : 'Back';
-        $('faceVideo').srcObject = opened.stream; $('faceVideo').classList.toggle('mirror', faceFacing === 'user'); $('faceCanvas').classList.toggle('mirror', faceFacing === 'user');
-        try { await $('faceVideo').play(); } catch {} await lmPromise; if (faceRunId !== runId) return;
+        faceStream = opened.stream; faceFacing = opened.facing; faceDevId = opened.deviceId;
+        $('faceFlipBtn').textContent = faceFacing === 'user' ? 'Front' : 'Back';
+        $('faceVideo').srcObject = opened.stream;
+        $('faceVideo').classList.toggle('mirror', faceFacing === 'user');
+        $('faceCanvas').classList.toggle('mirror', faceFacing === 'user');
+        try { await $('faceVideo').play(); } catch {}
+        await lmPromise;
+        if (faceRunId !== runId) return;
+
         let lastT = -1, lastMs = 0;
         const loop = () => {
           if (faceRunId !== runId || !faceStream) return;
           const vid = $('faceVideo'), canvas = $('faceCanvas'), t = faceTrack;
           if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.currentTime !== lastT) {
-            lastT = vid.currentTime; if (canvas.width !== vid.videoWidth) { canvas.width = vid.videoWidth; canvas.height = vid.videoHeight; }
+            lastT = vid.currentTime;
+            if (canvas.width !== vid.videoWidth) { canvas.width = vid.videoWidth; canvas.height = vid.videoHeight; }
             const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
             const now = performance.now(), ts = Math.max(lastMs + 1, Math.round(now)); lastMs = ts;
             let res = null; try { res = faceLandmarker.detectForVideo(vid, ts); } catch {}
             if (res && res.faceLandmarks && res.faceLandmarks.length) {
-              const lm = res.faceLandmarks[0], blend = res.faceBlendshapes?.[0]?.categories || [], gb = (n) => blend.find((c) => c.categoryName === n)?.score || 0;
-              const le = lm[234], re = lm[454], nose = lm[1], faceW = Math.abs(re.x - le.x), inFrame = nose.x > 0.19 && nose.x < 0.81 && nose.y > 0.18 && nose.y < 0.8 && faceW > 0.17 && faceW < 0.82 && lm[10].y > 0.01 && lm[152].y < 0.98;
-              const yaw = ((nose.x - (le.x + re.x) / 2) / Math.max(0.01, faceW)) * 90, straight = inFrame && Math.abs(yaw) < 11;
-              $('faceOutlineSvg').setAttribute('stroke', inFrame ? '#22c55e' : '#ef4444'); $('facePill').className = 'hud-pill ' + (inFrame ? 'ok' : '');
-              if (inFrame && ++t.frameCount % 5 === 1) { const q = evaluateFaceFrameQuality(vid, lm); t.qualOk = q.ok; t.qualIssue = q.issue; }
-              const avgEar = (calcEar(lm, LEFT_EYE) + calcEar(lm, RIGHT_EYE)) / 2, bL = gb('eyeBlinkLeft'), bR = gb('eyeBlinkRight'), bAvg = (bL + bR) / 2;
+              const lm = res.faceLandmarks[0], blend = res.faceBlendshapes?.[0]?.categories || [];
+              const gb = (n) => blend.find((c) => c.categoryName === n)?.score || 0;
+              const le = lm[234], re = lm[454], nose = lm[1], faceW = Math.abs(re.x - le.x);
+              const inFrame = nose.x > 0.19 && nose.x < 0.81 && nose.y > 0.18 && nose.y < 0.8 && faceW > 0.17 && faceW < 0.82 && lm[10].y > 0.01 && lm[152].y < 0.98;
+              const yaw = ((nose.x - (le.x + re.x) / 2) / Math.max(0.01, faceW)) * 90;
+              const straight = inFrame && Math.abs(yaw) < 11;
+              $('faceOutlineSvg').setAttribute('stroke', inFrame ? '#22c55e' : '#ef4444');
+              $('facePill').className = 'hud-pill ' + (inFrame ? 'ok' : '');
+
+              t.frameCount++;
+              if (inFrame && t.frameCount % 5 === 1) { const q = evaluateFaceFrameQuality(vid, lm); t.qualOk = q.ok; t.qualIssue = q.issue; }
+              const avgEar = (calcEar(lm, LEFT_EYE) + calcEar(lm, RIGHT_EYE)) / 2;
+              const bL = gb('eyeBlinkLeft'), bR = gb('eyeBlinkRight'), bAvg = (bL + bR) / 2, bBoth = Math.min(bL, bR);
               if (inFrame && bAvg < 0.25 && avgEar > 0.15 && Math.abs(yaw) < 18) { t.baseEar = t.baseEar ? t.baseEar * 0.85 + avgEar * 0.15 : avgEar; t.baseF++; }
-              const earRatio = t.baseEar > 0.12 ? avgEar / t.baseEar : 1, eyesOpen = bAvg < 0.28 && ((t.baseEar > 0.14 && earRatio > 0.8) || avgEar > 0.2);
+              const earRatio = t.baseEar > 0.12 ? avgEar / t.baseEar : 1;
+              const eyesOpen = bAvg < 0.28 && ((t.baseEar > 0.14 && earRatio > 0.8) || avgEar > 0.2);
 
               if (straight && eyesOpen && t.qualOk) {
-                t.straightFrames++; const geo = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum });
+                t.straightFrames++;
+                const geo = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum });
                 t.faceShape = geo.faceShape; t.faceRatio = geo.faceRatio; t.jawRatio = geo.jawRatio; t.symmetryScore = geo.symmetryScore; t.latestVec = geo.vec;
                 if (t.vecSamples.length < 12) t.vecSamples.push(geo.vec);
-                t.bestFaceImg = compressToJpeg(vid, 1280, faceFacing === 'user'); if (t.straightFrames >= 8) t.step1 = true;
+                t.bestFaceImg = compressToJpeg(vid, 1280, faceFacing === 'user');
+                if (t.straightFrames >= 6) t.step1 = true;
               }
               if (inFrame && calcEar(lm, LEFT_EYE) >= 0.16 && bL < 0.36 && ++t.lEyeF >= 4) t.lEyeOk = true;
               if (inFrame && calcEar(lm, RIGHT_EYE) >= 0.16 && bR < 0.36 && ++t.rEyeF >= 4) t.rEyeOk = true;
               if (straight && eyesOpen && t.eyeSamples < 6) {
-                const ir = sampleIrisColor(vid, lm); t.eyeColorLabel = ir.label; t.eyeColorHex = ir.hex; t.eyeHue = ir.hue; t.eyeLum = ir.lum; t.eyeSamples++;
+                const ir = sampleIrisColor(vid, lm);
+                t.eyeColorLabel = ir.label; t.eyeColorHex = ir.hex; t.eyeHue = ir.hue; t.eyeLum = ir.lum; t.eyeSamples++;
                 const geo = analyzeFacialGeometry(lm, ir); t.eyeShape = geo.eyeShape; t.ipdRatio = geo.ipdRatio; t.latestVec = geo.vec;
-                if (!t.eyesImg || t.eyeSamples === 4) { const minX = Math.min(lm[33].x, lm[263].x) - 0.04, maxX = Math.max(lm[33].x, lm[263].x) + 0.04, midY = (lm[159].y + lm[145].y + lm[386].y + lm[374].y) / 4, sH = Math.max(0.08, (maxX - minX) * 0.34); t.eyesImg = cropRegion(vid, minX, midY - sH * 0.55, maxX, midY + sH * 0.55, 240, 96, faceFacing); }
+                if (!t.eyesImg || t.eyeSamples === 4) {
+                  const minX = Math.min(lm[33].x, lm[263].x) - 0.04, maxX = Math.max(lm[33].x, lm[263].x) + 0.04, midY = (lm[159].y + lm[145].y + lm[386].y + lm[374].y) / 4, sH = Math.max(0.08, (maxX - minX) * 0.34);
+                  t.eyesImg = cropRegion(vid, minX, midY - sH * 0.55, maxX, midY + sH * 0.55, 240, 96, faceFacing);
+                }
               }
               if (inFrame && t.baseF >= 5 && Math.abs(yaw) < 22) {
-                const closed = (bL > 0.38 && bR > 0.38) || bAvg > 0.35 || (t.baseEar > 0.14 && earRatio < 0.74) || avgEar < 0.16;
-                if (closed && !t.wasClosed) { t.wasClosed = true; t.closeAt = now; } else if (t.wasClosed && eyesOpen) { if (now - t.closeAt >= 40 && now - t.lastBlink >= 280) { t.blinks++; t.lastBlink = now; } t.wasClosed = false; }
+                const closed = (bL > 0.38 && bR > 0.38) || bAvg > 0.35 || bBoth > 0.3 || (t.baseEar > 0.14 && earRatio < 0.74) || avgEar < 0.16;
+                if (closed && !t.wasClosed) { t.wasClosed = true; t.closeAt = now; }
+                else if (t.wasClosed && eyesOpen) { if (now - t.closeAt >= 40 && now - t.lastBlink >= 280) { t.blinks++; t.lastBlink = now; } t.wasClosed = false; }
+                else if (t.wasClosed && now - t.closeAt > 2200) t.wasClosed = false;
               } else t.wasClosed = false;
-              if (t.step1 && t.lEyeOk && t.rEyeOk && t.eyeSamples >= 3 && t.blinks >= 2) t.step2 = true;
-              if (straight && ++t.noseFrames >= 6 && !t.step3) { const geo = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum }); t.noseShape = geo.noseShape; t.noseIndex = geo.noseIndex; t.latestVec = geo.vec; const nw = Math.max(0.08, dist2D(lm[129], lm[358]) * 1.9); t.noseImg = cropRegion(vid, lm[1].x - nw * 0.6, Math.min(lm[168].y, lm[6].y) - 0.02, lm[1].x + nw * 0.6, lm[2].y + 0.03, 140, 160, faceFacing); t.step3 = true; }
+
+              if (straight && ++t.noseFrames >= 5 && !t.step3) {
+                const geo = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum });
+                t.noseShape = geo.noseShape; t.noseIndex = geo.noseIndex; t.latestVec = geo.vec;
+                const nw = Math.max(0.08, dist2D(lm[129], lm[358]) * 1.9);
+                t.noseImg = cropRegion(vid, lm[1].x - nw * 0.6, Math.min(lm[168].y, lm[6].y) - 0.02, lm[1].x + nw * 0.6, lm[2].y + 0.03, 140, 160, faceFacing);
+                t.step3 = true;
+              }
+
               const mw = dist2D(lm[78], lm[308]), mar = dist2D(lm[13], lm[14]) / Math.max(0.001, mw);
               if (inFrame && mw >= faceW * 0.22 && ++t.lipsF >= 4) t.lipsDet = true;
-              if (inFrame && Math.abs(yaw) < 25 && mar > 0) { t.minMar = Math.min(t.minMar, mar); t.maxMar = Math.max(t.maxMar, mar); const jaw = gb('jawOpen'); t.minJaw = Math.min(t.minJaw, jaw); t.maxJaw = Math.max(t.maxJaw, jaw); if (t.maxMar - t.minMar >= 0.1 || t.maxJaw - t.minJaw >= 0.15) t.lipMoved = true; }
-              if (straight && t.lipsDet && !t.lipsImg) { t.lipShape = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum }).lipShape; t.lipsImg = cropRegion(vid, Math.min(lm[61].x, lm[291].x) - 0.03, lm[0].y - 0.025, Math.max(lm[61].x, lm[291].x) + 0.03, lm[17].y + 0.03, 180, 100, faceFacing); }
-              if (t.step3 && t.lipsDet && t.lipMoved) t.step4 = true;
+              if (inFrame && Math.abs(yaw) < 25 && mar > 0) {
+                t.minMar = Math.min(t.minMar, mar); t.maxMar = Math.max(t.maxMar, mar);
+                const jaw = gb('jawOpen'), sm = Math.max(gb('mouthSmileLeft'), gb('mouthSmileRight'));
+                t.minJaw = Math.min(t.minJaw, jaw); t.maxJaw = Math.max(t.maxJaw, jaw);
+                t.minSmile = Math.min(t.minSmile, sm); t.maxSmile = Math.max(t.maxSmile, sm);
+                if (t.maxMar - t.minMar >= 0.1 || t.maxJaw - t.minJaw >= 0.15 || t.maxSmile - t.minSmile >= 0.22) t.lipMoved = true;
+              }
+              if (straight && t.lipsDet && !t.lipsImg) {
+                t.lipShape = analyzeFacialGeometry(lm, { hue: t.eyeHue, lum: t.eyeLum }).lipShape;
+                t.lipsImg = cropRegion(vid, Math.min(lm[61].x, lm[291].x) - 0.03, lm[0].y - 0.025, Math.max(lm[61].x, lm[291].x) + 0.03, lm[17].y + 0.03, 180, 100, faceFacing);
+              }
+
               if (inFrame) { t.minYaw = Math.min(t.minYaw, yaw); t.maxYaw = Math.max(t.maxYaw, yaw); if (t.minYaw <= -9 && t.maxYaw >= 9 && t.maxYaw - t.minYaw >= 20) t.headOk = true; }
               if (inFrame && yaw >= 9 && yaw <= 44 && yaw > t.bestE1) { t.bestE1 = yaw; t.ear1Img = cropRegion(vid, le.x - 0.08, le.y - 0.12, le.x + 0.06, le.y + 0.12, 120, 145, faceFacing); }
               if (inFrame && yaw <= -9 && yaw >= -44 && yaw < t.bestE2) { t.bestE2 = yaw; t.ear2Img = cropRegion(vid, re.x - 0.06, re.y - 0.12, re.x + 0.08, re.y + 0.12, 120, 145, faceFacing); }
-              if (t.ear1Img && t.ear2Img && t.headOk) t.step5 = true;
 
               const FC_IDX = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
-              ctx.strokeStyle = t.step1 ? 'rgba(52,211,153,0.7)' : 'rgba(56,189,248,0.75)'; ctx.lineWidth = 1.6; ctx.beginPath();
+              ctx.strokeStyle = t.step1 ? 'rgba(52,211,153,0.7)' : 'rgba(56,189,248,0.75)';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
               FC_IDX.forEach((idx, i) => { const pt = lm[idx]; if (i === 0) ctx.moveTo(pt.x * canvas.width, pt.y * canvas.height); else ctx.lineTo(pt.x * canvas.width, pt.y * canvas.height); });
               ctx.closePath(); ctx.stroke();
-              if (lm.length >= 478) { ctx.strokeStyle = 'rgba(250,204,21,0.9)'; ctx.lineWidth = 1.8; [[468,469],[473,474]].forEach(([ci, ei]) => { const cp = lm[ci], ep = lm[ei], rad = Math.max(4, Math.hypot((ep.x - cp.x) * canvas.width, (ep.y - cp.y) * canvas.height)); ctx.beginPath(); ctx.arc(cp.x * canvas.width, cp.y * canvas.height, rad, 0, Math.PI * 2); ctx.stroke(); }); }
-              ctx.fillStyle = t.step3 ? 'rgba(52,211,153,0.95)' : 'rgba(244,114,182,0.9)'; [168,6,197,195,5,4,1,2,129,358].forEach((idx) => { ctx.beginPath(); ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 2.5, 0, Math.PI * 2); ctx.fill(); });
-              ctx.fillStyle = 'rgba(125,211,252,0.9)'; [61,291,0,13,14,17].forEach((idx) => { ctx.beginPath(); ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 2.5, 0, Math.PI * 2); ctx.fill(); });
+              if (lm.length >= 478) {
+                ctx.strokeStyle = 'rgba(250,204,21,0.9)'; ctx.lineWidth = 1.8;
+                [[468,469],[473,474]].forEach(([ci, ei]) => {
+                  const cp = lm[ci], ep = lm[ei], rad = Math.max(4, Math.hypot((ep.x - cp.x) * canvas.width, (ep.y - cp.y) * canvas.height));
+                  ctx.beginPath(); ctx.arc(cp.x * canvas.width, cp.y * canvas.height, rad, 0, Math.PI * 2); ctx.stroke();
+                });
+              }
+              ctx.fillStyle = t.step3 ? 'rgba(52,211,153,0.95)' : 'rgba(244,114,182,0.9)';
+              [168,6,197,195,5,4,1,2,129,358].forEach((idx) => { ctx.beginPath(); ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 2.5, 0, Math.PI * 2); ctx.fill(); });
+              ctx.fillStyle = 'rgba(125,211,252,0.9)';
+              [61,291,0,13,14,17].forEach((idx) => { ctx.beginPath(); ctx.arc(lm[idx].x * canvas.width, lm[idx].y * canvas.height, 2.5, 0, Math.PI * 2); ctx.fill(); });
 
-              if (t.faceShape || t.eyeColorLabel) { $('traitsHud').classList.remove('hidden'); $('traitsHud').innerHTML = `${t.faceShape ? `<div>Face: <b>${esc(t.faceShape)}</b> (Sym ${t.symmetryScore}%)</div>` : ''}${t.eyeColorLabel ? `<div>Iris: <b>${esc(t.eyeColorLabel)}</b></div>` : ''}${t.noseShape ? `<div>Nose: <b>${esc(t.noseShape)}</b></div>` : ''}${t.lipShape ? `<div>Lips: <b>${esc(t.lipShape)}</b></div>` : ''}`; }
+              if (t.faceShape || t.eyeColorLabel) {
+                $('traitsHud').classList.remove('hidden');
+                $('traitsHud').innerHTML = `${t.faceShape ? `<div>Face: <b>${esc(t.faceShape)}</b> (Sym ${t.symmetryScore}%)</div>` : ''}${t.eyeColorLabel ? `<div>Iris: <b>${esc(t.eyeColorLabel)}</b></div>` : ''}${t.noseShape ? `<div>Nose: <b>${esc(t.noseShape)}</b></div>` : ''}${t.lipShape ? `<div>Lips: <b>${esc(t.lipShape)}</b></div>` : ''}`;
+              }
               const crops = [t.eyesImg, t.noseImg, t.lipsImg, t.ear1Img, t.ear2Img].filter(Boolean);
               if (crops.length) { $('cropsHud').classList.remove('hidden'); $('cropsHud').innerHTML = crops.map((s) => `<img src="${s}" alt="crop" />`).join(''); }
-              const passed = renderFaceStepsHud(t);
+
+              const passed = renderFaceStepsHud(t, yaw);
               if (!inFrame) { $('facePill').textContent = 'Center face inside outline'; $('faceInstr').textContent = 'Center face inside outline'; }
               else if (!t.qualOk && !t.step1) { $('facePill').textContent = t.qualIssue; $('faceInstr').textContent = t.qualIssue; }
-              else if (passed === 5 && !t.autoDone) { t.autoDone = true; $('facePill').textContent = '5/5 Captured — Saving...'; setTimeout(() => { if (faceRunId === runId) finalizeFaceRd(); }, 350); return; }
-              else { const msg = !t.step1 ? 'Step 1: Look straight for Face Shape' : !t.step2 ? `Step 2: Blink naturally (${t.blinks}/2)` : !t.step3 ? 'Step 3: Measuring Nose Geometry...' : !t.step4 ? 'Step 4: Open & close mouth slightly' : !t.ear1Img ? 'Step 5: Turn slowly left for Ear 1' : 'Step 5: Turn slowly right for Ear 2'; $('facePill').textContent = msg; $('faceInstr').textContent = msg; }
-            } else { $('faceOutlineSvg').setAttribute('stroke', '#ef4444'); $('facePill').className = 'hud-pill'; $('facePill').textContent = 'No face detected'; $('faceInstr').textContent = 'Place beneficiary face inside the outline'; }
+              else if (passed === 8 && !t.autoDone) {
+                if (t.bestFaceImg || Math.abs(yaw) < 11) {
+                  t.autoDone = true; $('facePill').textContent = '8/8 Live Checks Passed — Saving...';
+                  setTimeout(() => { if (faceRunId === runId) finalizeFaceRd(); }, 350); return;
+                } else {
+                  $('facePill').textContent = 'Look straight at camera to finish'; $('faceInstr').textContent = 'Look straight to finish capture';
+                }
+              } else {
+                const msg = !t.step1 ? 'Look straight to capture Face Shape' : !t.lEyeOk || !t.rEyeOk ? 'Keep both eyes open clearly' : t.blinks < 2 ? `Blink naturally twice (${t.blinks}/2)` : !t.step3 ? 'Look straight to measure Nose Geometry...' : !t.lipsDet || !t.lipMoved ? 'Open & close mouth slightly (or smile)' : !t.ear1Img ? 'Turn slowly left for Ear 1 & Head Move' : !t.ear2Img ? 'Turn slowly right for Ear 2 & Head Move' : 'Turn head slightly left & right (Yaw)';
+                $('facePill').textContent = msg; $('faceInstr').textContent = msg;
+              }
+            } else {
+              $('faceOutlineSvg').setAttribute('stroke', '#ef4444'); $('facePill').className = 'hud-pill';
+              $('facePill').textContent = 'No face detected'; $('faceInstr').textContent = 'Place beneficiary face inside the outline';
+              renderFaceStepsHud(t, 0);
+            }
           }
           faceRaf = requestAnimationFrame(loop);
         };
         faceRaf = requestAnimationFrame(loop);
-      } catch (err) { $('faceErrMsg').textContent = err.message || 'Camera permission denied'; $('faceCamErrBox').classList.remove('hidden'); }
+      } catch (err) {
+        $('faceErrMsg').textContent = err.message || 'Camera permission denied';
+        $('faceCamErrBox').classList.remove('hidden');
+      }
     }
 
+    /* ---- EVENT LISTENERS ---- */
     $('queueHdrBtn').onclick = () => setView(state.activeView === 'queue' ? 'list' : 'queue');
-    $('openQueueStripBtn').onclick = () => setView('queue'); $('queueBackBtn').onclick = () => setView('list'); $('editBackBtn').onclick = () => setView('list'); $('syncHdrBtn').onclick = () => syncFromSheet(true);
+    $('openQueueStripBtn').onclick = () => setView('queue');
+    $('queueBackBtn').onclick = () => setView('list');
+    $('editBackBtn').onclick = () => setView('list');
+    $('syncHdrBtn').onclick = () => syncFromSheet(true);
+
     let searchTimer = null;
     $('searchInput').oninput = (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { state.searchText = e.target.value; state.renderLimit = RENDER_STEP; renderListView(); }, 150); };
     $('gpSelect').onchange = (e) => { state.gpFilter = e.target.value; state.renderLimit = RENDER_STEP; renderListView(); };
@@ -1184,32 +1988,56 @@
 
     $('benGrid').onclick = (e) => {
       const ed = e.target.closest('[data-edit-id]');
-      if (ed) { state.selectedBenId = ed.getAttribute('data-edit-id'); state.formPhotoBase64 = ''; state.kycResult = null; state.thumbResult = null; const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId); $('remarksSelect').value = ben?.remarks || ''; setView('edit'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (ed) {
+        state.selectedBenId = ed.getAttribute('data-edit-id');
+        state.formPhotoBase64 = ''; state.kycResult = null; state.thumbResult = null;
+        const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
+        $('remarksSelect').value = ben?.remarks || '';
+        setView('edit'); window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       const rt = e.target.closest('[data-retry-id]');
-      if (rt) { const it = state.uploadQueue.find((q) => q.id === rt.getAttribute('data-retry-id')); if (it) { it.status = 'queued'; it.progressPct = 12; it.stageText = 'Re-queued'; it.error = undefined; saveFullQueue(state.uploadQueue); processUploadQueue(); renderListView(); } }
+      if (rt) {
+        const it = state.uploadQueue.find((q) => q.id === rt.getAttribute('data-retry-id'));
+        if (it) { it.status = 'queued'; it.progressPct = 12; it.stageText = 'Re-queued'; it.error = undefined; saveFullQueue(state.uploadQueue); processUploadQueue(); renderListView(); }
+      }
     };
+
     $('queueGrid').onclick = (e) => {
-      const rt = e.target.closest('[data-retry-id]'); if (rt) { const it = state.uploadQueue.find((q) => q.id === rt.getAttribute('data-retry-id')); if (it) { it.status = 'queued'; it.progressPct = 12; it.stageText = 'Re-queued'; it.error = undefined; saveFullQueue(state.uploadQueue); processUploadQueue(); renderQueueView(); } }
-      const rm = e.target.closest('[data-remove-id]'); if (rm) { state.uploadQueue = state.uploadQueue.filter((q) => q.id !== rm.getAttribute('data-remove-id')); saveFullQueue(state.uploadQueue); renderQueueView(); updateHeaderAndQueueStrip(); }
+      const rt = e.target.closest('[data-retry-id]');
+      if (rt) {
+        const it = state.uploadQueue.find((q) => q.id === rt.getAttribute('data-retry-id'));
+        if (it) { it.status = 'queued'; it.progressPct = 12; it.stageText = 'Re-queued'; it.error = undefined; saveFullQueue(state.uploadQueue); processUploadQueue(); renderQueueView(); }
+      }
+      const rm = e.target.closest('[data-remove-id]');
+      if (rm) { state.uploadQueue = state.uploadQueue.filter((q) => q.id !== rm.getAttribute('data-remove-id')); saveFullQueue(state.uploadQueue); renderQueueView(); updateHeaderAndQueueStrip(); }
     };
     $('retryAllBtn').onclick = () => { state.uploadQueue.forEach((it) => { if (it.status === 'failed') { it.status = 'queued'; it.progressPct = 12; it.error = undefined; } }); saveFullQueue(state.uploadQueue); processUploadQueue(); renderQueueView(); };
     $('pauseQueueBtn').onclick = () => { state.isQueuePaused = !state.isQueuePaused; if (!state.isQueuePaused) processUploadQueue(); renderQueueView(); updateHeaderAndQueueStrip(); };
     $('clearSyncedBtn').onclick = () => { state.uploadQueue = state.uploadQueue.filter((q) => q.status !== 'synced'); saveFullQueue(state.uploadQueue); renderQueueView(); updateHeaderAndQueueStrip(); };
 
     $('remarksSelect').onchange = updateAliveBlocking;
-    $('openFormCamBtn').onclick = () => openFormModal('camera'); $('openFormUpBtn').onclick = () => openFormModal('upload');
-    $('formFullPreviewBtn').onclick = () => openFormModal('upload', state.formPhotoBase64); $('formPreviewImg').onclick = () => openFormModal('upload', state.formPhotoBase64);
+    $('openFormCamBtn').onclick = () => openFormModal('camera');
+    $('openFormUpBtn').onclick = () => openFormModal('upload');
+    $('formFullPreviewBtn').onclick = () => openFormModal('upload', state.formPhotoBase64);
+    $('formPreviewImg').onclick = () => openFormModal('upload', state.formPhotoBase64);
     $('clearFormBtn').onclick = () => { state.formPhotoBase64 = ''; renderEditView(); };
     $('startFaceRdBtn').onclick = () => {
       const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId);
-      $('faceSub').textContent = (extractBioProfile(ben?.beneficiaryKycData) ? 'Biometric Verify & Update · ' : '5-Step Biometric Capture · ') + (ben?.applicantName || '');
-      $('faceRdModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; try { $('faceRdModal').requestFullscreen?.(); } catch {} startFaceRdSession(faceFacing);
+      $('faceSub').textContent = (extractBioProfile(ben?.beneficiaryKycData) ? 'Biometric Verify & Update · ' : '8-Check Liveness & Biometric Capture · ') + (ben?.applicantName || '');
+      $('faceRdModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+      try { $('faceRdModal').requestFullscreen?.(); } catch {}
+      startFaceRdSession(faceFacing);
     };
     $('clearKycBtn').onclick = () => { state.kycResult = null; renderEditView(); };
-    $('openThumbBtn').onclick = openThumbModal; $('thumbFullBtn').onclick = openThumbModal; $('thumbPreviewImg').onclick = openThumbModal;
+    $('openThumbBtn').onclick = openThumbModal;
+    $('thumbFullBtn').onclick = openThumbModal;
+    $('thumbPreviewImg').onclick = openThumbModal;
     $('clearThumbBtn').onclick = () => { state.thumbResult = null; renderEditView(); };
 
-    $('formCloseBtn').onclick = closeFormModal; $('formFsBtn').onclick = () => toggleFs($('formCaptureModal'));
+    // Form modal events
+    $('formCloseBtn').onclick = closeFormModal;
+    $('formFsBtn').onclick = () => toggleFs($('formCaptureModal'));
     $('formFlipBtn').onclick = () => startFormCam(formFacing === 'environment' ? 'user' : 'environment');
     $('formFlashBtn').onclick = async () => { try { formTorch = !formTorch; await formStream?.getVideoTracks()[0]?.applyConstraints({ advanced: [{ torch: formTorch }] }); $('formFlashBtn').textContent = formTorch ? 'Flash On' : 'Flash'; } catch {} };
     $('formSnapBtn').onclick = () => { const jpg = compressToJpeg($('formVideo'), 1400, formFacing === 'user'); if (jpg) { stopFormCam(); formPreview = jpg; syncFormModalUi(); } };
@@ -1220,19 +2048,25 @@
     $('formStageLiveBtn').onclick = () => { formMode = 'camera'; formPreview = ''; syncFormModalUi(); startFormCam(formFacing); };
     $('formStageGalleryBtn').onclick = $('formErrGalleryBtn').onclick = () => $('formGalleryInput').click();
     $('formNativeBtn').onclick = $('formStageNativeBtn').onclick = $('formErrNativeBtn').onclick = () => $('formNativeCamInput').click();
-    const onFormFile = (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { formPreview = compressToJpeg(img, 1400, false); stopFormCam(); syncFormModalUi(); }; img.src = r.result; }; r.readAsDataURL(f); };
+    const onFormFile = (e) => {
+      const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+      const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { formPreview = compressToJpeg(img, 1400, false); stopFormCam(); syncFormModalUi(); }; img.src = r.result; }; r.readAsDataURL(f);
+    };
     $('formGalleryInput').onchange = $('formNativeCamInput').onchange = onFormFile;
 
-    $('thumbCloseBtn').onclick = closeThumbModal; $('thumbFsBtn').onclick = () => toggleFs($('thumbCaptureModal'));
+    // Thumb modal events (plus interactive press-hold on scanner oval)
+    $('thumbCloseBtn').onclick = closeThumbModal;
+    $('thumbFsBtn').onclick = () => toggleFs($('thumbCaptureModal'));
     $('thumbFlipBtn').onclick = () => startThumbCam(thumbFacing === 'environment' ? 'user' : 'environment');
-    $('thumbFlashBtn').onclick = async () => { try { const vt = thumbStream?.getVideoTracks()[0], cur = $('thumbFlashBtn').textContent === 'Flash On'; await vt?.applyConstraints({ advanced: [{ torch: !cur }] }); $('thumbFlashBtn').textContent = !cur ? 'Flash On' : 'Flash'; } catch {} };
-    $('sideLeftBtn').onclick = () => { thumbSide = 'Left Thumb'; updateThumbSideUi(); }; $('sideRightBtn').onclick = () => { thumbSide = 'Right Thumb'; updateThumbSideUi(); };
+    $('thumbFlashBtn').onclick = async () => { try { const vt = thumbStream?.getVideoTracks()[0]; const cur = $('thumbFlashBtn').textContent === 'Flash On'; await vt?.applyConstraints({ advanced: [{ torch: !cur }] }); $('thumbFlashBtn').textContent = !cur ? 'Flash On' : 'Flash'; } catch {} };
+    $('sideLeftBtn').onclick = () => { thumbSide = 'Left Thumb'; updateThumbSideUi(); };
+    $('sideRightBtn').onclick = () => { thumbSide = 'Right Thumb'; updateThumbSideUi(); };
+    $('thumbScannerOval').onpointerdown = () => { thumbTouchHold = true; };
+    $('thumbScannerOval').onpointerup = $('thumbScannerOval').onpointerleave = $('thumbScannerOval').onpointercancel = () => { thumbTouchHold = false; };
     $('thumbSnapBtn').onclick = () => {
       const vid = $('thumbVideo'); if (!vid.videoWidth) return;
-      const cw = Math.round(vid.videoWidth * 0.56), ch = Math.round(vid.videoHeight * 0.62), sx = Math.round((vid.videoWidth - cw) / 2), sy = Math.round((vid.videoHeight - ch) / 2);
-      const c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * (ch / cw)); const ctx = c.getContext('2d');
-      if (thumbFacing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
-      ctx.drawImage(vid, sx, sy, cw, ch, 0, 0, c.width, c.height); stopThumbCam(); processThumbRaw(c.toDataURL('image/jpeg', 0.9));
+      const raw = captureCenterOvalThumb(vid, thumbFacing);
+      stopThumbCam(); processThumbRaw(raw);
     };
     $('thumbToggleEnhBtn').onclick = () => { thumbShowEnh = !thumbShowEnh; $('thumbReviewImg').src = thumbShowEnh ? thumbEnh : thumbRaw; $('thumbToggleEnhBtn').textContent = thumbShowEnh ? 'Showing Ridge-Enhanced B&W' : 'Showing Original Color'; };
     $('thumbRotateBtn').onclick = async () => { if (thumbRaw) processThumbRaw(await rotateDataUrl90(thumbRaw)); };
@@ -1243,14 +2077,21 @@
     const onThumbFile = (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { stopThumbCam(); processThumbRaw(r.result); }; r.readAsDataURL(f); };
     $('thumbGalleryInput').onchange = $('thumbNativeCamInput').onchange = onThumbFile;
 
+    // Face modal events
     $('faceCloseBtn').onclick = () => { stopFaceRd(); $('faceRdModal').classList.add('hidden'); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); };
-    $('faceFsBtn').onclick = () => toggleFs($('faceRdModal')); $('faceFlipBtn').onclick = () => startFaceRdSession(faceFacing === 'user' ? 'environment' : 'user');
-    $('faceRetryBtn').onclick = () => startFaceRdSession(faceFacing); $('faceManualBtn').onclick = finalizeFaceRd;
+    $('faceFsBtn').onclick = () => toggleFs($('faceRdModal'));
+    $('faceFlipBtn').onclick = () => startFaceRdSession(faceFacing === 'user' ? 'environment' : 'user');
+    $('faceRetryBtn').onclick = () => startFaceRdSession(faceFacing);
+    $('faceManualBtn').onclick = finalizeFaceRd;
 
+    // Form submit -> Confirm -> Instant local save & queue
     $('verifyForm').onsubmit = (e) => {
       e.preventDefault();
-      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId), remarks = $('remarksSelect').value; if (!ben || !remarks) return;
-      const isAlive = remarks === 'Alive', baseSummary = isAlive ? (state.kycResult?.kycSummaryStr || ben.beneficiaryKycData) : '', thumbNote = isAlive && state.thumbResult ? `Thumb: ${state.thumbResult.thumbSide} (Clarity ${state.thumbResult.clarityScore}%)` : '';
+      const ben = state.allRecords.find((r) => r.beneficiaryId === state.selectedBenId), remarks = $('remarksSelect').value;
+      if (!ben || !remarks) return;
+      const isAlive = remarks === 'Alive';
+      const baseSummary = isAlive ? (state.kycResult?.kycSummaryStr || ben.beneficiaryKycData) : '';
+      const thumbNote = isAlive && state.thumbResult ? `Thumb: ${state.thumbResult.thumbSide} (Clarity ${state.thumbResult.clarityScore}%)` : '';
       state.pendingPayload = {
         action: 'updateBeneficiary', rowNumber: ben.rowNumber, beneficiaryId: ben.beneficiaryId, gpWard: ben.gpWard, remarks,
         lifeCertificateBase64: isAlive ? state.formPhotoBase64 : '', lifeCertificateText: isAlive ? ben.lifeCertificateForm : '',
@@ -1267,7 +2108,10 @@
     $('confirmOkBtn').onclick = () => {
       const p = state.pendingPayload; $('confirmModal').classList.add('hidden'); if (!p) return;
       const ben = state.allRecords.find((r) => r.beneficiaryId === p.beneficiaryId);
-      if (p.beneficiaryKycPhotoBase64 && p.remarks === 'Alive') { state.facePhotosMap[p.beneficiaryId] = p.beneficiaryKycPhotoBase64; writeKV(FACE_PHOTOS_KEY, state.facePhotosMap); }
+      if (p.beneficiaryKycPhotoBase64 && p.remarks === 'Alive') {
+        state.facePhotosMap[p.beneficiaryId] = p.beneficiaryKycPhotoBase64;
+        writeKV(FACE_PHOTOS_KEY, state.facePhotosMap);
+      }
       const lifeText = p.lifeCertificateText || (p.lifeCertificateBase64 ? 'Local photo queued for upload' : '');
       savePatch(p.beneficiaryId, { remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary, lifeCertificateForm: lifeText });
       state.allRecords = state.allRecords.map((r) => r.beneficiaryId === p.beneficiaryId ? indexRowSearch({ ...r, remarks: p.remarks, userName: p.userName, date: p.date, timeStamp: p.timeStamp, beneficiaryKycData: p.beneficiaryKycSummary || r.beneficiaryKycData, lifeCertificateForm: lifeText || r.lifeCertificateForm }) : r);
@@ -1280,22 +2124,34 @@
     };
     $('doneOkBtn').onclick = () => { $('doneModal').classList.add('hidden'); setView('list'); };
 
-    $('enableCamBtn').onclick = async () => { try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach((t) => t.stop()); $('camPermBar').classList.add('hidden'); showAlert('Camera permission granted.'); } catch (err) { showAlert('Camera denied: ' + err.message, true); } };
+    $('enableCamBtn').onclick = async () => {
+      try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach((t) => t.stop()); $('camPermBar').classList.add('hidden'); showAlert('Camera permission granted.'); }
+      catch (err) { showAlert('Camera denied: ' + err.message, true); }
+    };
     window.addEventListener('online', () => { state.isOnline = true; updateHeaderAndQueueStrip(); processUploadQueue(); });
     window.addEventListener('offline', () => { state.isOnline = false; updateHeaderAndQueueStrip(); });
 
     (async function init() {
       try {
         const st = await navigator.permissions?.query({ name: 'camera' });
-        if (st && st.state !== 'granted') { $('camPermBar').classList.remove('hidden'); if (st.state === 'denied' && window.self !== window.top) { $('camPermTitle').textContent = 'Camera Blocked Inside Frame'; $('openTopWinLink').href = window.location.href; $('openTopWinLink').classList.remove('hidden'); } }
+        if (st && st.state !== 'granted') {
+          $('camPermBar').classList.remove('hidden');
+          if (st.state === 'denied' && window.self !== window.top) { $('camPermTitle').textContent = 'Camera Blocked Inside Frame'; $('openTopWinLink').href = window.location.href; $('openTopWinLink').classList.remove('hidden'); }
+        }
       } catch {}
       const [q, cached, faces] = await Promise.all([readUploadQueue(), readKV(CACHE_KEY, null), readKV(FACE_PHOTOS_KEY, {})]);
       state.uploadQueue = q; state.facePhotosMap = { ...faces };
       q.forEach((qi) => { if (qi.payload?.beneficiaryKycPhotoBase64?.startsWith('data:image/')) state.facePhotosMap[qi.beneficiaryId] = qi.payload.beneficiaryKycPhotoBase64; });
       if (cached && Array.isArray(cached.rows) && cached.rows.length) {
-        state.allRecords = applyPatches(cached.rows.map((r) => indexRowSearch({ ...r })), q); state.lastSyncMetaText = `Cached: ${cached.syncedAt || ''}`; renderListView();
-      } else { renderListView(); syncFromSheet(false); }
-      updateHeaderAndQueueStrip(); processUploadQueue();
+        state.allRecords = applyPatches(cached.rows.map((r) => indexRowSearch({ ...r })), q);
+        state.lastSyncMetaText = `Cached: ${cached.syncedAt || ''}`;
+        renderListView();
+      } else {
+        renderListView();
+        syncFromSheet(false);
+      }
+      updateHeaderAndQueueStrip();
+      processUploadQueue();
     })();
   </script>
 </body>
